@@ -72,7 +72,7 @@ test("a part's text reads back as its slabs", SKIP, () => {
   same("two arcs with the same ends", [halves], read(partdownOf([halves])), { min: [-6, 0, -6], max: [6, 8, 10] });
 });
 
-const DIFFERS: Record<string, number> = { 32278: 3.7, 3795: 3.2, 3701: 4.0, 3705: 1.7, 3713: 12.8, 3941: 8.5, 99773: 7.8, 3647: 16.1, 6259: 12 }; // percent of the part's volume that is missing or too much
+const DIFFERS: Record<string, number> = { 32278: 3.7, 3795: 3.2, 3701: 4.0, 3705: 1.7, 3713: 12.8, 3941: 8.5, 99773: 7.8, 3647: 16.1, 6259: 12, 6222: 12.6 }; // percent of the part's volume that is missing or too much
 
 // What is missing from a solid and too much in it, in percent of the volume of the body's mesh.
 function differs(mesh: BodyMesh, fills: (p: Vec3) => boolean): number {
@@ -276,9 +276,9 @@ test("a drawing made by hand is its part", SKIP, () => {
 });
 
 test("how shapes are made is recorded with its number", SKIP, () => {
-  const digests = Object.fromEntries(["3701", "3647", "3941", "4185c01", "4592c02", "32019"].map((id) => [id, createHash("sha256").update(JSON.stringify(shapeOf(getPart(id), 0).slabs)).digest("hex")]));
+  const digests = Object.fromEntries(["3701", "3647", "3941", "4185c01", "4592c02", "32019", "6222"].map((id) => [id, createHash("sha256").update(JSON.stringify(shapeOf(getPart(id), 0).slabs)).digest("hex")]));
   assert.deepEqual({ rules: SHAPE_RULES, digests }, {
-    rules: 3,
+    rules: 4,
     digests: {
       3701: "530f364761eb9f4bc43592818dd3dc6141e622d19c6dea83ccf358ea4dc5d2e8",
       3647: "edccda0d9ca2d2daaa6150a9e899348f5fd3d171bbe38a7a61b63fe19b6721ee",
@@ -286,6 +286,7 @@ test("how shapes are made is recorded with its number", SKIP, () => {
       "4185c01": "8b9ea26c6213d6b7773571a5e2536ce9b2d0d2e422814af7218d6d61d91d2dfa",
       "4592c02": "ce65624ee3b18172ceb9297bd13bd6e61a1f604a82fced2144bfdf228938cba4",
       32019: "24332202f415ab5ade737ebca886bc5d8527f76e33fdc013fc62f901e8f3a344",
+      6222: "fd64fe1337b7f211e811e090e157d63a6253dd8eee11b742e2d2cd5ffef4cc85",
     },
   }, "the rules that make shapes give other slabs: raise SHAPE_RULES in engine/src/play/shape/kept.ts, so that no kept shape is read, and record its number and the new digests here");
 });

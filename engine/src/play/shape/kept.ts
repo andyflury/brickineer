@@ -18,7 +18,7 @@ export interface Shape {
   slabs: Slab[]; // in the order they are built and cut
 }
 
-export const SHAPE_RULES = 3; // the number of the rules that turn a mesh into slabs: solidGrid, slabsOf and what they call. Raised whenever they give other slabs
+export const SHAPE_RULES = 4; // the number of the rules that turn a mesh into slabs: solidGrid, slabsOf and what they call. Raised whenever they give other slabs
 
 // The file name of the shape of a mesh: a hash of all that its slabs depend on.
 export function shapeName(rules: number, { triangles, colours, primitives }: BodyMesh, teeth: Teeth | null): string {

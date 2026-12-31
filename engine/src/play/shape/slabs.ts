@@ -32,6 +32,7 @@ const AXES = [0, 1, 2] as const;
 const ORDERS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]] as const;
 const WORTH = 0.004; // of the part's volume that a cut mends for each 100 characters it takes
 const FINER = 0.6; // the second detail a part with the finest cells is drawn with
+const MENDS = 1 / 8; // of the wrong volume: what pieces drawn half way by their own cells mend at least
 const COARSER = [2, 3, 4]; // the details a shape that comes out too long is drawn with, until one is short enough
 export const LONGEST = 12_000; // characters
 
@@ -175,7 +176,8 @@ interface Subject {
 
 interface Drawn {
   slabs: Slab[];
-  score: number; // of its text and of the volume that is missing or too much; the lower, the better, and Infinity when nothing is built
+  wrong: number; // the share of the volume that is missing or too much
+  score: number; // of its text and of `wrong`; the lower, the better, and Infinity when nothing is built
 }
 
 // Cells of a slice in the layers from first to last.
@@ -197,6 +199,8 @@ class Carver {
   private readonly subject: Subject;
   private readonly detail: number; // LDU: about the smallest thing that is drawn
   private readonly necks: boolean; // whether every outline is fitted sound
+  private readonly apart: boolean; // whether a piece drawn half way has the outline of its own cells there, or else that of the whole slice
+  halved = false; // whether a piece was drawn half way
   private readonly solid: Uint8Array;
   private readonly slices: Slice[];
   private readonly strides: Vec3;
@@ -206,11 +210,12 @@ class Carver {
   private readonly gain: number; // cells of the volume worth a slab or a cut
   private readonly thin: number; // cells: half the width a piece of a slice needs
 
-  constructor(subject: Subject, detail: number, necks: boolean) {
+  constructor(subject: Subject, detail: number, necks: boolean, apart: boolean) {
     const { cell, size, cells } = subject.grid;
     this.subject = subject;
     this.detail = detail;
     this.necks = necks;
+    this.apart = apart;
     this.solid = cells;
     this.slices = ACROSS.map(([u, v]) => ({ u, v, w: size[u], h: size[v] }));
     this.strides = [1, size[0], size[0] * size[1]];
@@ -349,7 +354,7 @@ class Carver {
     for (const s of slabs) this.unlike(built, s.axis, this.prismsOf(s), s.cut ? 0 : 1, true);
     let wrong = 0;
     for (let c = 0; c < built.length; c += 1) if (built[c] !== this.solid[c]) wrong += 1;
-    return { slabs, score: adds.length === 0 ? Infinity : (charactersOf(slabs, mesh) + 150) * (1 + (14 * wrong) / this.total) };
+    return { slabs, wrong: wrong / this.total, score: adds.length === 0 ? Infinity : (charactersOf(slabs, mesh) + 150) * (1 + (14 * wrong) / this.total) };
   }
 
   // The outlines between the planes along an axis as slabs, the largest first, each as long as it stays inside the solid. They are added to `built`.
@@ -394,7 +399,7 @@ class Carver {
     return once(0) && once(1) ? pairs : null;
   }
 
-  // A piece of the solid as a slab without holes: a loft where its ends differ and their outlines are alike, else with its outline half way. Null when its outline cannot be fitted.
+  // A piece of the solid as a slab without holes: a loft where its ends differ and their outlines are alike, else with its outline half way. Null when its outline cannot be fitted or nothing of it is left half way.
   private slabOf(axis: Axis, { cells, ends }: Piece, from: number, to: number): Slab | null {
     const slab = (outer: Outline, end: Outline | null): Slab => ({ axis, from, to, cut: false, regions: [{ outer, holes: [] }], loft: end && [{ outer: end, holes: [] }], colour: 16 });
     if (!ends) {
@@ -407,7 +412,10 @@ class Carver {
     if (alike) return slab(near.outer, alike);
     const [first, last] = this.layersBetween(axis, from, to);
     const half = Math.round((first + last) / 2);
-    const region = this.regionOf(filled(this.outlined(axis, half, half)), axis);
+    this.halved = true;
+    const own = new Set(cells);
+    const middle = filled(this.outlined(axis, half, half)).filter((c) => !this.apart || own.has(c));
+    const region = middle.length === 0 ? null : this.regionOf(middle, axis);
     return region && slab(region.outer, null);
   }
 
@@ -528,12 +536,18 @@ export function parted(slabs: Slab[]): Slab[] {
   return own.filter((s) => s.to > s.from);
 }
 
-// The slabs and cuts of a body, in the order they are built and cut. A drawing with an outline that touches itself is made again with the necks its outlines have.
+// The slabs and cuts of a body, in the order they are built and cut. A drawing with an outline that touches itself is made again with the necks its outlines have. One with a piece drawn half way is made with the whole slice there and with the piece's own cells, which stand only where their score is lower and they mend enough of the volume.
 export function slabsOf(mesh: BodyMesh, teeth: Teeth | null): Slab[] {
   const cell = cellFor(mesh);
   const subject: Subject = { mesh, teeth, grid: solidGrid(mesh, cell), faces: facesOf(mesh), curves: AXES.map((axis) => curvesOf(mesh, axis)) };
-  const drawnWith = (necks: boolean): Slab[] => {
-    const at = (detail: number): Drawn => new Carver(subject, detail, necks).draw();
+  let halved = false;
+  const drawnWith = (apart: boolean, necks: boolean): Drawn => {
+    const at = (detail: number): Drawn => {
+      const carver = new Carver(subject, detail, necks, apart);
+      const drawn = carver.draw();
+      halved ||= carver.halved;
+      return drawn;
+    };
     let drawn = at(1);
     if (cell === FINEST) {
       const finer = at(FINER);
@@ -545,8 +559,14 @@ export function slabsOf(mesh: BodyMesh, teeth: Teeth | null): Slab[] {
       drawn = at(detail);
       paint(drawn.slabs, mesh);
     }
-    return drawn.slabs;
+    return drawn;
   };
-  const slabs = drawnWith(false);
-  return parted(slabs.every((s) => [...s.regions, ...(s.loft ?? [])].every((r) => [r.outer, ...r.holes].every(isSound))) ? slabs : drawnWith(true));
+  const sound = (apart: boolean): Drawn => {
+    const drawn = drawnWith(apart, false);
+    return drawn.slabs.every((s) => [...s.regions, ...(s.loft ?? [])].every((r) => [r.outer, ...r.holes].every(isSound))) ? drawn : drawnWith(apart, true);
+  };
+  const whole = sound(false);
+  if (!halved) return parted(whole.slabs);
+  const own = sound(true);
+  return parted((own.score < whole.score && own.wrong <= (1 - MENDS) * whole.wrong ? own : whole).slabs);
 }

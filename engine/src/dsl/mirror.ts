@@ -7,7 +7,7 @@ import { addVec, dot, length, mulMat, mulVec, subVec } from "../math.ts";
 import type { Mat3, Vec3 } from "../math.ts";
 import type { Placement } from "./placement.ts";
 
-export type MirrorAxis = "x" | "y" | "z";
+type MirrorAxis = "x" | "y" | "z";
 
 export class MirrorError extends Error {}
 
@@ -89,9 +89,9 @@ export function mirrorPart({ id }: Pick<CatalogPart, "id">): PartMirror {
   return found;
 }
 
-// The part that is the image of a placed part in the plane through the origin normal to the axis, where it lies.
-export function placedImage(part: CatalogPart, at: Placement, axis: MirrorAxis): Placement & { part: CatalogPart } {
-  const [m, s] = [mirrorPart(part), reflection(axis)];
+// The part that is the image of a placed part across x, where it lies.
+export function placedImage(part: CatalogPart, at: Placement): Placement & { part: CatalogPart } {
+  const [m, s] = [mirrorPart(part), reflection("x")];
   const rotation = mulMat(mulMat(s, at.rotation), m.local);
   return { part: m.part, rotation, position: subVec(mulVec(s, at.position), mulVec(rotation, m.shift)) };
 }

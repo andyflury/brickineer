@@ -1190,7 +1190,7 @@ export class Sketch {
       if (e.kind !== "sub") continue;
       let model = e.sketch.#compile(yard, `${e.sketch.name}/`);
       try {
-        if (e.mirrored) model = model.mirrored("x");
+        if (e.mirrored) model = model.mirrored();
       } catch (err) {
         fault(e, new Refusal(`${e.sketch.name} cannot be mirrored: ${refusal(err).message}`, "Draw the mirrored side as a sketch of its own."));
         continue;

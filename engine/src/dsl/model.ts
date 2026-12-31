@@ -11,7 +11,6 @@ import type { Bent } from "./bent.ts";
 import type { StepRecord } from "./export.ts";
 import { findConnections } from "./found.ts";
 import { mirrorPart, placedImage, reflection } from "./mirror.ts";
-import type { MirrorAxis } from "./mirror.ts";
 import { compose, worldPoint } from "./placement.ts";
 import type { Placement } from "./placement.ts";
 
@@ -192,7 +191,7 @@ export class Model {
   readonly scheme: Scheme | null; // null for a model without a body
   keeps: string | null = null; // the path of the .mpd whose pieces a model that may buy keeps, there or not yet; null where no model.ts was seen to build it
   bare: Model | null = null; // the build without covers; null for a model without any
-  private readonly mirrors = new Map<MirrorAxis, Model>();
+  private image: Model | null = null; // what `mirrored` gave
 
   private constructor(name: string, options: ModelOptions) {
     this.name = name;
@@ -293,11 +292,10 @@ export class Model {
     ];
   }
 
-  // The same build sequence reflected in a plane normal to the axis, its connections found on the image. Each part resolves to a real part in a proper orientation and the image has every connection, or this fails.
-  mirrored(axis: MirrorAxis = "z"): Model {
-    const hit = this.mirrors.get(axis);
-    if (hit) return hit;
-    const s = reflection(axis);
+  // The same build sequence reflected across x, its connections found on the image. Each part resolves to a real part in a proper orientation and the image has every connection, or this fails.
+  mirrored(): Model {
+    if (this.image) return this.image;
+    const s = reflection("x");
     const parts = new Map(this.flat().map((p) => [p.key, p]));
     const endImage = (e: End): End => ({ part: imageKey(e.part), connector: mirrorPart(parts.get(e.part)!.part).connector(e.connector) });
     const stated = (relation: Connection["relation"]): Map<string, Connection> => new Map(this.connections.filter((c) => c.relation === relation).map((c) => [c.a.part, c]));
@@ -305,7 +303,7 @@ export class Model {
     const partImage = (p: Placed): PartAt => {
       if (p.part.bend?.some((degrees) => degrees !== 0)) throw new ConnectionError(`mirror of ${p.part.id} ${p.key} is bent; place the mirrored half's own joint with its bend`);
       const m = mirrorPart(p.part);
-      const { part, rotation, position } = placedImage(p.part, p, axis);
+      const { part, rotation, position } = placedImage(p.part, p);
       if (det(rotation) < 0) throw new ConnectionError(`mirror of ${p.part.id} is not a proper rotation`);
       const [c, g] = [hung.get(p.key), guided.get(p.key)];
       return {
@@ -318,7 +316,7 @@ export class Model {
       };
     };
     const instanceImage = (i: Instance): SubmodelAt => ({
-      model: i.model.mirrored(axis), placement: { rotation: mulMat(mulMat(s, i.placement.rotation), s), position: mulVec(s, i.placement.position) },
+      model: i.model.mirrored(), placement: { rotation: mulMat(mulMat(s, i.placement.rotation), s), position: mulVec(s, i.placement.position) },
       label: i.label, line: i.line, cover: i.cover,
     });
     const steps = this.steps.map((step): PlacedStep => ({
@@ -334,7 +332,7 @@ export class Model {
       const [a, b] = [lost.a, lost.b].map(({ part }) => `${parts.get(part)!.label ?? part} (${parts.get(part)!.part.id})`);
       throw new ConnectionError(`the mirror images of ${a} and ${b} do not join as the two do`);
     }
-    this.mirrors.set(axis, out);
+    this.image = out;
     return out;
   }
 }

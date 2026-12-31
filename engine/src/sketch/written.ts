@@ -19,7 +19,7 @@ export function writtenParts(mpd: string, names: string[], among: CatalogPart[])
   const index = partIndex(among);
   const { files } = parseLdraw(readFileSync(mpd, "utf8"), basename(mpd));
   const listOf = (file: string, images: number): Written[] =>
-    mapRefs(files.get(file)!.steps.flat(), [], index).parts.map(({ part, refs: [at] }) => (images % 2 === 0 ? { ...at, part } : placedImage(part, at, "x")));
+    mapRefs(files.get(file)!.steps.flat(), [], index).parts.map(({ part, refs: [at] }) => (images % 2 === 0 ? { ...at, part } : placedImage(part, at)));
   const others = [...files.keys()].filter((f) => names.every((n) => imagesOf(f, n) === null)).map((f) => listOf(f, imagesOf(f, f.replace(/(?:-mirror)*\.ldr$/, "")) ?? 0));
   return new Map(names.map((name) => {
     const own = [...files.keys()].find((f) => imagesOf(f, name) !== null);

@@ -130,14 +130,14 @@ test("two different submodels with one name are refused", () => {
 
 test("a mirrored sequence is a real assembly: proper rotations, reflected positions, same steps, valid connections", SKIP, () => {
   const sub = side();
-  const mirror = sub.mirrored("z");
+  const mirror = sub.mirrored();
   assert.equal(mirror.parts.length, sub.parts.length);
   assert.equal(mirror.connections.length, sub.connections.length);
   assert.deepEqual(mirror.steps.map((s) => s.text), sub.steps.map((s) => s.text));
   for (const [p, q] of sub.parts.map((p, i) => [p, mirror.parts[i]])) {
     assert.ok(Math.abs(det(q.rotation) - 1) < 1e-9, `${q.part.id} is reflected`);
-    const box = (x: typeof p): number => x.part.connectors.reduce((n, c) => n + worldPoint(x, c.mid)[2], 0) / x.part.connectors.length;
-    assert.ok(Math.abs(box(p) + box(q)) < 1, `${p.part.id} centre z ${box(p)} against ${box(q)}`);
+    const box = (x: typeof p): number => x.part.connectors.reduce((n, c) => n + worldPoint(x, c.mid)[0], 0) / x.part.connectors.length;
+    assert.ok(Math.abs(box(p) + box(q)) < 1, `${p.part.id} centre x ${box(p)} against ${box(q)}`);
   }
   // The side behind an upright beam and its image in front of it, each pinned to the beam by its middle hole.
   const s = new Sketch("frame");
@@ -156,8 +156,8 @@ test("a mirrored sequence is a real assembly: proper rotations, reflected positi
 
 test("mirroring resolves a handed part to its catalogued opposite", SKIP, () => {
   const m = lone(partAtOrigin("3935"));
-  assert.equal(m.mirrored("x").parts[0].part.id, "3936");
-  assert.ok(Math.abs(det(m.mirrored("x").parts[0].rotation) - 1) < 1e-9);
+  assert.equal(m.mirrored().parts[0].part.id, "3936");
+  assert.ok(Math.abs(det(m.mirrored().parts[0].rotation) - 1) < 1e-9);
 });
 
 test("mirroring a symmetric part keeps the part id and maps a connector to its image", SKIP, () => {
@@ -168,7 +168,7 @@ test("mirroring a symmetric part keeps the part id and maps a connector to its i
 
 test("mirroring a chiral part with no opposite fails and names the part", SKIP, () => {
   const m = lone(partAtOrigin("4716"));
-  assert.throws(() => m.mirrored("z"), (e: Error) => e instanceof MirrorError && /part 4716/.test(e.message) && /cannot be mirrored/.test(e.message));
+  assert.throws(() => m.mirrored(), (e: Error) => e instanceof MirrorError && /part 4716/.test(e.message) && /cannot be mirrored/.test(e.message));
 });
 
 // A tower of 12 bricks, a two-brick submodel on top, then 10 more bricks, all in one step.
@@ -234,10 +234,10 @@ test("a string names the part it is tied to, and model.json carries every string
 
 test("a strand mirrors with its model", SKIP, () => {
   const s = new Sketch("t");
-  s.string([[s.beam("32524", [0, 0, 3], "-z", { axis: "y" }), "hole0"], [0, 0, -2.5]]);
-  const image = built(s).mirrored("z").steps[0].strands[0].points;
-  near(image[0], [0, 0, 60]);
-  near(image[1], [0, 0, -50]);
+  s.string([[s.beam("32524", [3, 0, 3], "-z", { axis: "y" }), "hole0"], [-2.5, 0, -2.5]]);
+  const image = built(s).mirrored().steps[0].strands[0].points;
+  near(image[0], [-60, 0, -60]);
+  near(image[1], [50, 0, 50]);
 });
 
 test("a part hung on a strand is held, so the connection check stays clean and nothing else changes", SKIP, () => {
@@ -248,7 +248,7 @@ test("a part hung on a strand is held, so the connection check stays clean and n
   for (const check of ["inventory", "collision", "kinematics", "structure"]) assert.deepEqual(hung[check], loose[check], check);
   const bom = (runChecks(toModelJson(hanging(true)), { only: "inventory" }).checks[0].data as { bom: { part: string; needed: number }[] }).bom;
   assert.deepEqual(bom.map((l) => [l.part, l.needed]).sort(), [["2780", 1], ["32524", 2], ["3700", 1]]);
-  assert.deepEqual(findings(hanging(true).mirrored("x")).connection, []);
+  assert.deepEqual(findings(hanging(true).mirrored()).connection, []);
 });
 
 const partAtOrigin = (id: string, more: Partial<PartAt> = {}): PartAt => ({ part: getPart(id), rotation: IDENTITY, position: [0, 0, 0], color: 71, ...more });
@@ -319,7 +319,7 @@ test("a mirrored model keeps labels, end stops, strings and a hung load, and its
     { text: "Plates", items: [{ model: pair, placement: { rotation: IDENTITY, position: [10, 0, 0] }, label: "pair", line: 4 }], strands: [{ points: [[10, 0, 0], [30, 90, 0]], color: 1, start, to: "pair@0/p0" }] },
     { text: "Load", items: [partAtOrigin("3700", { position: [30, 100, 0], hung: { connector: "hole0", from: start, grams: 20 } })] },
   ]);
-  const image = m.mirrored("x");
+  const image = m.mirrored();
   assert.deepEqual(image.flat().map((p) => [p.key, p.part.id, p.stop, p.label, p.line]), [["p0", "3700", undefined, undefined, undefined], ["pair-mirror@0/p0", "3020", true, "plate", 3], ["pair-mirror@0/p1", "3020", true, "plate", 3]]);
   assert.deepEqual(image.instances.map((i) => [i.label, i.line]), [["pair", 4]]);
   assert.deepEqual(image.steps.map((s) => s.strands.map((t) => t.points)), [[[[-10, 0, 0], [-30, 90, 0]]], []]);
@@ -343,7 +343,7 @@ test("everything a model states of a part stands in its record, in its place in 
   assert.deepEqual(toModelJson(m).parts.map(recorded), [{ function: "" }, stated]);
   const outer = Model.fromPlacements("outer", [{ text: "Place", items: [{ model: m, placement: { rotation: IDENTITY, position: [0, 0, 0] } }] }]);
   assert.deepEqual(toModelJson(outer).parts.map(recorded), [{ function: "" }, { ...stated, works: { ...stated.works, on: "stated@0/p0" } }]);
-  const [plain, image] = toModelJson(m.mirrored("x")).parts.map(recorded) as Stated[];
+  const [plain, image] = toModelJson(m.mirrored()).parts.map(recorded) as Stated[];
   assert.deepEqual(plain, { function: "" });
   assert.deepEqual({ ...image, works: { ...image.works, free: null }, chosen: null }, { ...stated, works: { ...stated.works, free: null }, chosen: null });
   assert.deepEqual([image.works!.free.map(Math.abs), image.chosen!.length], [[0, 0, 1], 2]);
@@ -469,7 +469,7 @@ test("a guided part stands where it is put and is not floating", SKIP, () => {
     return { between: [c.a.part, c.b.part], way: mulVec(x.parts[0].rotation, c.slide!) };
   };
   const [x, , z] = turned([1, 0, 0], [0, 0, 0], "y", 30);
-  const [own, image] = [along(m), along(m.mirrored("x"))];
+  const [own, image] = [along(m), along(m.mirrored())];
   assert.deepEqual([own.between, image.between], [["p0", "rail@0/p0"], ["p0", "rail-mirror@0/p0"]]);
   near(own.way, [x, 0, -z]);
   near(image.way, [-x, 0, -z]);
@@ -510,7 +510,7 @@ test("a sliding part needs its extension and refuses one out of range; a rigid p
 test("a mirrored actuator keeps its extension", SKIP, () => {
   const m = lone(ramAt(30));
   const [a] = m.parts;
-  const image = m.mirrored("x").parts[0];
+  const image = m.mirrored().parts[0];
   assert.equal(image.part.id, "61927c01");
   assert.equal(image.part.slide!.at, 30);
   const s: Mat3 = [-1, 0, 0, 0, 1, 0, 0, 0, 1];
@@ -543,25 +543,25 @@ test("a universal joint placed bent turns its far axle hole about the cross's ce
 test("a bend is refused on a part that does not bend and on a mirrored joint", () => {
   assert.throws(() => partFor("32524", { bend: [10, 0] }), (e: Error) => e instanceof PartRefused && /32524 does not bend/.test(e.message));
   const m = lone(partAtOrigin("9244c01", { part: partFor("9244c01", { bend: [10, 0] }) }));
-  assert.throws(() => m.mirrored("x"), (e: Error) => e instanceof ConnectionError && /9244c01 p0 is bent/.test(e.message));
+  assert.throws(() => m.mirrored(), (e: Error) => e instanceof ConnectionError && /9244c01 p0 is bent/.test(e.message));
 });
 
 test("a part at a bend of 0 is mirrored, and the image of a part carries no bend of the first that asked for it", SKIP, () => {
   assert.equal(mirrorPart(partFor("62520c01", { bend: [20, 0] })).part.bend, undefined);
-  for (const id of ["62520c01", "48452cx1"]) assert.deepEqual(lone(partAtOrigin(id, { part: partFor(id, { bend: [0, 0] }) })).mirrored("x").parts.map((p) => [p.part.id, p.part.bend]), [[id, undefined]]);
+  for (const id of ["62520c01", "48452cx1"]) assert.deepEqual(lone(partAtOrigin(id, { part: partFor(id, { bend: [0, 0] }) })).mirrored().parts.map((p) => [p.part.id, p.part.bend]), [[id, undefined]]);
 });
 
 test("a submodel keeps its title, also mirrored", SKIP, () => {
   const titled = (title?: string): Model => Model.fromPlacements("arm", [{ text: "arm", items: [partAtOrigin("32524")] }], title === undefined ? {} : { title });
   assert.equal(titled("Arm").title, "Arm");
   assert.equal(titled().title, null);
-  assert.equal(titled("Arm").mirrored("z").title, "Arm");
-  assert.equal(titled().mirrored("z").title, null);
+  assert.equal(titled("Arm").mirrored().title, "Arm");
+  assert.equal(titled().mirrored().title, null);
   assert.equal(toMpd(titled("Arm")), toMpd(titled()));
 });
 
 test("a model that may buy may still do so as its mirror image", SKIP, () => {
-  for (const buy of [true, false]) assert.equal(Model.fromPlacements("arm", [{ text: "arm", items: [partAtOrigin("32524")] }], { buy }).mirrored("z").buy, buy);
+  for (const buy of [true, false]) assert.equal(Model.fromPlacements("arm", [{ text: "arm", items: [partAtOrigin("32524")] }], { buy }).mirrored().buy, buy);
 });
 
 test("a motor carries the function it drives into model.json, and so does a part a hand turns", SKIP, () => {
@@ -570,6 +570,6 @@ test("a motor carries the function it drives into model.json, and so does a part
   assert.deepEqual(m.parts.map((p) => p.function), ["Rad", "Tor", undefined]);
   assert.deepEqual(toModelJson(m).parts.map((p) => p.function), ["Rad", "Tor", undefined]);
   assert.ok(!("function" in toModelJson(m).parts[2]));
-  assert.deepEqual(m.mirrored("z").parts.map((p) => p.function), ["Rad", "Tor", undefined]);
+  assert.deepEqual(m.mirrored().parts.map((p) => p.function), ["Rad", "Tor", undefined]);
   assert.equal(toMpd(m), toMpd(drive({})));
 });

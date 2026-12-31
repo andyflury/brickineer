@@ -248,7 +248,7 @@ test("its weight, a shock absorber or a stated band brings a follower back", SKI
   const rigs: [string, Model][] = [
     ["a rod", cam()], ["a leaning rod", cam({ turned: 45 })], ["an arm", cam({ follower: "arm" })], ["a hanging arm", cam({ follower: "arm", turned: 79 })],
     ["a sprung arm on its side", cam({ follower: "arm", turned: 90, sprung: true })], ["a sprung arm upside down", cam({ follower: "arm", turned: 180, sprung: true })],
-    ["a rod on a band", cam({ turned: 90, band: "-y" })], ["a rod on a band in a mirror image", cam({ turned: 90, band: "-y" }).mirrored("x")],
+    ["a rod on a band", cam({ turned: 90, band: "-y" })], ["a rod on a band in a mirror image", cam({ turned: 90, band: "-y" }).mirrored()],
   ];
   for (const [what, m] of rigs) {
     const t = turned(m);

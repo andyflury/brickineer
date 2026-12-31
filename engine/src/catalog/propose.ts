@@ -1,7 +1,5 @@
-// `catalog propose`: builds one part of the workspace's catalog alone with the data proposed for it, renders it with its connectors and sends it to the parts library for review.
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+// `catalog propose`: builds one part of the workspace's catalog alone with the data proposed for it, renders it with its connectors and, asked to, sends it to the parts library for review.
+import { readFileSync } from "node:fs";
 import { renderSheets } from "../render/render.ts";
 import { translated } from "../viewer/names.ts";
 import { buildSnapshot } from "./build.ts";
@@ -10,36 +8,33 @@ import type { LdrawIo } from "./complete.ts";
 import { storedSources, storeOf } from "./geometry-file.ts";
 import { catalogPart, catalogVersion } from "./load.ts";
 import { downloadedSnapshot, proposePart } from "./library.ts";
-import type { LibraryPart } from "./library.ts";
+import type { LibraryPart, PartProposal } from "./library.ts";
 import type { LibraryClient } from "../library/client.ts";
 import type { CatalogPart, PartData, Verification } from "./types.ts";
 
 export interface CatalogProposal {
-  client: LibraryClient; // with the write key
+  client: LibraryClient; // with the write key, which only sending needs
   id: string;
   note: string;
   by: "person" | "agent";
   data?: PartData; // default the part's data in the snapshot the catalog was built from
-  render?: (part: CatalogPart) => Promise<Uint8Array>; // default the reviewer's sheet of render-part --connectors
+  send: boolean; // false: nothing leaves this computer
+  outDir: string; // the render is written here
+  render?: (part: CatalogPart, outDir: string) => Promise<string>; // the picture's path; default the reviewer's sheet of render-part --connectors
   root: string; // where catalog snapshots are kept
   geometryRoot: string; // where their geometry files are
   ldraw?: LdrawIo; // default the network
 }
 
 export interface ProposalResult {
+  site: string;
+  proposal: Pick<PartProposal, "id" | "name" | "nameDe" | "by" | "note" | "data">;
+  render: string; // the picture's path
   verification: Verification; // the part built alone with the proposed data
-  sent: unknown;
+  sent: unknown; // the library's answer; null: nothing was sent
 }
 
-async function sheet(part: CatalogPart): Promise<Uint8Array> {
-  const dir = mkdtempSync(join(tmpdir(), "brickineer-propose-"));
-  try {
-    const [png] = await renderSheets([part], { outDir: dir, cell: 320 });
-    return readFileSync(png);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-}
+const sheet = async (part: CatalogPart, outDir: string): Promise<string> => (await renderSheets([part], { outDir, cell: 320 }))[0];
 
 export async function proposeCatalogPart(p: CatalogProposal): Promise<ProposalResult> {
   const listed = catalogPart(p.id);
@@ -55,7 +50,8 @@ export async function proposeCatalogPart(p: CatalogProposal): Promise<ProposalRe
   const { catalog, errors } = buildSnapshot({ version, createdAt: "", licence: "", parts: [entry] }, { ...sources, known: sources.library });
   if (errors.length > 0) throw new Error(`${p.id} does not build with the proposed data:\n  ${errors.join("\n  ")}`);
   const [part] = catalog.parts;
-  const render = await (p.render ?? sheet)(part);
-  const sent = await proposePart({ client: p.client, id: p.id, name: entry.name, nameDe: entry.nameDe, by: p.by, note: p.note, data: entry.data, render });
-  return { verification: part.verification, sent };
+  const render = await (p.render ?? sheet)(part, p.outDir);
+  const proposal = { id: p.id, name: entry.name, nameDe: entry.nameDe, by: p.by, note: p.note, data: entry.data };
+  const sent = p.send ? await proposePart({ client: p.client, ...proposal, render: readFileSync(render) }) : null;
+  return { site: p.client.site, proposal, render, verification: part.verification, sent };
 }

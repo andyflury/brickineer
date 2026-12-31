@@ -7,7 +7,7 @@ export const USAGE = `usage:
   brickineer workspace
   brickineer doctor [--fix] [--json] [--quiet]
   brickineer catalog build [--snapshot <file.json>]
-  brickineer catalog propose <part> --note <text> [--data <file.json>] [--by agent|person] [--site <url>]
+  brickineer catalog propose <part> --note <text> [--data <file.json>] [--by agent|person] [--site <url>] [--send]
   brickineer knowledge mine [--fetch] [--files <dir>] [--numbers] [--sample <n>] [--seed <n>] [--write]
   brickineer inventory rebuild
   brickineer inventory merge <changes.json>

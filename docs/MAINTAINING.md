@@ -37,7 +37,7 @@ To spot-check one and promote it:
 
 1. Render it with `node bin/brickineer.ts render-part <id> --out out/review/<id> --connectors` and read its `verification.review` in the workspace's catalog.
 2. Check each connector against the render, and the note's claims against the LDraw file. Corrected parts come first, since their connectors were moved, added or removed by hand.
-3. If everything holds, send the same data with `review.by` set to `person` through `catalog propose --by person`; if not, correct it as in step 3 of [Contributing to the part catalog](../CONTRIBUTING.md#contributing-to-the-part-catalog).
+3. If everything holds, send the same data with `review.by` set to `person` through `catalog propose --by person --send`; if not, correct it as in step 3 of [Contributing to the part catalog](../CONTRIBUTING.md#contributing-to-the-part-catalog).
 
 ## Measuring a change to the design run
 

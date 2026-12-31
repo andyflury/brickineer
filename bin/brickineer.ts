@@ -106,7 +106,7 @@ async function main(argv: string[]): Promise<void> {
     const { CATALOG_ROOT, parsePartData } = await import("../engine/src/catalog/library.ts");
     const { proposeCatalogPart } = await import("../engine/src/catalog/propose.ts");
     const data = values.data === undefined ? undefined : parsePartData(JSON.parse(readFileSync(values.data, "utf8")), values.data);
-    const result = await proposeCatalogPart({ client: { ...writeTarget(values.site), fetch }, id: positionals[1], note: values.note, by: values.by === "person" ? "person" : "agent", data, root: CATALOG_ROOT, geometryRoot: GEOMETRY_ROOT });
+    const result = await proposeCatalogPart({ client: { ...writeTarget(values.site), fetch }, id: positionals[1], note: values.note, by: values.by === "person" ? "person" : "agent", data, send: values.send, outDir: join(workspace().outDir, "propose"), root: CATALOG_ROOT, geometryRoot: GEOMETRY_ROOT });
     console.log(JSON.stringify(result, null, 1));
     return;
   }

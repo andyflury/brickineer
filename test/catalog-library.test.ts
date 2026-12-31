@@ -285,7 +285,14 @@ function without(...parts: string[]) {
   return { bytes: packGeometry({ ...g, ldraw }), server: ldrawServer((key) => (library.find(refOf(key)) === key ? library.text(refOf(key)) : null)) };
 }
 
-test("catalog propose builds the part alone with the proposed data and sends it with its render", { skip: NO_BUILD.skip }, () => withRoot(async (root, geometryRoot) => {
+// A render as the reviewer's sheet is written, by its path.
+function picture(dir: string): string {
+  const path = join(dir, "render.png");
+  writeFileSync(path, PNG);
+  return path;
+}
+
+test("catalog propose builds the part alone with the proposed data, shows what it would send, and sends it with its render only when asked to", { skip: NO_BUILD.skip }, () => withRoot(async (root, geometryRoot) => {
   copyFileSync(FIXTURE_SNAPSHOT, join(root, "1.json"));
   const { bytes, server } = without();
   storeGeometry(1, bytes, geometryRoot);
@@ -295,13 +302,21 @@ test("catalog propose builds the part alone with the proposed data and sends it 
   const rendered: string[] = [];
   const render = async (part: { id: string; connectors: unknown[] }) => {
     rendered.push(`${part.id} ${part.connectors.length}`);
-    return PNG;
+    return picture(root);
   };
-  const base = { client, root, geometryRoot, ldraw, render };
+  const base = { client, root, geometryRoot, ldraw, render, outDir: root, send: true };
+  const { verification, ...shown } = await proposeCatalogPart({ ...base, client: { site: SITE, fetch: lib.fetch }, id: "3711", note: "Recheck", by: "person", send: false });
+  assert.equal(verification.status, "reviewed");
+  assert.deepEqual(shown, {
+    site: SITE, render: join(root, "render.png"), sent: null,
+    proposal: { id: "3711", name: "Technic Chain Link", nameDe: "Kettenglied", by: "person", note: "Recheck", data: { review: { outcome: "ok", note: "Connector set matches the render", by: "person" } } },
+  });
+  assert.deepEqual([lib.requests, rendered.splice(0).length], [[], 1], "nothing is sent, and no key is needed");
   const kept = await proposeCatalogPart({ ...base, id: "3711", note: "Recheck", by: "person" });
   assert.equal(kept.verification.status, "reviewed");
   assert.deepEqual(kept.sent, { id: "3711", revision: 1, status: "proposed" });
-  const [{ data, nameDe }] = lib.proposals;
+  const [{ data, nameDe, render: picked }] = lib.proposals;
+  assert.deepEqual(picked, ["image/png", PNG]);
   assert.deepEqual(data, { review: { outcome: "ok", note: "Connector set matches the render", by: "person" } }, "the snapshot's data when none is given");
   assert.equal(nameDe, "Kettenglied");
 
@@ -322,7 +337,7 @@ test("catalog propose fetches the files of a part the geometry file lacks, and s
   let lib = library();
   let down = true;
   const fetch = (async (input: string | URL | Request, init?: RequestInit) => (down ? new Response("", { status: 403 }) : server.fetch(input, init))) as typeof globalThis.fetch;
-  const propose = (data: PartData) => proposeCatalogPart({ client: { site: SITE, fetch: lib.fetch, key: WRITE_KEY }, root, geometryRoot, ldraw: { fetch, sleep: async () => {} }, render: async () => PNG, id: "32324", note: "Checked", by: "agent", data });
+  const propose = (data: PartData) => proposeCatalogPart({ client: { site: SITE, fetch: lib.fetch, key: WRITE_KEY }, root, geometryRoot, ldraw: { fetch, sleep: async () => {} }, render: async () => picture(root), outDir: root, send: true, id: "32324", note: "Checked", by: "agent", data });
   const review = { outcome: "ok", note: "Matches the render", by: "agent" } as const;
   await assert.rejects(propose({ review }), /^Error: nothing was sent: the LDraw file 32324\.dat of 32324 was not fetched: library\.ldraw\.org answered HTTP 403$/);
   assert.deepEqual(lib.requests, []);

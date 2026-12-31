@@ -12,6 +12,7 @@ import { CHECKS } from "../engine/src/checks/report.ts";
 import { THINGS, VIEW_NAMES } from "../engine/src/choices.ts";
 import type { Thing } from "../engine/src/choices.ts";
 import { APP, appVersion, configuredWorkspace, expandHome, modelDir, optionHint, workspace, WORKSPACE_ENV, WORKSPACE_MARKER } from "../engine/src/paths.ts";
+import { allowSlowConnections } from "../engine/src/library/retry.ts";
 import { FEEDBACK_REPO, isLanguage, LIBRARY_SITE, loadSettings, writeTarget } from "../engine/src/settings.ts";
 import { initWorkspace, workspaceStatus } from "../engine/src/workspace.ts";
 
@@ -410,6 +411,7 @@ function librarySite(site: string | undefined): string {
   return site ?? loadSettings(dir !== null && existsSync(join(dir, WORKSPACE_MARKER)) ? dir : null).librarySite ?? LIBRARY_SITE;
 }
 
+allowSlowConnections();
 main(process.argv.slice(2)).catch((e: unknown) => {
   console.error(e instanceof Error ? e.message : e);
   process.exitCode = 1;

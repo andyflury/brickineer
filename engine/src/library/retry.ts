@@ -1,4 +1,10 @@
-// When a failed request is tried again: the one rule for the library, LDraw, Rebrickable, BrickNet's file and Brickognize, and for a 429 of OpenAI.
+// How long an attempt to connect may take, and when a failed request is tried again: the one rule for the library, LDraw, Rebrickable, BrickNet's file and Brickognize, and for a 429 of OpenAI.
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
+
+const CONNECT_MS = 4000; // of an attempt to connect to one address of a host; lets two retransmitted packets through, after 1 and after 3 seconds
+
+// Gives every connection of this process CONNECT_MS for each address it tries. Each file that starts the app calls it before anything is fetched.
+export const allowSlowConnections = (): void => setDefaultAutoSelectFamilyAttemptTimeout(CONNECT_MS);
 
 export interface RetryLimits {
   retries: number; // after the first try

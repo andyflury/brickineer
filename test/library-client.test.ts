@@ -1,8 +1,14 @@
-// What a refused request to the site tells, and how often one is sent.
+// What a refused request to the site tells, how often one is sent, and how long a connection may take.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { libraryBytes, libraryDelete, LibraryError, libraryGet, libraryHas, libraryPost, libraryPostForm, NotJson } from "../engine/src/library/client.ts";
 import type { LibraryClient } from "../engine/src/library/client.ts";
+import { APP, WORKSPACE_ENV } from "../engine/src/paths.ts";
+import { FIXTURE_WORKSPACE } from "./fixtures/workspace.ts";
 
 const answering = (answers: (Response | Error)[]): { client: LibraryClient; urls: string[] } => {
   const urls: string[] = [];
@@ -96,4 +102,28 @@ test("a path that holds a secret is in no message", async (t) => {
   }
   assert.equal(printed.length, 2);
   assert.doesNotMatch(printed.join(), /secret/);
+});
+
+test("a command and the doctor give a connection 4 seconds by the time they fetch", () => {
+  const dir = mkdtempSync(join(tmpdir(), "brickineer-connect-"));
+  try {
+    // Loaded before the app: a fetch that prints the time a connection gets and answers 404, and a spawnSync that installs nothing.
+    const fakes = join(dir, "fakes.mjs");
+    writeFileSync(fakes, `import childProcess from "node:child_process";
+import { syncBuiltinESMExports } from "node:module";
+import { getDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
+childProcess.spawnSync = () => ({ status: 0 });
+syncBuiltinESMExports();
+globalThis.fetch = async (url) => {
+  console.log(new URL(url).protocol, getDefaultAutoSelectFamilyAttemptTimeout());
+  return new Response("", { status: 404 });
+};
+`);
+    for (const [args, workspace] of [[["library", "fetch", "crane-of-nobody"], FIXTURE_WORKSPACE.dir], [["doctor", "--fix"], join(dir, "none")]] as const) {
+      const run = spawnSync(join(APP, "bin/brickineer"), args, { encoding: "utf8", env: { ...process.env, NODE_OPTIONS: `--import=${fakes}`, CLAUDE_PLUGIN_DATA: dir, PLAYWRIGHT_BROWSERS_PATH: dir, [WORKSPACE_ENV]: workspace } });
+      assert.deepEqual([run.status, run.stdout], [1, "https: 4000\n"], `${args.join(" ")}: ${run.stderr}`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

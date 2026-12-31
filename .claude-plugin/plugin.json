@@ -1,7 +1,7 @@
 {
   "name": "brickineer",
   "displayName": "Brickineer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Design buildable LEGO Technic models from the parts your family owns, or from parts you order for the model, with checks, renders and step-by-step instructions for a tablet. LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this project.",
   "author": { "name": "Andy Flury", "url": "https://github.com/andyflury" },
   "homepage": "https://brickineer.com",

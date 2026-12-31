@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+### Fixed
+
+- A computer without IPv6 reaches brickineer.com on the first try: a connection gets four seconds instead of a quarter of a second, so `brickineer share --send`, an order and the setup's downloads of part data no longer fail on a slow connection while the site answers.
+
 ## 0.2.0
 
 ### Added

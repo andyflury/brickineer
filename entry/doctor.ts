@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { defaultActions, defaultProbes, doctorCommand, familyWarnings } from "../engine/src/doctor.ts";
 import type { FixActions, Probes } from "../engine/src/doctor.ts";
+import { allowSlowConnections } from "../engine/src/library/retry.ts";
 import { APP } from "../engine/src/paths.ts";
 
 // The files, and folders of them, that decide a catalog entry: how one is built, what the build asks of the kit, and the facts it takes figures and their sources from.
@@ -19,6 +20,7 @@ const catalogBuild: FixActions["catalogBuild"] = async (ws) => {
   return familyWarnings(catalog, warnings);
 };
 
+allowSlowConnections();
 try {
   const { values } = parseArgs({ args: process.argv.slice(3), options: { fix: { type: "boolean", default: false }, json: { type: "boolean", default: false }, quiet: { type: "boolean", default: false } } });
   process.exitCode = await doctorCommand(values, defaultProbes(APP, SOURCES), defaultActions(catalogBuild));

@@ -50,7 +50,6 @@ export interface Mesh {
   contact: Vec3;
   apex?: Vec3; // axis crossing of a bevel or crown mesh
   distance: number;
-  signKnown: boolean; // worm hand is not in the catalog
   wide?: number; // LDU beyond the rule, of a parallel pair that stands more than SPUR_TOLERANCE wide
 }
 

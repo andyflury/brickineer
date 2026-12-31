@@ -72,7 +72,7 @@ const TOLD: Record<string, RegExp[]> = {
     /^ {2}cable-run 1: cables to bridge in a straight line, length not measured: [^;]+ 7\.35 studs to [^;]+; [^;]+; [^;]+\. Fix: /m,
   ],
   gripper: [
-    /"Elbow" runs cw from the right, turns forearm@0\/forearm beam:\d+ \(41239\) with 89 more parts at 3\.3 rpm \(120:1\) either way, the motor turning from -\d+ to \d+ degrees$/m,
+    /"Elbow" runs cw from the right, turns forearm@0\/forearm beam:\d+ \(41239\) with 89 more parts at 3\.3 rpm \(120:1\) ccw from the front, the motor turning from -\d+ to \d+ degrees$/m,
     /"Grip" runs cw from the right, slides .* and 1 more part that moves, the motor turning from -90 to 90 degrees$/m,
   ],
   wheel: [/"Wheel" runs cw from the front, turns arm:\d+ \(6632\) with 5 more parts at 135 rpm \(3:1\) ccw from the front$/m],

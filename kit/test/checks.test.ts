@@ -1803,12 +1803,12 @@ test("a pair at exactly the tolerance meshes without a finding at every height",
   assert.deepEqual([verdict("3647", 0.7, "32270", 1.1999), verdict("32269", 0.7, "x187", 2.8001), verdict("32270", 0.7, "4716", 1.1999, ["z", "x"]), verdict("6589", 0.7, "32198", -1.1999, ["+y", "-x"], 0.75)], ["0 gear-distance", "1 wide-mesh", "0 gear-distance", "0 gear-distance"], "a hair over");
 });
 
-test("a worm turns its wheel by one tooth per turn, with direction unknown", () => {
+test("a worm draws its wheel's teeth by one tooth a turn, against the axis it turns right-handed about", () => {
   const view = crossed("4716", "x187", [0, 0, 0], [0, 40, 0]);
   const { meshes } = findMeshes(gearsOf(view).gears);
   assert.equal(meshes.length, 1);
-  assert.equal(meshes[0].signKnown, false);
-  assert.ok(Math.abs(Math.abs(ratioOf(view, [meshes[0].a.part.id, meshes[0].b.part.id], meshes[0].a.line.axis, meshes[0].b.line.axis)) - 1 / 24) < 1e-9);
+  // The wheel lies below the worm, so its teeth at the thread move towards -z where it turns right-handed about +x.
+  assert.ok(Math.abs(ratioOf(view, [meshes[0].a.part.id, meshes[0].b.part.id], [0, 0, 1], [1, 0, 0]) - 1 / 24) < 1e-9);
 });
 
 test("little stock left is one line, the scarcest first, and a kind of which two are owned is not in it", () => {

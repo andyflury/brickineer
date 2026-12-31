@@ -221,7 +221,6 @@ export function sidesOf(mech: Mechanism, { id, by, joint }: Pick<Driver, "id" | 
 interface Link {
   a: number; // bodies
   b: number;
-  signKnown: boolean;
 }
 
 // A joint whose two bodies are one shaft: an axle in the hole of a shaft joint, or two that a slide with detents joins.
@@ -231,13 +230,13 @@ const oneShaft = (j: MechanismJoint): boolean => j.type === "prismatic" && (j.ho
 export const ringsIn = (view: ModelView): ToothRing[] => view.parts.flatMap((p) => kit().motion.flatMap((k) => k.rings?.(p) ?? []));
 
 // The bodies that couplings turn by each other; none by one that holds one way, behind which no shaft has a ratio.
-const coupledLinks = (mech: Mechanism, couplings: Coupling[]): Link[] => couplings.filter((c) => c.shafts.length > 1 && !c.oneWay).map(({ shafts: [a, b], signKnown }) => ({ a: mech.bodyOf(a), b: mech.bodyOf(b), signKnown }));
+const coupledLinks = (mech: Mechanism, couplings: Coupling[]): Link[] => couplings.filter((c) => c.shafts.length > 1 && !c.oneWay).map(({ shafts: [a, b] }) => ({ a: mech.bodyOf(a), b: mech.bodyOf(b) }));
 
 // The bodies that turn each other: by couplings, as one shaft, across a shaft joint, and on the spindle of a differential.
 export function turningLinks({ net, mech }: Analysis): Link[] {
   return [
     ...coupledLinks(mech, net.couplings),
-    ...mech.live.filter(({ joint: j }) => j.type === "universal" || j.type === "cv" || oneShaft(j) || onSpindle(net.view, j)).map(({ a, b }) => ({ a, b, signKnown: true })),
+    ...mech.live.filter(({ joint: j }) => j.type === "universal" || j.type === "cv" || oneShaft(j) || onSpindle(net.view, j)).map(({ a, b }) => ({ a, b })),
   ].filter(({ a, b }) => a !== b);
 }
 
@@ -281,26 +280,26 @@ function throughBars(an: Analysis, driver: Driver, links: Link[]): { link: Link;
         const p = movePoint(s.moves[b], mech.partsOf(b)[0].position);
         return length(subVec(v[b].v(p), v[from].v(p))) <= MOVES;
       });
-      return Math.max(speed, ...others) > STANDS && !rides ? [{ link: { a: from, b, signKnown: true }, even: isEven(speed, others) }] : [];
+      return Math.max(speed, ...others) > STANDS && !rides ? [{ link: { a: from, b }, even: isEven(speed, others) }] : [];
     });
   });
 }
 
 // The shafts that a driver may take along past a coupling that holds one way and turns by no other link.
-const takenAlong = ({ mech }: Analysis, { drive }: Driver, own: ReadonlyMap<number, boolean>): { part: string; body: number; tooth: number }[] => {
+const takenAlong = ({ mech }: Analysis, { drive }: Driver, own: ReadonlySet<number>): { part: string; body: number; tooth: number }[] => {
   const all = drive!.stages.at(-1)!.couplings.flatMap(({ oneWay, tooth, parts }) => (oneWay && tooth !== undefined ? [{ part: parts.at(-1)!, body: mech.bodyOf(parts.at(-1)!), tooth }] : []));
   return all.filter((x, i) => !own.has(x.body) && all.findIndex((o) => o.body === x.body) === i);
 };
 
-// The bodies a driver turns through these links, its own first, with whether the direction of each is known. The way ends at a body that stands still.
-function turnedBy(an: Analysis, driver: Driver, links: Link[]): Map<number, boolean> {
+// The bodies a driver turns through these links, its own first. The way ends at a body that stands still.
+function turnedBy(an: Analysis, driver: Driver, links: Link[]): Set<number> {
   const { rotor, stator } = sidesOf(an.mech, driver);
   const v = an.mech.velocity(driver.drive!.at, driver.drive!.rate);
-  const out = new Map([[rotor, true]]);
-  for (const [body, known] of out) for (const { a, b, signKnown } of links) {
+  const out = new Set([rotor]);
+  for (const body of out) for (const { a, b } of links) {
     const next = a === body ? b : b === body ? a : null;
     if (next === null || out.has(next) || next === stator || turnsOf(v, next, stator) <= STANDS) continue;
-    out.set(next, known && signKnown);
+    out.add(next);
   }
   return out;
 }
@@ -1270,7 +1269,7 @@ function trainOf(an: Analysis, driver: Driver, links: Link[], runs: Run[]): Trai
   const v = mech.velocity(drive.at, drive.rate);
   const { rotor, stator } = sidesOf(mech, driver);
   const ids = (b: number): string[] => mech.partsOf(b).map((p) => p.id);
-  const own = driver.unit === "degrees" ? turnedBy(an, driver, links) : new Map<number, boolean>();
+  const own = driver.unit === "degrees" ? turnedBy(an, driver, links) : new Set<number>();
   const shaftLine = (b: number): Vec3 => {
     const w = subVec(v[b].w, v[stator].w);
     const hinge = mech.live.find((x) => (x.a === b || x.b === b) && turnsOnLine(x.joint) && length(cross(x.joint.axis, w)) < SHARE * length(w));
@@ -1303,7 +1302,7 @@ function trainOf(an: Analysis, driver: Driver, links: Link[], runs: Run[]): Trai
     return {
       body: mech.ids[b], parts: bodies.flatMap(ids), carries: ridersOf(bodies),
       ratio: 1 / turns(b), rpm: noLoadRpm * signed(b),
-      direction: !own.get(b) ? "unknown" : Math.abs(lean) < 0.999 ? "crossed" : lean * signed(b) * signed(rotor) > 0 ? "same" : "opposite",
+      direction: Math.abs(lean) < 0.999 ? "crossed" : lean * signed(b) * signed(rotor) > 0 ? "same" : "opposite",
       axis, terminal: turned <= (bodies.includes(rotor) ? 0 : 1), slips: clutches(b, stator),
     };
   });

@@ -25,7 +25,7 @@ export interface Moved {
 
 export interface Does {
   outputs: string[]; // ids of the bodies of the shafts that bear something, those that carry most first
-  ways: Record<string, Vec3>; // by body, for the driver's own shaft and each output: the world axis it turns right-handed about while the driver goes on; none past a worm
+  ways: Record<string, Vec3>; // by body, for the driver's own shaft and each output: the world axis it turns right-handed about while the driver goes on
   moved: Moved[]; // the bodies of most parts first
 }
 
@@ -84,7 +84,7 @@ function waysOf({ analysis: { mech } }: Motion, d: DriverMotion, shafts: Shaft[]
   if (!d.drive) return {};
   const v = mech.velocity(d.drive.at, d.drive.rate);
   const { stator } = sidesOf(mech, d);
-  return Object.fromEntries(shafts.filter((s) => s.direction !== "unknown").map(({ body, axis }) => {
+  return Object.fromEntries(shafts.map(({ body, axis }) => {
     const turn = dot(subVec(v[mech.bodyOf(body)].w, v[stator].w), axis);
     return [body, turn < 0 ? scaleVec(axis, -1) : axis];
   }));

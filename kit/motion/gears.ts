@@ -33,7 +33,7 @@ export const meshesIn = oncePerView((view) => findMeshes(gearsOf(view).gears));
 
 function coupling(m: Mesh): Coupling {
   const parts = [m.a.part.id, m.b.part.id];
-  return { ...PLAIN, kind: m.kind, parts, shafts: parts, signKnown: m.signKnown, slips: [m.a, m.b].filter((g) => isSlipGear(g.part.catalog)).map((g) => g.part.id), terms: rolling(m.a, m.b), ...RULES[m.kind].traits?.(m) };
+  return { ...PLAIN, kind: m.kind, parts, shafts: parts, slips: [m.a, m.b].filter((g) => isSlipGear(g.part.catalog)).map((g) => g.part.id), terms: rolling(m.a, m.b), ...RULES[m.kind].traits?.(m) };
 }
 
 function nearMissFinding(n: NearMiss): Finding {

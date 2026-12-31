@@ -20,10 +20,10 @@ function stand(a: Gear, b: Gear, out: Meshed): void {
     out.nearMisses.push({ a: worm, b: gear, distance: gap, expected, rule: `worm ${worm.part.part} spaced as a ${worm.spacedAs} tooth gear`, away: [] });
     return;
   }
-  out.meshes.push({ a: worm, b: gear, kind: "worm", contact: onA, distance: gap, signKnown: false });
+  out.meshes.push({ a: worm, b: gear, kind: "worm", contact: onA, distance: gap });
 }
 
-// A turn of the worm moves its wheel's teeth by one tooth along the worm. The thread counts as right-handed.
+// A turn of the worm moves its wheel's teeth by one tooth along the worm. The thread is right-handed: a worm that turns right-handed about an axis draws the teeth against it.
 function wormTerms(worm: Gear, wheel: Gear): Coupling["terms"] {
   const lead = wheel.radius / wheel.teeth; // LDU per radian of the worm
   return (at) => {
@@ -32,7 +32,7 @@ function wormTerms(worm: Gear, wheel: Gear): Coupling["terms"] {
     const x = mulVec(mw.rotation, worm.line.axis);
     const foot = addVec(cw, scaleVec(x, dot(subVec(cg, cw), x)));
     const contact = addVec(cg, scaleVec(unit(across(subVec(foot, cg), mulVec(mg.rotation, wheel.line.axis))), wheel.radius));
-    const turn = scaleVec(x, lead);
+    const turn = scaleVec(x, -lead);
     return [{ part: wheel.part.id, at: contact, force: x, moment: turn }, { part: worm.part.id, at: contact, force: scaleVec(x, -1), moment: scaleVec(turn, -1) }];
   };
 }

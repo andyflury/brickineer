@@ -70,8 +70,6 @@ test("the engine takes what a kind says by its traits: a mesh of an unknown name
     const [, driven] = train.shafts;
     near(driven.ratio, 3, 1e-6);
     assert.deepEqual([driven.direction, driven.slips, train.travel], ["opposite", [], null]);
-    const unsure = reported(whirl(own, () => ({ signKnown: false }), arm)).train.shafts[1];
-    assert.equal(unsure.direction, "unknown");
   });
 
   await t.test("slips", (own) => {

@@ -58,7 +58,6 @@ export interface Coupling {
   gap?(move: MoveOf): number; // of a relation by place: LDU by which a pose misses it, whose change the terms are; the others hold speeds alone. Of one that holds one way: how far the two are apart, 0 where they touch
   ground?: string; // the part it reads the others against and does not move
   slips: string[]; // its parts that slip when what they turn is held fast, a part bent between others by its id
-  signKnown: boolean; // which way it turns the other
   thread: Thread | null; // it holds a load undriven
   inside: { of: string; fix: string } | null; // it lies inside a part, which findings name instead, with what to do where it is held
   thrust: Thrust | null;
@@ -74,7 +73,7 @@ export const tiedBy = ({ parts, ground }: Coupling): string[] => parts.filter((p
 
 // A coupling without a slip, a thread or an end.
 export const PLAIN: Omit<Coupling, "kind" | "parts" | "shafts" | "terms"> = {
-  slips: [], signKnown: true, thread: null, inside: null, thrust: null, ends: null, finer: null, bears: null, leads: false, alike: false,
+  slips: [], thread: null, inside: null, thrust: null, ends: null, finer: null, bears: null, leads: false, alike: false,
 };
 
 // A round part as it stands in the model as built.

@@ -1956,8 +1956,8 @@ test("a gripper behind a bending elbow and its racks move without a collision", 
   near(held[1], 10.5, 0.3);
   const stops = c.of("clutch-stop").map((x) => Number(/turns (-?\d+) degrees/.exec(x.message)![1]));
   assert.equal(stops.length, 2);
-  near(stops[0], -42, 1);
-  near(stops[1], 12, 1);
+  near(stops[0], -12, 1);
+  near(stops[1], 42, 1);
   // The gripper rides on the forearm: its racks and jaws are no shafts of the elbow's train.
   const elbow = c.report.trains.find((t) => t.shafts.some((s) => Math.abs(s.ratio - 120) < 1e-3))!;
   assert.deepEqual(elbow.shafts.map((s) => [Math.round(s.ratio), s.terminal]), [[1, false], [3, false], [120, true]]);
@@ -1984,8 +1984,8 @@ test("a stop ends a way where it first touches, read at every voxel", SKIP, () =
   const c = rig("elbow and gripper");
   // 120 turns of the motor to one of the elbow.
   const [low, high] = travelOf(c.driver("Elbow")).map((x) => x / 120);
-  near(low, -42.5, 0.1);
-  near(high, 12.1, 0.1);
+  near(low, -12.1, 0.1);
+  near(high, 42.5, 0.1);
 });
 
 test("an axle pushed to the end of its slide holds what it needs there", SKIP, () => {
@@ -2181,23 +2181,43 @@ test("a lock in one drive leaves the others as they are", SKIP, () => {
   assert.deepEqual(c.of("clutch-stop").length, 2);
 });
 
-test("a short worm's wheel turns one tooth a turn, its direction unknown", SKIP, () => {
+// A crank turns a worm over a wheel of 24 teeth.
+function wormOnWheel(worm: string): Checked {
   const s = new Sketch("worm", { stepLimit: null });
   s.brick("3701", [-2, 0], 0);
   for (const level of [3, 4]) s.brick("3020", [1, -2], level, { turn: 90 });
   s.brick("3701", [1, -2], 5, { turn: 90 });
   s.on("3706", [0, 0.7, 0.5], "z", { label: "worm axle" });
-  s.on("32905", [0, 0.7, -1], "z", { label: "worm" });
+  s.on(worm, [0, 0.7, -1], "z", { label: "worm" });
   s.beam("6632", [0, 0.7, 2.75], "+x", { axis: "z", function: "Turn", label: "crank" });
   s.on("3705", [1, 2.7, -1], "x", { label: "wheel axle" });
   s.on("x187", [0, 2.7, -1], "x", { label: "wheel" });
-  const c = new Checked(f.built(s));
+  return new Checked(f.built(s));
+}
+
+test("a short worm's wheel turns one tooth a turn, square to the worm", SKIP, () => {
+  const c = wormOnWheel("32905");
   assert.equal(messages(c.errors), "");
   const t = c.train();
   const [own, wheel] = ["crank", "wheel"].map((l) => t.shafts.find((x) => x.parts.includes(c.part(l).id))!);
-  assert.deepEqual([own.direction, wheel.direction], ["same", "unknown"]);
+  assert.deepEqual([own.direction, wheel.direction], ["same", "crossed"]);
   near(wheel.ratio, 24, 0.01);
   near(c.driver().runs[0].at.at(-1)!, 24 * TURN, 1);
+});
+
+test("the solids of a worm and its wheel stay clear through a turn of the worm", SKIP, () => {
+  for (const id of ["32905", "4716"]) {
+    const c = wormOnWheel(id);
+    const [worm, wheel] = ["worm", "wheel"].map((l) => c.part(l));
+    const { mech } = c.motion.analysis;
+    const { axis } = gearsOf(c.view).gears.find((g) => g.part.id === wheel.id)!.line;
+    const { at, states } = c.driver().runs[0];
+    const poses = states.filter((_, i) => at[i] >= 0 && at[i] <= TURN).map(({ moves }) => ({ worm: moved(worm, moves[mech.bodyOf(worm.id)]), wheel: moves[mech.bodyOf(wheel.id)] }));
+    assert.ok(poses.length > 8, `${poses.length} poses`);
+    // The drawing does not say where the wheel's teeth stand, so of ten places within a tooth the clearest counts.
+    const cuts = Array.from({ length: 10 }, (_, k) => Math.max(...poses.map((p) => overlap(worm.catalog, p.worm, wheel.catalog, moved({ ...wheel, rotation: mulMat(rotationAbout(axis, k * 1.5), wheel.rotation) }, p.wheel), 1, () => true)?.volume ?? 0)));
+    assert.equal(Math.min(...cuts), 0, `${id}: ${cuts.join(" ")}`);
+  }
 });
 
 test("the zones of the drawn pose exempt what meets at balls, hubs, eyes and teeth, and nothing else", SKIP, () => {

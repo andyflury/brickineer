@@ -58,7 +58,7 @@ export function seated(a: Gear, b: Gear, kind: CrossingKind, out: Meshed): void 
   }
   const outwards = (g: Gear, crossing: Vec3): Vec3 => scaleVec(g.line.axis, Math.sign(dot(subVec(g.centre, crossing), g.line.axis)) || 1);
   const contact = addVec(addVec(onA, scaleVec(outwards(b, onB), a.radius)), scaleVec(outwards(a, onA), b.radius));
-  out.meshes.push({ a, b, kind, contact, apex: onA, distance: gap, signKnown: true });
+  out.meshes.push({ a, b, kind, contact, apex: onA, distance: gap });
 }
 
 // How two gears at a right angle can mesh, whichever is named first; null for two that cannot.

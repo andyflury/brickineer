@@ -50,7 +50,7 @@ export interface Shaft {
   carries: string[]; // parts that travel with it, also those that turn in it, and are of no shaft of the train; none that hang
   ratio: number; // turns of the driver per turn
   rpm: number; // without load, signed about `axis`; 0 for a hand
-  direction: "same" | "opposite" | "crossed" | "unknown"; // against the driver's shaft; unknown past a worm
+  direction: "same" | "opposite" | "crossed"; // against the driver's shaft
   axis: Vec3; // world, of the joint it turns on
   terminal: boolean; // the last of its train
   slips: string[]; // the slip clutches, or the parts bent between others, that slip while it stands still; none where nothing spares it

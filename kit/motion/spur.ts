@@ -30,7 +30,7 @@ function stand(a: Gear, b: Gear, out: Meshed): void {
     return;
   }
   const contact = addVec(a.centre, scaleVec(unit(subVec(delta, scaleVec(a.line.axis, axial))), a.radius));
-  out.meshes.push({ a, b, kind: "spur", contact, distance, signKnown: true, ...(fit === "wide" ? { wide: over } : {}) });
+  out.meshes.push({ a, b, kind: "spur", contact, distance, ...(fit === "wide" ? { wide: over } : {}) });
 }
 
 export const SPUR: MeshRule = {

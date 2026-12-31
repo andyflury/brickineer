@@ -166,7 +166,7 @@ function trainLines(report: Report, view: ModelView, names: Names): string[] {
     const by = t.hand ? "hand" : t.push === undefined ? "motor" : "slide";
     const head = `${t.push ?? (t.hand ? "hand on" : "motor")} ${names.of(t.driver)}${t.function === null ? "" : ` "${t.function}"`}`;
     if (t.locked) return `${head} is locked`;
-    const wayOf = ({ body }: Shaft): string => (t.ways[body] ? wayText(t.ways[body]) : "either way");
+    const wayOf = ({ body }: Shaft): string => wayText(t.ways[body]);
     const runs = t.shafts.slice(0, 1).map((own) => ` ${t.hand ? "turned" : "runs"} ${wayOf(own)},`).join("");
     const bearing = (parts: string[]): string => `${names.of(parts.find((id) => !passes(view.part(id))) ?? parts.find((id) => !kit().parts.is(view.part(id).catalog).shaft) ?? parts[0])}${parts.length > 1 ? ` with ${count(parts.length - 1, "more part")}` : ""}`;
     const turned = t.outputs.map((body) => t.shafts.find((s) => s.body === body)!).map((s) => {

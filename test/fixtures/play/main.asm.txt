@@ -1,0 +1,17 @@
+partdown 2
+assembly "Crane" {
+  // Part data: LDraw.org Parts Library, CC BY 4.0, and LDCad Shadow Library, CC BY-SA 4.0
+  use b1 = assembly("b1.asm")
+  use b2 = assembly("b2.asm")
+  use b3 = assembly("b3.asm")
+  use b4 = assembly("b4.asm")
+  use b5 = assembly("b5.asm")
+  use b6 = assembly("b6.asm")
+  frame table = place(origin: [0, 0, 3.3], z: [0, 0, 1], x: [1, 0, 0])
+  joint stand = fixed(table, b1.b.seat, same_way: true)
+  joint j1 = revolute(b1.b.seat, b2.b.seat, same_way: true, at: 0 deg, offset_a: place(origin: [0, 0, 42.4], z: [0, 0, 1], x: [0, -1, 0]), offset_b: place(origin: [-8, -4, -24.8], z: [0, 0, 1], x: [0, -1, 0]))
+  joint j2 = revolute(b2.b.seat, b3.b.seat, same_way: true, at: 0 deg, offset_a: place(origin: [-8, -4, -4], z: [0, -1, 0], x: [-1, 0, 0]), offset_b: place(origin: [0, 0, -17.6], z: [0, 0, 1], x: [-1, 0, 0]))
+  joint j3 = revolute(b2.b.seat, b4.b.seat, same_way: true, at: 0 deg, offset_a: place(origin: [-32, -4, -4], z: [0, -1, 0], x: [-1, 0, 0]), offset_b: place(origin: [0, 0, -17.6], z: [0, 0, 1], x: [-1, 0, 0]))
+  joint j4 = revolute(b2.b.seat, b5.b.seat, same_way: true, limit: -45.46..112.23 deg, at: 0 deg, offset_a: place(origin: [40, -16, -4], z: [0, 1, 0], x: [1, 0, 0]), offset_b: place(origin: [0, -40, 0], z: [0, 0, -1], x: [0.866025, 0.5, 0]))
+  joint j5 = fixed(b5.b.seat, b6.b.seat, same_way: true, offset_a: place(origin: [41.464102, -23.817931, 8], z: [0.5, -0.866025, 0], x: [0, 0, -1]), offset_b: place(origin: [0, 0, -4], z: [0, 0, -1], x: [0, 1, 0]))
+}

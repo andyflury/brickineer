@@ -1,0 +1,7 @@
+0 Round rod 4
+0 Name: rod4.dat
+0 Drawn for the tests of Brickineer's engine
+
+1 16 0 0 -50 4.5 0 0 0 4.5 0 0 0 100 tube.dat
+1 16 0 0 -50 4.5 0 0 0 4.5 0 0 0 1 disc.dat
+1 16 0 0 50 4.5 0 0 0 4.5 0 0 0 1 disc.dat

@@ -1,0 +1,9 @@
+part_num,ext_system,ext_id,is_export_id,is_import_id
+32316,BL,32316,True,True
+32316,LD,32316a,True,True
+2780,BL,2780,True,True
+61332,BL,2780,True,False
+4459,BL,4459,True,True
+4459,LE,2780,True,True
+76019,BL,60c01,True,False
+314,BL,314,True,True

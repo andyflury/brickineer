@@ -1,0 +1,740 @@
+[
+  {
+    "id": "motor-58120c01-no-load-speed",
+    "class": null,
+    "parts": ["58120c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Speed of the M motor without load at 9 V: {value}."
+    },
+    "unit": "rpm",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"No-load characteristics\", at 9 V", "basis": "measured", "value": 405 }
+    ]
+  },
+  {
+    "id": "motor-58120c01-no-load-current",
+    "class": null,
+    "parts": ["58120c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the M motor without load at 9 V: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"No-load characteristics\", at 9 V", "basis": "measured", "value": 0.065 }
+    ]
+  },
+  {
+    "id": "motor-58120c01-stall-torque",
+    "class": null,
+    "parts": ["58120c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which the M motor stalls: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"Stalled characteristics\", at 9 V", "basis": "measured", "value": 11 },
+      { "source": "brick-experiment-channel", "at": "\"Motors\", on a fresh battery box 8881", "basis": "measured", "value": 15 }
+    ]
+  },
+  {
+    "id": "motor-58120c01-stall-current",
+    "class": null,
+    "parts": ["58120c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the M motor held fast at 9 V: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"Stalled characteristics\", at 9 V", "basis": "measured", "value": 0.85 }
+    ]
+  },
+  {
+    "id": "motor-58120c01-loaded-speed",
+    "class": null,
+    "parts": ["58120c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Speed of the M motor under a load of 3.63 N·cm at 9 V: {value}."
+    },
+    "unit": "rpm",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"Loaded characteristics\", at 9 V", "basis": "measured", "value": 275 }
+    ]
+  },
+  {
+    "id": "motor-58120c01-loaded-current",
+    "class": null,
+    "parts": ["58120c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the M motor under a load of 3.63 N·cm at 9 V: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"Loaded characteristics\", at 9 V", "basis": "measured", "value": 0.31 }
+    ]
+  },
+  {
+    "id": "motor-58120c01-loaded-efficiency",
+    "class": null,
+    "parts": ["58120c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Efficiency of the M motor under a load of 3.63 N·cm at 9 V: {value}."
+    },
+    "unit": "share",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"Loaded characteristics\", at 9 V", "basis": "measured", "value": 0.37 }
+    ]
+  },
+  {
+    "id": "motor-58120c01-speed-on-battery-box",
+    "class": null,
+    "parts": ["58120c01", "58119c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Speed of the M motor without load on a fresh battery box 8881: {value}."
+    },
+    "unit": "rpm",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Motors\"", "basis": "measured", "value": 400 }
+    ]
+  },
+  {
+    "id": "motor-58120c01-idle-current-on-battery-box",
+    "class": null,
+    "parts": ["58120c01", "58119c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the M motor without load on a fresh battery box 8881: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Motors\"", "basis": "measured", "value": 0.06 }
+    ]
+  },
+  {
+    "id": "motor-58120c01-stall-current-on-battery-box",
+    "class": null,
+    "parts": ["58120c01", "58119c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the M motor held fast on a fresh battery box 8881, whose voltage drops under it: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Motors\"", "basis": "measured", "value": 0.6 }
+    ]
+  },
+  {
+    "id": "motor-99499c01-no-load-speed",
+    "class": null,
+    "parts": ["99499c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Speed of the L motor without load at 9 V: {value}."
+    },
+    "unit": "rpm",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, at 9 V, read 2026-11-07", "basis": "measured", "value": 390 }
+    ]
+  },
+  {
+    "id": "motor-99499c01-no-load-current",
+    "class": null,
+    "parts": ["99499c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the L motor without load at 9 V: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, at 9 V, read 2026-11-07", "basis": "measured", "value": 0.12 }
+    ]
+  },
+  {
+    "id": "motor-99499c01-stall-torque",
+    "class": null,
+    "parts": ["99499c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which the L motor stalls: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, at 9 V, read 2026-11-07", "basis": "measured", "value": 18 },
+      { "source": "brick-experiment-channel", "at": "\"Motors\", on a fresh battery box 8881", "basis": "measured", "value": 22 }
+    ]
+  },
+  {
+    "id": "motor-99499c01-stall-current",
+    "class": null,
+    "parts": ["99499c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the L motor held fast at 9 V: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, at 9 V, read 2026-11-07", "basis": "measured", "value": 1.3 }
+    ]
+  },
+  {
+    "id": "motor-99499c01-speed-on-battery-box",
+    "class": null,
+    "parts": ["99499c01", "58119c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Speed of the L motor without load on a fresh battery box 8881: {value}."
+    },
+    "unit": "rpm",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Motors\"", "basis": "measured", "value": 375 }
+    ]
+  },
+  {
+    "id": "motor-99499c01-idle-current-on-battery-box",
+    "class": null,
+    "parts": ["99499c01", "58119c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the L motor without load on a fresh battery box 8881: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Motors\"", "basis": "measured", "value": 0.14 }
+    ]
+  },
+  {
+    "id": "motor-99499c01-stall-current-on-battery-box",
+    "class": null,
+    "parts": ["99499c01", "58119c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the L motor held fast on a fresh battery box 8881, whose voltage drops under it: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Motors\"", "basis": "measured", "value": 0.85 }
+    ]
+  },
+  {
+    "id": "motor-58121c01-no-load-speed",
+    "class": null,
+    "parts": ["58121c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Speed of the XL motor without load at 9 V: {value}."
+    },
+    "unit": "rpm",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"No-load characteristics\", at 9 V", "basis": "measured", "value": 220 }
+    ]
+  },
+  {
+    "id": "motor-58121c01-no-load-current",
+    "class": null,
+    "parts": ["58121c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the XL motor without load at 9 V: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"No-load characteristics\", at 9 V", "basis": "measured", "value": 0.08 }
+    ]
+  },
+  {
+    "id": "motor-58121c01-stall-torque",
+    "class": null,
+    "parts": ["58121c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which the XL motor stalls: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"Stalled characteristics\", at 9 V", "basis": "measured", "value": 40 },
+      { "source": "brick-experiment-channel", "at": "\"Motors\", on a fresh battery box 8881", "basis": "measured", "value": 40 }
+    ]
+  },
+  {
+    "id": "motor-58121c01-stall-current",
+    "class": null,
+    "parts": ["58121c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the XL motor held fast at 9 V: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"Stalled characteristics\", at 9 V", "basis": "measured", "value": 1.8 }
+    ]
+  },
+  {
+    "id": "motor-58121c01-loaded-speed",
+    "class": null,
+    "parts": ["58121c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Speed of the XL motor under a load of 14.5 N·cm at 9 V: {value}."
+    },
+    "unit": "rpm",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"Loaded characteristics\", at 9 V", "basis": "measured", "value": 146 }
+    ]
+  },
+  {
+    "id": "motor-58121c01-loaded-current",
+    "class": null,
+    "parts": ["58121c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the XL motor under a load of 14.5 N·cm at 9 V: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"Loaded characteristics\", at 9 V", "basis": "measured", "value": 0.55 }
+    ]
+  },
+  {
+    "id": "motor-58121c01-loaded-efficiency",
+    "class": null,
+    "parts": ["58121c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Efficiency of the XL motor under a load of 14.5 N·cm at 9 V: {value}."
+    },
+    "unit": "share",
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, \"Loaded characteristics\", at 9 V", "basis": "measured", "value": 0.45 }
+    ]
+  },
+  {
+    "id": "motor-58121c01-speed-on-battery-box",
+    "class": null,
+    "parts": ["58121c01", "58119c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Speed of the XL motor without load on a fresh battery box 8881: {value}."
+    },
+    "unit": "rpm",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Motors\"", "basis": "measured", "value": 220 }
+    ]
+  },
+  {
+    "id": "motor-58121c01-idle-current-on-battery-box",
+    "class": null,
+    "parts": ["58121c01", "58119c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the XL motor without load on a fresh battery box 8881: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Motors\"", "basis": "measured", "value": 0.1 }
+    ]
+  },
+  {
+    "id": "motor-58121c01-stall-current-on-battery-box",
+    "class": null,
+    "parts": ["58121c01", "58119c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the XL motor held fast on a fresh battery box 8881, whose voltage drops under it: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Motors\"", "basis": "measured", "value": 1.05 }
+    ]
+  },
+  {
+    "id": "motor-99498c01-no-load-speed",
+    "class": null,
+    "parts": ["99498c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Speed of the servo motor without load at 9 V: {value}."
+    },
+    "unit": "rpm",
+    "evidence": [
+      { "source": "philohome", "at": "pfservo/pfservo.htm, at 9 V, 90 degrees in 0.12 s", "basis": "measured", "value": 125 }
+    ]
+  },
+  {
+    "id": "motor-99498c01-no-load-current",
+    "class": null,
+    "parts": ["99498c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the servo motor without load at 9 V: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "pfservo/pfservo.htm, at 9 V, about 100 mA while it turns", "basis": "measured", "value": 0.1 }
+    ]
+  },
+  {
+    "id": "motor-99498c01-stall-torque",
+    "class": null,
+    "parts": ["99498c01"],
+    "kind": "limit",
+    "text": {
+      "en": "The stall torque of the servo motor at 9 V is at least the highest load it was seen moving: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      { "source": "philohome", "at": "pfservo/pfservo.htm, at 9 V, the highest load shown moving", "basis": "rough", "value": 12.8 }
+    ]
+  },
+  {
+    "id": "motor-99498c01-stall-current",
+    "class": null,
+    "parts": ["99498c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the servo motor held fast at 9 V: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "pfservo/pfservo.htm, at 9 V, when blocked", "basis": "measured", "value": 0.9 }
+    ]
+  },
+  {
+    "id": "motor-99498c01-travel",
+    "class": null,
+    "parts": ["99498c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Angle by which the servo motor turns to either side of its middle: {value}."
+    },
+    "unit": "degrees",
+    "evidence": [
+      { "source": "philohome", "at": "pfservo/pfservo.htm", "basis": "measured", "value": 90 }
+    ]
+  },
+  {
+    "id": "battery-box-8881-fuse-rating",
+    "class": null,
+    "parts": ["58119c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current for which the fuse of battery box 8881 is rated: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "pfrec/pfrec.htm", "basis": "measured", "value": 0.75 }
+    ]
+  },
+  {
+    "id": "battery-box-8881-fuse-time-1-5-a",
+    "class": null,
+    "parts": ["58119c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Time after which the fuse of battery box 8881 opens at 1.5 A: {value}."
+    },
+    "unit": "s",
+    "evidence": [
+      { "source": "philohome", "at": "pfrec/pfrec.htm", "basis": "measured", "value": 20 },
+      { "source": "brick-experiment-channel", "at": "comment by the page's author, 2024-10-21, on the Power Functions battery boxes: about 5 seconds", "basis": "stated", "value": 5 }
+    ]
+  },
+  {
+    "id": "battery-box-8881-fuse-time-3-a",
+    "class": null,
+    "parts": ["58119c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Longest time the fuse of battery box 8881 bears 3 A: {value}."
+    },
+    "unit": "s",
+    "evidence": [
+      { "source": "philohome", "at": "pfrec/pfrec.htm", "basis": "measured", "value": 1 }
+    ]
+  },
+  {
+    "id": "battery-box-8881-most-current",
+    "class": null,
+    "parts": ["58119c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current a fresh battery box 8881 gives under a heavy load, its voltage down from 9.4 V to 3.7 V: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Battery boxes\"", "basis": "measured", "value": 1.5 }
+    ]
+  },
+  {
+    "id": "battery-box-8881-stalled-motors",
+    "class": null,
+    "parts": ["58119c01", "99499c01", "58120c01"],
+    "kind": "limit",
+    "text": {
+      "en": "A stalled L motor, or two stalled M motors on one box, opens the fuse of battery box 8881, and the model stands still until the fuse has cooled."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "philohome", "at": "pfrec/pfrec.htm", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "battery-box-8878-current",
+    "class": null,
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Current the rechargeable battery box 8878 gives without a break, at 8.3 V when full: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Battery boxes\"", "basis": "measured", "value": 1 }
+    ]
+  },
+  {
+    "id": "battery-box-8878-cut-out-time",
+    "class": null,
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Time after which the rechargeable battery box 8878 switches off at 1.2 A: {value}."
+    },
+    "unit": "s",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Battery boxes\"", "basis": "measured", "value": 10 }
+    ]
+  },
+  {
+    "id": "battery-box-8878-stalled-xl-motor",
+    "class": null,
+    "parts": ["58121c01"],
+    "kind": "limit",
+    "text": {
+      "en": "The rechargeable battery box 8878 cannot feed an XL motor that is held fast, because its protection cuts the voltage down after a second or two."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Motors\"", "basis": "measured" }
+    ]
+  },
+  {
+    "id": "ir-receiver-nominal-current",
+    "class": null,
+    "parts": ["58123c01", "58123bc01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current for which each output of the first two versions of the IR receiver is made: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "pfrec/pfrec.htm", "basis": "measured", "value": 0.4 }
+    ]
+  },
+  {
+    "id": "ir-receiver-most-current",
+    "class": null,
+    "parts": ["58123c01", "58123bc01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current at which the first two versions of the IR receiver hold an output back: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "pfrec/pfrec.htm", "basis": "measured", "value": 1 }
+    ]
+  },
+  {
+    "id": "ir-receiver-third-version-current",
+    "class": null,
+    "parts": ["58123c01", "58123bc01"],
+    "kind": "limit",
+    "text": {
+      "en": "Current each output of the third version of the IR receiver, sold since 2012, gives without a break: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      { "source": "philohome", "at": "pfrec/pfrec.htm", "basis": "measured", "value": 1.5 }
+    ]
+  },
+  {
+    "id": "ir-receiver-overheats",
+    "class": null,
+    "parts": ["58123c01", "58123bc01"],
+    "kind": "limit",
+    "text": {
+      "en": "An output of the IR receiver under a heavy load for a long time gets too hot and switches off until it has cooled, so the motor stutters."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "philohome", "at": "pfrec/pfrec.htm", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "ir-receiver-shared-outputs",
+    "class": null,
+    "parts": ["58123c01", "58123bc01"],
+    "kind": "rule",
+    "text": {
+      "en": "A load on one output of the IR receiver lowers what the other can give, so put strong motors on receivers of their own."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "philohome", "at": "pfrec/pfrec.htm", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "ir-receiver-second-version-led",
+    "class": null,
+    "parts": ["58123c01", "58123bc01"],
+    "kind": "rule",
+    "text": {
+      "en": "The second version of the IR receiver shows itself by a short blink of its green light when it is switched on."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "philohome", "at": "pfrec/pfrec.htm", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "ir-receiver-dome",
+    "class": null,
+    "parts": ["58123c01", "58123bc01"],
+    "kind": "rule",
+    "text": {
+      "en": "Leave the round dome of the IR receiver uncovered and in sight of the remote control."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "holger-matthes", "at": "on the IR receiver", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "ir-receiver-channels",
+    "class": null,
+    "parts": ["58123c01", "58123bc01"],
+    "kind": "limit",
+    "text": {
+      "en": "The remote control has four channels, and in its fine mode each output of the receiver runs in seven speeds each way, floats or brakes."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/power-functions.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "ir-receiver-out-of-sight",
+    "class": null,
+    "parts": ["58123c01", "58123bc01"],
+    "kind": "limit",
+    "text": {
+      "en": "The IR receiver stops its outputs when it has heard nothing from the remote control for a while, so a model that drives out of sight stands still."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/power-functions.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "cable-58120c01-length",
+    "class": null,
+    "parts": ["58120c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Free length of the cable of the M motor, from the housing to the plug: {value}."
+    },
+    "unit": "cm",
+    "evidence": []
+  },
+  {
+    "id": "cable-99499c01-length",
+    "class": null,
+    "parts": ["99499c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Free length of the cable of the L motor, from the housing to the plug: {value}."
+    },
+    "unit": "cm",
+    "evidence": []
+  },
+  {
+    "id": "cable-58121c01-length",
+    "class": null,
+    "parts": ["58121c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Free length of the cable of the XL motor, from the housing to the plug: {value}."
+    },
+    "unit": "cm",
+    "evidence": []
+  },
+  {
+    "id": "cable-99498c01-length",
+    "class": null,
+    "parts": ["99498c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Free length of the cable of the servo motor, from the housing to the plug: {value}."
+    },
+    "unit": "cm",
+    "evidence": []
+  },
+  {
+    "id": "cable-58123c01-length",
+    "class": null,
+    "parts": ["58123c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Free length of the cable of IR receiver 58123c01, from the housing to the plug: {value}."
+    },
+    "unit": "cm",
+    "evidence": []
+  },
+  {
+    "id": "belt-x71-inside",
+    "class": null,
+    "parts": ["x71"],
+    "kind": "limit",
+    "text": {
+      "en": "Belt x71 at rest is {value} across on its inside."
+    },
+    "unit": "cm",
+    "evidence": [
+      { "source": "bricklink", "at": "name of x71: 15mm ID", "basis": "stated", "value": 1.5 },
+      { "source": "ldraw-library", "at": "85543.dat, the inside of the band", "basis": "geometry", "value": 1.33 }
+    ]
+  },
+  {
+    "id": "belt-x89-inside",
+    "class": null,
+    "parts": ["x89"],
+    "kind": "limit",
+    "text": {
+      "en": "Belt x89 at rest is {value} across on its inside."
+    },
+    "unit": "cm",
+    "evidence": [
+      { "source": "bricklink", "at": "name of x89: 26mm ID", "basis": "stated", "value": 2.6 },
+      { "source": "ldraw-library", "at": "85545.dat, the inside of the band", "basis": "geometry", "value": 2.44 }
+    ]
+  },
+  {
+    "id": "belt-x90-inside",
+    "class": null,
+    "parts": ["x90"],
+    "kind": "limit",
+    "text": {
+      "en": "Belt x90 at rest is {value} across on its inside."
+    },
+    "unit": "cm",
+    "evidence": [
+      { "source": "bricklink", "at": "name of x90: 33mm ID", "basis": "stated", "value": 3.3 },
+      { "source": "ldraw-library", "at": "85546.dat, the inside of the band", "basis": "geometry", "value": 3.15 }
+    ]
+  }
+]

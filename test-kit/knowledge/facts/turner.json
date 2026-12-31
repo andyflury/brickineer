@@ -1,0 +1,82 @@
+[
+  {
+    "id": "motor-turner-no-load-speed",
+    "class": null,
+    "parts": [
+      "turner"
+    ],
+    "kind": "limit",
+    "text": {
+      "en": "Speed of the turner without load: {value}."
+    },
+    "unit": "rpm",
+    "evidence": [
+      {
+        "source": "slats",
+        "at": "the turner",
+        "basis": "stated",
+        "value": 60
+      }
+    ]
+  },
+  {
+    "id": "motor-turner-no-load-current",
+    "class": null,
+    "parts": [
+      "turner"
+    ],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the turner without load: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      {
+        "source": "slats",
+        "at": "the turner",
+        "basis": "stated",
+        "value": 0.1
+      }
+    ]
+  },
+  {
+    "id": "motor-turner-stall-torque",
+    "class": null,
+    "parts": [
+      "turner"
+    ],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which the turner stalls: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      {
+        "source": "slats",
+        "at": "the turner",
+        "basis": "stated",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "id": "motor-turner-stall-current",
+    "class": null,
+    "parts": [
+      "turner"
+    ],
+    "kind": "limit",
+    "text": {
+      "en": "Current of the turner held fast: {value}."
+    },
+    "unit": "A",
+    "evidence": [
+      {
+        "source": "slats",
+        "at": "the turner",
+        "basis": "stated",
+        "value": 1
+      }
+    ]
+  }
+]

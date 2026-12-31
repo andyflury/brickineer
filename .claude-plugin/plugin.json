@@ -1,0 +1,42 @@
+{
+  "name": "brickineer",
+  "displayName": "Brickineer",
+  "version": "0.2.0",
+  "description": "Design buildable LEGO Technic models from the parts your family owns, or from parts you order for the model, with checks, renders and step-by-step instructions for a tablet. LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this project.",
+  "author": { "name": "Andy Flury", "url": "https://github.com/andyflury" },
+  "homepage": "https://brickineer.com",
+  "repository": "https://github.com/andyflury/brickineer",
+  "license": "MIT",
+  "keywords": ["lego", "technic", "design", "children", "building", "3d"],
+  "icon": "./.claude-plugin/icon.svg",
+  "documentationUrl": "https://github.com/andyflury/brickineer#readme",
+  "supportUrl": "https://github.com/andyflury/brickineer/discussions",
+  "privacyPolicyUrl": "https://brickineer.com/en/privacy",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "Language of new workspaces and models, and of what the child sees: en or de",
+      "options": ["en", "de"],
+      "default": "en"
+    },
+    "workspace": {
+      "type": "string",
+      "title": "Workspace folder",
+      "description": "Folder with your inventory and models; /brickineer:setup creates it",
+      "default": "~/my-brickineer"
+    },
+    "openaiApiKey": {
+      "type": "string",
+      "title": "OpenAI API key (optional)",
+      "description": "Concept pictures while brainstorming. Leave empty to turn them off",
+      "sensitive": true
+    },
+    "rebrickableApiKey": {
+      "type": "string",
+      "title": "Rebrickable API key (optional)",
+      "description": "Adding the parts of your sets by set number. Leave empty to turn it off",
+      "sensitive": true
+    }
+  }
+}

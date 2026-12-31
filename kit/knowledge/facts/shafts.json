@@ -1,0 +1,299 @@
+[
+  {
+    "id": "universal-joint-speed-swing",
+    "class": "universal-joint",
+    "parts": ["9244c01", "9244ac01", "62520c01"],
+    "kind": "rule",
+    "text": {
+      "en": "Behind a universal joint bent by the angle b the speed swings between cos b and 1/cos b of the speed before it, at worst 6 % too fast at 20 degrees, 15 % at 30 and 41 % at 45.",
+      "de": "Hinter einem Kardangelenk mit dem Winkel b schwankt die Drehzahl zwischen cos b und 1/cos b der Drehzahl davor, höchstens 6 % zu schnell bei 20 Grad, 15 % bei 30 und 41 % bei 45."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "wikipedia", "at": "Universal_joint", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "universal-joint-free-end",
+    "class": "universal-joint",
+    "parts": ["9244c01", "9244ac01", "62520c01"],
+    "kind": "rule",
+    "text": {
+      "en": "Hold the shafts on both sides of a universal joint, because a free end whips.",
+      "de": "Halte die Achsen auf beiden Seiten eines Kardangelenks, denn ein freies Ende schlägt aus."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 102914", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "universal-joint-holes-crack",
+    "class": "universal-joint",
+    "parts": ["9244c01", "9244ac01"],
+    "kind": "rule",
+    "text": {
+      "en": "Under a high torque the axle holes of a universal joint can crack.",
+      "de": "Bei hohem Drehmoment können die Achslöcher eines Kardangelenks reissen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 102914", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "bend-limit-62520c01",
+    "class": "universal-joint",
+    "parts": ["62520c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Largest angle by which universal joint 62520c01 bends: {value}.",
+      "de": "Grösster Winkel, um den das Kardangelenk 62520c01 knickt: {value}."
+    },
+    "unit": "degrees",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Universal joints\"", "basis": "measured", "value": 65 }
+    ]
+  },
+  {
+    "id": "universal-joint-62520c01-torque",
+    "class": "universal-joint",
+    "parts": ["62520c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which universal joint 62520c01 comes apart: {value}.",
+      "de": "Drehmoment, bei dem das Kardangelenk 62520c01 auseinanderspringt: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Universal joints\", measured on 62520c01", "basis": "measured", "value": 40 }
+    ]
+  },
+  {
+    "id": "universal-joint-9244c01-torque",
+    "class": "universal-joint",
+    "parts": ["9244c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which universal joint 9244c01 comes apart: {value}.",
+      "de": "Drehmoment, bei dem das Kardangelenk 9244c01 auseinanderspringt: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": []
+  },
+  {
+    "id": "universal-joint-9244ac01-torque",
+    "class": "universal-joint",
+    "parts": ["9244ac01"],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which universal joint 9244ac01 comes apart: {value}.",
+      "de": "Drehmoment, bei dem das Kardangelenk 9244ac01 auseinanderspringt: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": []
+  },
+  {
+    "id": "universal-joint-pair-phase",
+    "class": "universal-joint-pair",
+    "parts": ["9244c01", "9244ac01", "62520c01"],
+    "kind": "rule",
+    "text": {
+      "en": "Two universal joints cancel each other's swing when both bend by the same angle and both yokes of the shaft between them lie in one plane.",
+      "de": "Zwei Kardangelenke gleichen ihre Schwankung aus, wenn beide um denselben Winkel knicken und die beiden Gabeln der Achse dazwischen in einer Ebene liegen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "wikipedia", "at": "Universal_joint", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "universal-joint-pair-quarter-turn",
+    "class": "universal-joint-pair",
+    "parts": ["9244c01", "9244ac01", "62520c01"],
+    "kind": "rule",
+    "text": {
+      "en": "A quarter turn between the two yokes of the middle shaft doubles the swing instead of cancelling it.",
+      "de": "Eine Vierteldrehung zwischen den beiden Gabeln der mittleren Achse verdoppelt die Schwankung, statt sie auszugleichen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "a quarter turn apart both joints are fastest together, at 1/cos b · 1/cos b", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "cv-joint-pulls-out",
+    "class": "constant-velocity-joint",
+    "parts": ["32494", "52730", "52731"],
+    "kind": "rule",
+    "text": {
+      "en": "A constant-velocity joint pulls out when it bends beyond its largest angle or carries a high torque.",
+      "de": "Ein Gleichlaufgelenk rutscht heraus, wenn es über seinen grössten Winkel knickt oder viel Kraft übertragen muss."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 102914", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "bend-limit-32494",
+    "class": "constant-velocity-joint",
+    "parts": ["32494"],
+    "kind": "limit",
+    "text": {
+      "en": "Largest angle by which constant-velocity joint 32494 bends: {value}.",
+      "de": "Grösster Winkel, um den das Gleichlaufgelenk 32494 knickt: {value}."
+    },
+    "unit": "degrees",
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 102914", "basis": "stated", "value": 25 }
+    ]
+  },
+  {
+    "id": "bend-limit-52731",
+    "class": "constant-velocity-joint",
+    "parts": ["52731"],
+    "kind": "limit",
+    "text": {
+      "en": "Largest angle by which constant-velocity joint 52731 bends: {value}.",
+      "de": "Grösster Winkel, um den das Gleichlaufgelenk 52731 knickt: {value}."
+    },
+    "unit": "degrees",
+    "evidence": [
+      { "source": "new-elementary", "at": "on the ball type joint, about 40", "basis": "rough", "value": 40 }
+    ]
+  },
+  {
+    "id": "sliding-shaft-depth",
+    "class": "sliding-shaft",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "A sliding axle sits less deep in its hole the longer the drive gets, so seat it as deep as the travel allows."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/linear-actuators.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "axle-elastic-twist-torque",
+    "class": "long-shaft",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Torque from which a plastic axle visibly twists and springs back: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Axles\"", "basis": "rough", "value": 30 }
+    ]
+  },
+  {
+    "id": "axle-twist-torque",
+    "class": "long-shaft",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which a plastic axle twists for good: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Axles\", an imprecise estimate from a test video", "basis": "rough", "value": 50 }
+    ]
+  },
+  {
+    "id": "axle-break-torque",
+    "class": "long-shaft",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which a plastic axle breaks: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Axles\"", "basis": "rough", "value": 70 }
+    ]
+  },
+  {
+    "id": "axle-joiner-59443-torque",
+    "class": "long-shaft",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which axle joiner 59443 breaks: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Gears and other parts\"", "basis": "measured", "value": 160 }
+    ]
+  },
+  {
+    "id": "pivot-shaft-on-axis",
+    "class": "drive-through-a-pivot",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Lead the shaft along the axis of the pivot, so that turning the pivot neither bends it nor winds it up."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/turntable-slewing.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "pivot-shaft-creeps",
+    "class": "drive-through-a-pivot",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "While the machine slews, the shaft through the pivot turns against the gears on top, so what it drives creeps by the slewing angle times the ratio between them."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/turntable-slewing.md", "basis": "stated" },
+      { "source": "own-derivation", "at": "seen from the upper body the shaft turns by the slewing angle, and the mesh on it passes that on by its ratio", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "turntable-open-centre",
+    "class": "drive-through-a-pivot",
+    "parts": ["48452cx1"],
+    "kind": "rule",
+    "text": {
+      "en": "The open centre of turntable 48452cx1 lets a shaft pass, held in round holes above and below and never in the turntable itself."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/turntable-slewing.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "chain-tension",
+    "class": "chain-drive",
+    "parts": ["3711"],
+    "kind": "rule",
+    "text": {
+      "en": "A loose chain skips under load, and a tight one wastes power.",
+      "de": "Eine lose Kette springt unter Last über, eine straffe kostet Kraft."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "mit-6270", "at": "chapter 7, on chain", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "chain-large-gears",
+    "class": "chain-drive",
+    "parts": ["3711"],
+    "kind": "rule",
+    "text": {
+      "en": "A chain runs better on large gears than on small ones.",
+      "de": "Eine Kette läuft auf grossen Zahnrädern besser als auf kleinen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "mit-6270", "at": "chapter 7, on chain", "basis": "stated" }
+    ]
+  }
+]

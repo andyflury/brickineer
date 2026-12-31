@@ -1,0 +1,7 @@
+0 Plug
+0 Name: plug.dat
+0 Drawn for the tests of Brickineer's engine
+
+1 16 0 0 -12.5 4.5 0 0 0 4.5 0 0 0 25 tube.dat
+1 16 0 0 -12.5 4.5 0 0 0 4.5 0 0 0 1 disc.dat
+1 16 0 0 12.5 4.5 0 0 0 4.5 0 0 0 1 disc.dat

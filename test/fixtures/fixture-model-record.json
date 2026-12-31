@@ -1,0 +1,94 @@
+{
+ "rolling-chassis": {
+  "mpd": "14bbdac2c7e2a5ff809cb24366861fe98a7c7a3df0077589dcbdefb291335c47",
+  "findings": {
+   "rolling-chassis": [
+    {
+     "check": "inventory",
+     "severity": "info",
+     "code": "stock-low",
+     "message": "little is left of 1 kind of part: 56145c01 0 of 4"
+    },
+    {
+     "check": "kinematics",
+     "severity": "info",
+     "code": "shaft-load",
+     "message": "if what p11 (58120c01) turns is held fast, p9 (3708) takes at most 45 N·cm of the 50 at which an axle twists for good"
+    },
+    {
+     "check": "structure",
+     "severity": "info",
+     "code": "cable-run",
+     "message": "cables to bridge in a straight line, length not measured: p11 (58120c01) 162 LDU to p29 (58119c01)"
+    },
+    {
+     "check": "stability",
+     "severity": "info",
+     "code": "stands",
+     "message": "the model stands: centre of mass of 404.2 g at 88.9 LDU above the table, 141 LDU inside the support polygon of 4 parts"
+    }
+   ]
+  }
+ },
+ "tracked-vehicle": {
+  "mpd": "f60066ee0e0b1e14b2e1b0e52ae784a95966e51ac5086cf547c2757820dfadd8",
+  "findings": {
+   "tracked-vehicle": [
+    {
+     "check": "inventory",
+     "severity": "info",
+     "code": "stock-low",
+     "message": "little is left of 4 kinds of part: 57519 0 of 4, 57518 1 of 61, 4265c 1 of 9, 2730 1 of 7"
+    },
+    {
+     "check": "inventory",
+     "severity": "info",
+     "code": "count-first",
+     "message": "2 kinds of part to count before the build, because the model uses more than 50% of an estimated count: 2730 6 of 10, 4265c 8 of 13"
+    },
+    {
+     "check": "kinematics",
+     "severity": "warning",
+     "code": "tread-unswept",
+     "message": "the 30 links from track-loop@6/p1 do not move in the motion sweep, so the tread is only checked in its assembled pose"
+    },
+    {
+     "check": "kinematics",
+     "severity": "warning",
+     "code": "tread-unswept",
+     "message": "the 30 links from track-loop@7/p1 do not move in the motion sweep, so the tread is only checked in its assembled pose"
+    },
+    {
+     "check": "kinematics",
+     "severity": "warning",
+     "code": "drive-load",
+     "message": "if what motor-block@4/p0 (58120c01) \"Kette\" turns is held fast, p1 (44294) takes up to 75 N·cm without friction, 3 while the track slips; an axle twists for good from about 50. Assumed: stall torque 15 N·cm, the higher published; grip 0.25 of tread 57518; all 541 g on the track."
+    },
+    {
+     "check": "kinematics",
+     "severity": "warning",
+     "code": "drive-load",
+     "message": "if what motor-block@5/p0 (58120c01) \"Kette\" turns is held fast, p18 (44294) takes up to 75 N·cm without friction, 3 while the track slips; an axle twists for good from about 50. Assumed: stall torque 15 N·cm, the higher published; grip 0.25 of tread 57518; all 541 g on the track."
+    },
+    {
+     "check": "structure",
+     "severity": "warning",
+     "code": "cantilever",
+     "message": "p51 (58123c01) reaches 96 LDU beyond its outermost connection"
+    },
+    {
+     "check": "structure",
+     "severity": "info",
+     "code": "cable-run",
+     "message": "cables to bridge in a straight line, length not measured: motor-block@5/p0 (58120c01) 147 LDU to p43 (58119c01); motor-block@4/p0 (58120c01) 125 LDU to p51 (58123c01); p51 (58123c01) 85 LDU to p43 (58119c01)"
+    },
+    {
+     "check": "stability",
+     "severity": "info",
+     "code": "stands",
+     "message": "the model stands: centre of mass of 541.1 g at 113.9 LDU above the table, 144 LDU inside the support polygon of 20 parts"
+    }
+   ]
+  }
+ }
+}

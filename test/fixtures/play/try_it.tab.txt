@@ -1,0 +1,15 @@
+{
+"format":"2.0",
+"title":"Try it",
+"show":"world",
+"physics":6,
+"result":"simulated",
+"place":{"like":"desk","without":["mug","pencil","pencil_cup","book_stack","desk_plant"]},
+"about":"Move the model yourself with the sliders",
+"design":{"at":[0,0,0],"loose":["b6.b"],"flexible":["b1","b2","b3","b4","b5","b6"],"standIns":{"b1.b":[{"box":[64,48,4.8],"at":[0,0,-0.8]}],"b1.p6":[],"b1.p7":[],"b1.p8":[],"b1.p9":[],"b1.p10":[],"b1.p11":[],"b1.p12":[],"b1.p13":[],"b1.p14":[],"b2.b":[],"b2.p15":[],"b2.p16":[],"b2.p17":[],"b2.p18":[],"b2.p19":[],"b2.p20":[],"b2.p21":[],"b2.p22":[],"b3.b":[],"b3.p23":[],"b3.p24":[],"b4.b":[],"b4.p25":[],"b4.p26":[],"b5.b":[],"b6.b":[]}},
+"joints":{"j1":{"sound":"motor"},"j2":{"sound":"motor"},"j3":{"sound":"motor"}},
+"props":{"load":{"shapes":[{"cylinder":[30,24],"color":"#6b7075"}],"material":"1018 steel","grams":"load_g","at":[92,-20,22.18]}},
+"ropes":[{"path":[["b3",0,0,-4.8],["b2",24,-16,32],["b5",0,40,0]],"color":"#1b2a34","d":0.8,"winds":{"joint":"j2","d":12.04,"way":1}},{"path":[["b4",0,0,-4.8],["b5",-2,43.46,8],["b5",3.46,42,8],["b6",0,0,-4]],"color":"#b40000","d":0.8,"winds":{"joint":"j3","d":13.82,"way":1}},{"path":[["b6",0,0,-9.6],["load",0,0,12]],"color":"#333333","d":0.8}],
+"camera":{"from":[45,12],"at":[34,-5,70],"span":315},
+"scenes":[{"title":"Play","seconds":30,"sliders":[{"name":"Turning","id":"to_j1","range":[-720,720],"value":0,"step":1,"unit":"°"},{"name":"Boom","id":"to_j2","range":[-509,225],"value":0,"step":1,"unit":"°"},{"name":"Hook","id":"to_j3","range":[-449,583],"value":0,"step":1,"unit":"°"},{"name":"Load","id":"load_g","range":["5 g","1000 g"],"value":"50 g","step":"5 g","shownAs":"mass (g)","on":"load"}],"electronics":{"loop":{},"outputs":[{"motor":"j1","to":"to_j1","speed":"180 deg/s","most":"0.5 N·m"},{"motor":"j2","to":"to_j2","speed":"180 deg/s","most":"0.5 N·m"},{"motor":"j3","to":"to_j3","speed":"180 deg/s","most":"0.5 N·m"}]},"steps":[]}]
+}

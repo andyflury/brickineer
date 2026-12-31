@@ -1,0 +1,12 @@
+Brickineer
+Copyright (c) 2026 Andy Flury and Brickineer contributors
+
+The code is under the MIT licence, which stands in LICENSE. That licence does not cover the following, which this repository also holds or produces:
+
+- The part catalog, derived from the LDraw parts library and the LDCad shadow library: CC BY-SA 4.0, but for the data of others it names. See kit/parts/LICENSE.md.
+- The picture docs/robot.jpg, made from an example model of the website: (c) Brickineer, CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/.
+- The knowledge base in kit/knowledge/: no public licence, for use as part of Brickineer only. See kit/knowledge/LICENSE.md.
+- The data of others in the test fixtures: see test/fixtures/LICENSE.md.
+- The models families share to the community library: CC BY-SA 4.0.
+
+LEGO is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this project.

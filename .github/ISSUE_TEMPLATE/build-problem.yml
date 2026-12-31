@@ -1,0 +1,35 @@
+name: Build problem
+description: A model did not build or did not work on real bricks.
+labels: [build-problem]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: The model's name, and where it came from.
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: Step
+      description: The step number in the viewer where it went wrong, or "finished model".
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did not fit, fell apart, jammed, tipped over or did not move as the viewer shows.
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Drag photos of the problem here. Please keep children's faces and names out of them.
+  - type: textarea
+    id: parts
+    attributes:
+      label: Parts used instead
+      description: Any part you swapped or were missing.

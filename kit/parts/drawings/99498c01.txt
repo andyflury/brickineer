@@ -1,0 +1,36 @@
+  sketch s1 on xz(-24) { o = slot(from: [0, 0], to: [0, 16], width: 23.6) }
+  a1 = extrude(s1, 15)
+  a2 = extrude(s1, 1.5, from: 15)
+  color a2 "#646464"
+  sketch s2 on xz(-12) { o = rect(24, 17, center: [0, 8]) }
+  a3 = extrude(s2, 4.5)
+  color a3 "#646464"
+  sketch s3 on xz(-7.5) { o = slot(from: [0, 0], to: [0, 16], width: 23) - polygon([[4, 12.4], [8.7, 12.4], [8.7, 17], [7.4, 20.6], [4, 23.8]]) - polygon([[-4, 12.4], [-8.7, 12.4], [-8.7, 17], [-7.4, 20.6], [-4, 23.8]]) - polygon([[4, 3.6], [8.7, 3.6], [8.7, -1], [7.4, -4.6], [4, -7.8]]) - polygon([[-4, 3.6], [-8.7, 3.6], [-8.7, -1], [-7.4, -4.6], [-4, -7.8]]) - repeat(circle(d: 4.8), at: [[0, -8], [0, 8], [0, 16], [0, 24], [-8, 8], [8, 8]]) - circle(d: 7.2) }
+  a4 = extrude(s3, 6.3)
+  color a4 "#646464"
+  sketch s4 on xz(-16) { o = circle(d: 7.2) }
+  c1 = cut(s4, depth: 8)
+  sketch s5 on xz(-7.5) { o = circle(d: 7.2) - rect(4.8, 1.8) - rect(1.8, 4.8) }
+  a5 = extrude(s5, 7.5)
+  color a5 "#d67923"
+  a6 = extrude(s5, 8, from: -16.5)
+  color a6 "#d67923"
+  sketch s6 on yz(12) { o = repeat(circle(d: 6.6), at: [[4, 0], [4, 16]]) }
+  c2 = cut(s6, depth: 3.6)
+  c3 = cut(s6, from: 20.4, depth: 3.6)
+  sketch s7 on yz(4) { o = repeat(circle(d: 7.2), at: [[4, 0], [4, 16]]) - repeat(circle(d: 4.8), at: [[4, 0], [4, 16]]) }
+  a7 = extrude(s7, 8)
+  color a7 "#646464"
+  a8 = extrude(s7, 8, from: -16)
+  color a8 "#646464"
+  sketch s8 on xz(-55.4) { o = circle(d: 23.6, center: [0, 16]) + rect(23.6, 12, center: [0, 10]) }
+  a9 = extrude(s8, 31.4)
+  sketch s9 on yz(4.8) { o = repeat(slot(from: [36, 0], to: [36, 5], width: 7.2), at: [[0, 0], [16, 0]]) - repeat(circle(d: 4.8), at: [[36, 0], [52, 0]]) }
+  a10 = extrude(s9, 7.2)
+  a11 = extrude(s9, 7.2, from: -16.8)
+  sketch s10 on xz(-55.5) { o = slot(from: [-1.8, 24.6], to: [1.8, 24.6], width: 1.4) }
+  a12 = extrude(s10, 1)
+  color a12 "#1b2a34"
+  sketch s11 on xz(-1.2) { o = slot(from: [0, 0], to: [0, 16], width: 22.4) - polygon([[4, 12.4], [8.7, 12.4], [8.7, 17], [7.4, 20.6], [4, 23.8]]) - polygon([[-4, 12.4], [-8.7, 12.4], [-8.7, 17], [-7.4, 20.6], [-4, 23.8]]) - polygon([[4, 3.6], [8.7, 3.6], [8.7, -1], [7.4, -4.6], [4, -7.8]]) - polygon([[-4, 3.6], [-8.7, 3.6], [-8.7, -1], [-7.4, -4.6], [-4, -7.8]]) - repeat(circle(d: 6.4), at: [[0, -8], [0, 8], [0, 16], [0, 24], [-8, 8], [8, 8]]) - circle(d: 7.2) }
+  a13 = extrude(s11, 0.8)
+  color a13 "#646464"

@@ -1,0 +1,30 @@
+name: Bug
+description: A command, check, render or viewer fails or gives a wrong result.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran or did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The command and its full output. Never paste API keys or settings.local.json.
+      render: text
+  - type: textarea
+    id: doctor
+    attributes:
+      label: brickineer doctor
+      description: The output of `brickineer doctor` (ask Claude to run it; in a checkout `bin/brickineer doctor`). Leave empty for a problem on the site.
+      render: text
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: Linux distribution or Windows with WSL, and the Brickineer version (under /plugin > brickineer) or, in a checkout, the commit (git rev-parse --short HEAD).
+    validations:
+      required: true

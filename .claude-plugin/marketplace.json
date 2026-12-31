@@ -1,0 +1,24 @@
+{
+  "name": "brickineer",
+  "owner": { "name": "Andy Flury", "url": "https://github.com/andyflury" },
+  "description": "The Brickineer plugin for Claude Code",
+  "plugins": [
+    {
+      "name": "brickineer",
+      "source": "./",
+      "description": "Design buildable LEGO Technic models from the parts your family owns, or from parts you order for the model, with checks, renders and step-by-step instructions for a tablet. LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this project.",
+      "category": "education",
+      "skills": [
+        "./.claude/skills/brainstorm-model",
+        "./.claude/skills/design-model",
+        "./.claude/skills/design-retro",
+        "./.claude/skills/feedback",
+        "./.claude/skills/order-parts",
+        "./.claude/skills/play-model",
+        "./.claude/skills/scan-inventory",
+        "./.claude/skills/setup",
+        "./.claude/skills/share-model"
+      ]
+    }
+  ]
+}

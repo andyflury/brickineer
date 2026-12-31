@@ -1,0 +1,38 @@
+  sketch s1 on xz(-44) { o = circle(d: 37.6) + spin(path([17, -7.3], line([18.4, -7.3]), arc([18.4, 7.3], through: [19.74, 0]), line([17, 7.3])), count: 4) + spin(polygon([[13, 11], [14.8, 12.2], [16.2, 10.3], [14.4, 9]]), count: 4) + spin(polygon([[11, 13], [12.2, 14.8], [10.3, 16.2], [9, 14.4]]), count: 4) }
+  a1 = extrude(s1, 35)
+  sketch s2 on xz(-9) { o = circle(d: 39.2) }
+  a2 = extrude(s2, 1.5)
+  color a2 "#646464"
+  sketch s3 on xz(-7.5) { o = circle(d: 39.2) - circle(d: 30) - repeat(circle(d: 4.8), at: [[0, -16], [0, 16]]) }
+  a3 = extrude(s3, 6.5)
+  color a3 "#646464"
+  sketch s4 on xz(-7.5) { o = slot(from: [0, -16], to: [0, 16], width: 7.2) + slot(from: [-8, 0], to: [8, 0], width: 7.2) - repeat(circle(d: 4.8), at: [[-8, 0], [8, 0], [0, -16], [0, -8], [0, 8], [0, 16]]) - circle(d: 7.2) }
+  a4 = extrude(s4, 6.5)
+  color a4 "#646464"
+  sketch s5 on xz(-1) { o = slot(from: [0, -16], to: [0, 16], width: 7.2) + slot(from: [-8, 0], to: [8, 0], width: 7.2) - repeat(circle(d: 6.4), at: [[-8, 0], [8, 0], [0, -16], [0, -8], [0, 8], [0, 16]]) - circle(d: 7.2) }
+  a5 = extrude(s5, 0.8)
+  color a5 "#646464"
+  sketch s6 on xz(-7.5) { o = circle(d: 7.2) - rect(4.8, 1.8) - rect(1.8, 4.8) }
+  a6 = extrude(s6, 7.5)
+  color a6 "#d67923"
+  sketch s7 on xz(-16) { o = spin(path([17, -5], line([19.2, -5]), arc([19.2, 5], through: [19.82, 0]), line([17, 5])), count: 4) }
+  a7 = extrude(s7, 7)
+  color a7 "#646464"
+  sketch s8 on yz(20) { o = circle(d: 6.6, center: [4, 0]) }
+  c1 = cut(s8, depth: 7)
+  c2 = cut(s8, from: 33, depth: 7)
+  sketch s9 on yz(13) { o = circle(d: 7, center: [4, 0]) - circle(d: 4.8, center: [4, 0]) }
+  a8 = extrude(s9, 7)
+  color a8 "#646464"
+  a9 = extrude(s9, 7, from: -33)
+  color a9 "#646464"
+  sketch s10 on yz(-18.6) { o = polygon([[43, -5.5], [45.5, -5.5], [48, -4.4], [48, 4.4], [45.5, 5.5], [43, 5.5]]) }
+  a10 = extrude(s10, 37.2)
+  sketch s11 on yz(-20) { o = circle(d: 7, center: [44, 0]) }
+  a11 = extrude(s11, 40)
+  sketch s12 on yz(20) { o = circle(d: 4.8, center: [44, 0]) }
+  c3 = cut(s12, depth: 8)
+  c4 = cut(s12, from: 32, depth: 8)
+  sketch s13 on xz(-44.1) { o = slot(from: [-1.8, 17], to: [1.8, 17], width: 1.2) }
+  a12 = extrude(s13, 1)
+  color a12 "#1b2a34"

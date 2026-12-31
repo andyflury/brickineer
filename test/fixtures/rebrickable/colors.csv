@@ -1,0 +1,12 @@
+id,name,rgb,is_trans,num_parts,num_sets,y1,y2
+0,Test Black,000000,False,1,1,2001,2002
+1,Test Blue,000000,False,1,1,2001,2002
+4,Test Red,000000,False,1,1,2001,2002
+7,Test Old Grey,000000,False,1,1,2001,2002
+14,Test Yellow,000000,False,1,1,2001,2002
+57,Test Neon,000000,False,1,1,2001,2002
+182,Test Clear Orange,000000,False,1,1,2001,2002
+313,Test Ship Blue,000000,False,1,1,2001,2002
+1051,Test Soft Blue,000000,False,1,1,2001,2002
+1098,Glitter Test,000000,False,1,1,2001,2002
+2000,Test Teal,000000,False,1,1,2001,2002

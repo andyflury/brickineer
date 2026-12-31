@@ -1,0 +1,538 @@
+[
+  {
+    "id": "spur-gear-8-teeth-breaks",
+    "class": "spur-reduction",
+    "parts": ["3647", "10928"],
+    "kind": "rule",
+    "text": {
+      "en": "An 8 tooth gear breaks easily, so keep it away from the shaft with the highest torque."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 3, on the 8 tooth gear", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "spur-gear-shafts-spread",
+    "class": "spur-reduction",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Two gears push each other aside, so a frame that gives way lets them move apart, and their teeth skip."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "volcanorupt", "at": "\"Differences between worms and regulars\", on how other gears push", "basis": "stated" },
+      { "source": "mit-6270", "at": "chapter 7, section 7.2, on gears too far apart", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "gear-tooth-phase",
+    "class": "spur-reduction",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "No check sees how the teeth of two gears line up, so on the bricks one of them may have to be turned by up to one tooth."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/spur-gear-trains.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "gear-friction-coefficient",
+    "class": "spur-reduction",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Friction coefficient between the teeth of two gears and of an axle in a round hole: {value}."
+    },
+    "unit": "grip",
+    "evidence": []
+  },
+  {
+    "id": "gear-8-teeth-torque",
+    "class": "spur-reduction",
+    "parts": ["3647", "10928"],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which an 8 tooth gear bends or skips on another gear: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Gears and other parts\", a very rough estimate of 40 to 60", "basis": "rough", "value": [40, 60] }
+    ]
+  },
+  {
+    "id": "gear-40-teeth-torque",
+    "class": "spur-reduction",
+    "parts": ["3649"],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which a 40 tooth gear gives way: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Gears and other parts\", an inaccurate estimate", "basis": "rough", "value": 200 }
+    ]
+  },
+  {
+    "id": "compound-train-ratio",
+    "class": "compound-train",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "The ratio of a train is the product of its stages, and the torque grows by the same factor from shaft to shaft."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, sections 1 and 4", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "compound-train-second-mesh",
+    "class": "compound-train",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "A gear must not touch a gear of the next stage, because a second mesh locks the train, so give each stage a plane of its own."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/spur-gear-trains.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "compound-train-factors-5-and-9",
+    "class": "compound-train",
+    "parts": ["32269", "32498", "3649"],
+    "kind": "rule",
+    "text": {
+      "en": "Gears of 20 and 40 teeth bring the factor 5 into a ratio, and gears of 36 teeth the factor 9."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "20 = 4 · 5, 40 = 8 · 5, 36 = 4 · 9", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "compound-train-backdrive-test",
+    "class": "compound-train",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Turned by hand from its output with the motor taken off, a good train without a worm runs on for a second or two, and one that stops at once binds somewhere."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "mit-6270", "at": "chapter 7, on testing a gear train", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "idler-ratio",
+    "class": "idler-and-direction-change",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "A gear that only passes the rotation on leaves the ratio alone and turns the direction round."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, sections 2 and 4", "basis": "stated" },
+      { "source": "own-derivation", "at": "z2/z1 · z3/z2 = z3/z1, and each mesh reverses the direction", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "idler-losses",
+    "class": "idler-and-direction-change",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Each gear in between adds friction and play, so use no more of them than the distance needs."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, sections 5 and 6", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "off-lattice-tight-or-wide",
+    "class": "off-lattice-mesh",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Two gears too close together bind, and too far apart they skip under load."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "mit-6270", "at": "chapter 7, on diagonal meshes", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "off-lattice-wide-is-safer",
+    "class": "off-lattice-mesh",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Where no offset fits exactly, a pair bears standing a little too wide, with more play, better than standing too tight."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "mrob", "at": "notes on spacing", "basis": "stated" },
+      { "source": "bricknerd", "at": "on diagonal and half-stud spacings", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "off-lattice-half-stud-bricks",
+    "class": "off-lattice-mesh",
+    "parts": ["6541", "32000"],
+    "kind": "rule",
+    "text": {
+      "en": "Bricks 6541 and 32000 have their holes under the studs, half a stud off the holes of other Technic bricks, which opens offsets with half a stud."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "ldraw-library", "at": "parts/6541.dat and parts/32000.dat", "basis": "geometry" }
+    ]
+  },
+  {
+    "id": "bevel-bracing",
+    "class": "bevel-right-angle",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Hold both shafts close to a bevel mesh, because the pair touches over a small area and slips when the frame flexes."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "volcanorupt", "at": "on bevel gears", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "bevel-skipped-teeth",
+    "class": "bevel-right-angle",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "A bevel pair that has skipped has deformed teeth and skips sooner the next time."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 102914", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "crown-gear-load",
+    "class": "crown-right-angle",
+    "parts": ["3650a"],
+    "kind": "rule",
+    "text": {
+      "en": "The crown gear with 24 teeth lets them slip when the load is high, so use it where little torque passes and bevel gears elsewhere."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "mit-6270", "at": "chapter 7, on the crown gear", "basis": "stated" },
+      { "source": "sariel", "at": "Gears Tutorial, section 3, on the 24 tooth gear with crown, which it calls weak", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "knob-wheel-ripple",
+    "class": "knob-wheel-right-angle",
+    "parts": ["32072"],
+    "kind": "rule",
+    "text": {
+      "en": "A knob wheel has only four teeth, so its speed ripples, and it shakes, squeaks and wears."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 102914", "basis": "stated" },
+      { "source": "eurobricks", "at": "thread 198474", "basis": "stated" },
+      { "source": "sariel", "at": "Gears Tutorial, Appendix A, on uneven speed and wear with four teeth", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "knob-wheel-load",
+    "class": "knob-wheel-right-angle",
+    "parts": ["32072"],
+    "kind": "rule",
+    "text": {
+      "en": "Builders disagree on what a knob wheel bears, from a very high torque to chipped teeth after long runs, so try it under the load it is meant for."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 102914", "basis": "stated" },
+      { "source": "eurobricks", "at": "thread 198474", "basis": "stated" },
+      { "source": "sariel", "at": "Gears Tutorial, Appendix A, on the higher torque it bears and on wear where it meshes", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "worm-holds-load",
+    "class": "worm-drive-long-worm",
+    "parts": ["4716", "32905"],
+    "kind": "rule",
+    "text": {
+      "en": "The wheel cannot turn the worm, so the load stays where it is when the motor stops.",
+      "de": "Das Zahnrad kann das Schneckenrad nicht drehen, darum bleibt die Last stehen, wenn der Motor anhält."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 3, on the worm gear", "basis": "stated" },
+      { "source": "brickineer-wiki", "at": "mechanisms/worm-winch.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "worm-holding-friction",
+    "class": "worm-drive-long-worm",
+    "parts": ["4716", "32905"],
+    "kind": "limit",
+    "text": {
+      "en": "A long worm holds its load as long as the friction coefficient of its teeth is above {value}.",
+      "de": "Ein langes Schneckenrad hält die Last, solange der Reibwert seiner Zähne über {value} liegt."
+    },
+    "unit": "grip",
+    "evidence": [
+      { "source": "own-derivation", "at": "lead π mm over the pitch circle 2π · 4 mm of a worm spaced like an 8 tooth gear gives tan(lead angle) = 1/8", "basis": "formula", "value": 0.125 },
+      { "source": "eurobricks", "at": "thread 132557", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "worm-efficiency",
+    "class": "worm-drive-long-worm",
+    "parts": ["4716", "32905"],
+    "kind": "limit",
+    "text": {
+      "en": "Share of the power that a long worm passes on: {value}.",
+      "de": "Anteil der Leistung, den ein langes Schneckenrad weitergibt: {value}."
+    },
+    "unit": "share",
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 5", "basis": "stated", "value": 0.67 },
+      { "source": "eurobricks", "at": "thread 132557", "basis": "rough", "value": [0.5, 0.6] }
+    ]
+  },
+  {
+    "id": "worm-pushes-along-axle",
+    "class": "worm-drive-long-worm",
+    "parts": ["4716", "32905"],
+    "kind": "rule",
+    "text": {
+      "en": "Under load a worm pushes itself along its axle, so put a bush or a wall at both of its ends.",
+      "de": "Unter Last schiebt sich ein Schneckenrad auf seiner Achse weg, darum gehört an beide Enden eine Buchse oder eine Wand."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 3, on the worm gear", "basis": "stated" },
+      { "source": "brickineer-wiki", "at": "mechanisms/worm-winch.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "worm-heat",
+    "class": "worm-drive-long-worm",
+    "parts": ["4716", "32905"],
+    "kind": "rule",
+    "text": {
+      "en": "A worm that carries a high torque for a long time gets hot from friction.",
+      "de": "Ein Schneckenrad, das lange viel Kraft übertragen muss, wird durch die Reibung heiss."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 5", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "worm-short-is-thicker",
+    "class": "worm-drive-short-worm",
+    "parts": ["27938"],
+    "kind": "rule",
+    "text": {
+      "en": "The short worm is thicker than the long one, so it does not fit into a frame laid out for a long worm.",
+      "de": "Das kurze Schneckenrad ist dicker als das lange, darum passt es nicht in einen Rahmen, der für ein langes gebaut ist."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "ldraw-library", "at": "parts/27938.dat and parts/4716.dat", "basis": "geometry" }
+    ]
+  },
+  {
+    "id": "worm-on-rack-travel",
+    "class": "worm-on-rack-or-screw-feed",
+    "parts": ["4716", "3743"],
+    "kind": "rule",
+    "text": {
+      "en": "A worm moves a rack by one tooth for each of its turns."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "a worm has one thread, so one tooth passes it in each turn", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "worm-on-rack-fit",
+    "class": "worm-on-rack-or-screw-feed",
+    "parts": ["4716", "3743"],
+    "kind": "rule",
+    "text": {
+      "en": "A worm drives a rack, though the teeth of the two do not fit each other exactly."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "technicopedia", "at": "Fundamentals, \"Worm Gears\"", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "planetary-teeth",
+    "class": "planetary-set-in-a-turntable",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "The ring of a planetary set has as many teeth as the sun and two planets together."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "wikipedia", "at": "Epicyclic_gearing", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "planetary-ratios",
+    "class": "planetary-set-in-a-turntable",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "With S teeth on the sun and R on the ring, one turn of the carrier takes 1 + R/S turns of the sun when the ring stands still, and one turn of the ring R/S turns, backwards, when the carrier does."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "wikipedia", "at": "Epicyclic_gearing", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "turntable-inner-teeth",
+    "class": "planetary-set-in-a-turntable",
+    "parts": ["48452cx1"],
+    "kind": "rule",
+    "text": {
+      "en": "The base of turntable 48452cx1 has 24 teeth on its inside that a planetary set can run in, and turntables 18938 and 18939 have none."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "ldraw-library", "at": "parts/48452.dat, parts/18938.dat and parts/18939.dat", "basis": "geometry" }
+    ]
+  },
+  {
+    "id": "clutch-76019-slip-torque",
+    "class": "slip-clutch-stage",
+    "parts": ["76019"],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which clutch gear 76019 slips: {value}.",
+      "de": "Drehmoment, bei dem die Rutschkupplung 76019 rutscht: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": []
+  },
+  {
+    "id": "clutch-60c01-slip-torque",
+    "class": "slip-clutch-stage",
+    "parts": ["60c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which clutch gear 60c01 slips, by six of them: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Gears and other parts\"", "basis": "measured", "value": [3.9, 4.7] }
+    ]
+  },
+  {
+    "id": "slip-clutch-light-grey-centre",
+    "class": "slip-clutch-stage",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "The version of the 24 tooth clutch gear with a light grey centre needs more torque to slip than the one with a dark grey centre."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 3, on the 24 tooth gear with clutch", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "slip-clutch-place",
+    "class": "slip-clutch-stage",
+    "parts": ["60c01", "76019"],
+    "kind": "rule",
+    "text": {
+      "en": "Put the slip clutch right after the motor's first gear, so that it slips at the end of the travel and not at every obstacle."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 3, on the 24 tooth gear with clutch", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "slip-clutch-before-worm",
+    "class": "slip-clutch-stage",
+    "parts": ["76019", "4716"],
+    "kind": "rule",
+    "text": {
+      "en": "On a joint driven by a worm the clutch gear belongs between the motor and the worm, so that the worm holds the joint and the clutch slips at its ends."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/slip-clutch-stops.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "slip-clutch-under-load",
+    "class": "slip-clutch-stage",
+    "parts": ["76019"],
+    "kind": "rule",
+    "text": {
+      "en": "The clutch still has to turn the drive under its full load, and the stops have to hold against the slipping clutch, so try both before you rely on them."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/slip-clutch-stops.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "slip-clutch-belt",
+    "class": "slip-clutch-stage",
+    "parts": ["4185"],
+    "kind": "rule",
+    "text": {
+      "en": "A belt that slips on its pulley serves as a soft clutch in a train with small forces."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "mit-6270", "at": "chapter 7, on belts and pulleys", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "backlash-adds-up",
+    "class": "backlash-control",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Play adds up from mesh to mesh, and each later reduction divides the play before it by its ratio."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 6", "basis": "stated" },
+      { "source": "own-derivation", "at": "an angle before a reduction of n to 1 is 1/n of it after", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "backlash-by-gear",
+    "class": "backlash-control",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Small spur gears have the most play, bevel and double bevel gears much less, and a worm adds almost none of its own."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 6", "basis": "stated" }
+    ]
+  }
+]

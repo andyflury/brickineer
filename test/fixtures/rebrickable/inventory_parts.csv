@@ -1,0 +1,14 @@
+inventory_id,part_num,color_id,quantity,is_spare,img_url
+1,32316,57,2,False,https://example.invalid/32316-57.jpg
+2,32316,57,3,False,https://example.invalid/32316-57.jpg
+3,32316,182,1,False,https://example.invalid/32316-182.jpg
+3,32316,0,4,False,https://example.invalid/32316-0.jpg
+1,32316,313,1,False,https://example.invalid/32316-313.jpg
+3,32316,1051,1,False,https://example.invalid/32316-1051.jpg
+1,32316,1098,1,False,https://example.invalid/32316-1098.jpg
+4,32316,14,1,False,https://example.invalid/32316-14.jpg
+5,32316,4,1,False,https://example.invalid/32316-4.jpg
+1,2780,0,10,False,https://example.invalid/2780-0.jpg
+3,61332,0,6,False,https://example.invalid/61332-0.jpg
+3,61332,1,1,True,https://example.invalid/61332-1.jpg
+1,4459,4,2,False,https://example.invalid/4459-4.jpg

@@ -1,0 +1,18 @@
+#!/bin/sh
+# The brickineer command. Runs doctor from entry/doctor.ts, which needs no npm package, and every other command from bin/brickineer.ts. What cannot run is refused here with one line on stdout, without a double quote or a backslash, which the session-start hook puts into JSON.
+version=$(node --version 2> /dev/null)
+major=${version#v}
+if ! [ "${major%%.*}" -ge 24 ] 2> /dev/null; then
+  if [ -n "$version" ]; then found="this is $version"; else found="which is not installed"; fi
+  echo "Brickineer needs Node 24 or newer, $found. Install it from nodejs.org, on Windows inside WSL."
+  exit 1
+fi
+bin=$(dirname "$(readlink -f "$0")")
+# Node keeps the compiled .ts files here between starts, checks each against its source, and runs without them where the folder cannot be written.
+export NODE_COMPILE_CACHE="${NODE_COMPILE_CACHE:-${CLAUDE_PLUGIN_DATA:-$bin/..}/data/compile-cache}"
+if [ "$1" = doctor ]; then exec node "$bin/../entry/doctor.ts" "$@"; fi
+if ! [ -e "$bin/../node_modules/@brickineer/engine" ]; then
+  echo "Brickineer is not set up yet, or was updated: run brickineer doctor --fix."
+  exit 1
+fi
+exec node "$bin/brickineer.ts" "$@"

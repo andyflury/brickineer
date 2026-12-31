@@ -1,0 +1,322 @@
+[
+  {
+    "id": "differential-bevel-gears-break",
+    "class": "open-differential",
+    "parts": ["6589"],
+    "kind": "rule",
+    "text": {
+      "en": "Under a high torque the 12 tooth bevel gears inside a differential break first.",
+      "de": "Bei hohem Drehmoment brechen zuerst die Kegelräder mit 12 Zähnen im Differential."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 3, on the 12 tooth bevel gear", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "differential-65413-frame",
+    "class": "open-differential",
+    "parts": ["65413", "65414"],
+    "kind": "rule",
+    "text": {
+      "en": "Differential 65413 with case 65414 springs apart unless a frame made of one piece holds both of its ends.",
+      "de": "Das Differential aus 65413 und 65414 springt auseinander, wenn nicht ein Rahmen aus einem Stück beide Enden hält."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 187735", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "differential-lock",
+    "class": "locking-differential",
+    "parts": ["6573", "6539"],
+    "kind": "rule",
+    "text": {
+      "en": "A differential is locked by joining its case to one of its outputs, on case 6573 with a driving ring at either end or with a second pair of gears of the same ratio."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "w1 + w2 = 2 wc, so w1 = wc makes w2 = wc", "basis": "formula" },
+      { "source": "ldraw-library", "at": "parts/6573.dat, four dogs inside the opening at either end", "basis": "geometry" }
+    ]
+  },
+  {
+    "id": "driving-ring-places",
+    "class": "clutch-gear-and-driving-ring",
+    "parts": ["6539", "6538b"],
+    "kind": "rule",
+    "text": {
+      "en": "The ring turns with its ridged joiner and slides to a gear on either side, so it has three places, left, neutral and right, and never drives both gears.",
+      "de": "Der Schaltring dreht mit seinem gerippten Verbinder und gleitet zu einem der beiden Zahnräder, er hat also drei Stellungen, links, Leerlauf und rechts, und treibt nie beide zugleich an."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "ldraw-library", "at": "parts/6539.dat and parts/6538b.dat, whose ridges hold the ring in the middle and 10 LDU to either side", "basis": "geometry" }
+    ]
+  },
+  {
+    "id": "driving-ring-generations",
+    "class": "clutch-gear-and-driving-ring",
+    "parts": ["6539", "18947"],
+    "kind": "rule",
+    "text": {
+      "en": "Do not mix the old driving ring 6539 and the new 18947, because each has its own joiners and clutch gears.",
+      "de": "Mische den alten Schaltring 6539 und den neuen 18947 nicht, denn jeder hat eigene Verbinder und Kupplungszahnräder."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "ldraw-library", "at": "parts/6539.dat, parts/18947.dat, parts/6538b.dat and parts/18948.dat: the ridges and the depth of the dogs differ", "basis": "geometry" }
+    ]
+  },
+  {
+    "id": "driving-ring-play",
+    "class": "clutch-gear-and-driving-ring",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "The dogs between a driving ring and its gear have a lot of play.",
+      "de": "Zwischen den Klauen von Schaltring und Zahnrad ist viel Spiel."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "technicopedia", "at": "Fundamentals, \"Driving Rings\"", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "two-speed-shaft-distance",
+    "class": "two-speed-gearbox",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Both pairs of a two-speed gearbox need the same shaft distance, as 8 on 24, 12 on 20 and 16 on 16 teeth have.",
+      "de": "Beide Zahnradpaare eines Getriebes mit zwei Gängen brauchen denselben Achsabstand, wie ihn 8 auf 24, 12 auf 20 und 16 auf 16 Zähne haben."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "8 + 24 = 12 + 20 = 16 + 16 = 32 teeth, and the distance goes with their sum", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "gearbox-idle-gears",
+    "class": "two-speed-gearbox",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "The gears that are not selected still turn and cost power.",
+      "de": "Auch die Zahnräder, die nicht geschaltet sind, drehen mit und kosten Kraft."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 5", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "four-speed-order",
+    "class": "four-speed-gearbox",
+    "parts": ["35188"],
+    "kind": "rule",
+    "text": {
+      "en": "With a catch that turns a quarter turn for each speed, one ring gives speeds 1 and 3 and the other 2 and 4, so the two gears of a ring have to differ more than the two rings do, such as 12:5 against 2:1, or the order jumps.",
+      "de": "Macht der Schalthebel je Gang eine Vierteldrehung, so gibt ein Ring die Gänge 1 und 3 und der andere 2 und 4, also müssen sich die Zahnräder eines Rings stärker unterscheiden als die Ringe, etwa 12:5 gegen 2:1, sonst springt die Folge."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 174240", "basis": "stated" },
+      { "source": "own-derivation", "at": "the catch pushes its ring left, middle, right and middle in one turn, so the speeds are 1, p, s and p · s, which rise in this order only when s is larger than p", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "four-speed-ring-shafts",
+    "class": "four-speed-gearbox",
+    "parts": ["35188", "18947"],
+    "kind": "rule",
+    "text": {
+      "en": "The shafts of the two driving rings 18947 that one changeover catch 35188 moves stand {value} apart round it.",
+      "de": "Die Achsen der beiden Schaltringe 18947, die ein Schalthebel 35188 bewegt, stehen um ihn herum {value} auseinander."
+    },
+    "unit": "degrees",
+    "evidence": [
+      { "source": "ldraw-omr", "basis": "sets", "value": 90, "seen": { "hits": 7, "of": 7, "sets": ["42083-1", "42110-1", "42114-1", "42115-1", "42131-1"], "exceptions": [] } }
+    ]
+  },
+  {
+    "id": "gearbox-many-speeds",
+    "class": "four-speed-gearbox",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Each further ring adds gears that turn for nothing, and a gearbox with 14 speeds stalled an XL motor.",
+      "de": "Jeder weitere Schaltring bringt Zahnräder mit, die umsonst mitdrehen, und ein Getriebe mit 14 Gängen brachte einen XL-Motor zum Stehen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 5", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "shift-by-catch-or-fork",
+    "class": "shift-actuation",
+    "parts": ["6641", "35188"],
+    "kind": "rule",
+    "text": {
+      "en": "A fork pushes the ring by its groove, or a catch moves it on by one place with each quarter turn.",
+      "de": "Eine Gabel schiebt den Schaltring an seiner Nut, oder ein Schalthebel bewegt ihn mit jeder Vierteldrehung um eine Stellung weiter."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "technicopedia", "at": "Fundamentals", "basis": "stated" },
+      { "source": "eurobricks", "at": "thread 174240", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "shift-detent",
+    "class": "shift-actuation",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "What keeps the ring in its place has to be stiffer than the ring's own drag.",
+      "de": "Was den Schaltring an seinem Platz hält, muss stärker sein als seine eigene Reibung."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 174240", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "selector-rings",
+    "class": "function-selector",
+    "parts": ["6542a", "6542b", "18946"],
+    "kind": "rule",
+    "text": {
+      "en": "A driving ring turns with its axle and couples the loose clutch gear on one side or on the other, so each ring picks one of two outputs.",
+      "de": "Ein Schaltring dreht mit seiner Achse und kuppelt das lose Kupplungszahnrad auf der einen oder auf der anderen Seite, so wählt jeder Schaltring einen von zwei Ausgängen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "technicopedia", "at": "Fundamentals, \"Driving Rings\"", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "selector-sliding-gear",
+    "class": "function-selector",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Without clutch gears, a gear on a sliding shaft can switch, if it leaves one output gear before it meets the next.",
+      "de": "Ohne Kupplungszahnräder schaltet auch ein Zahnrad auf einer verschiebbaren Achse, wenn es das eine Ausgangszahnrad verlässt, bevor es das nächste trifft."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/sliding-selector.md", "basis": "stated" },
+      { "source": "own-derivation", "at": "in mesh with both output gears at once it would turn both", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "selector-sliding-shaft",
+    "class": "function-selector",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "The sliding shaft runs in round holes in two walls, its gear stays in mesh with the motor's gear at every place, and the output gears lie in different planes.",
+      "de": "Die verschiebbare Achse läuft in runden Löchern in zwei Wänden, ihr Zahnrad bleibt in jeder Stellung am Zahnrad des Motors, und die Ausgangszahnräder liegen in verschiedenen Ebenen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/sliding-selector.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "selector-shaft-stays",
+    "class": "function-selector",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Spur gears do not push along the shaft, so a sliding shaft should stay where it was put.",
+      "de": "Stirnräder drücken nicht längs der Achse, darum sollte eine verschiebbare Achse bleiben, wo du sie hinschiebst."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/sliding-selector.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "selector-switch-at-rest",
+    "class": "function-selector",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Switch a sliding gear only while the motor stands still, because turning teeth grind on each other.",
+      "de": "Schalte ein verschiebbares Zahnrad nur, wenn der Motor steht, denn drehende Zähne schleifen aufeinander."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/sliding-selector.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "stepper-servo-ratchets",
+    "class": "ninety-degree-stepper",
+    "parts": ["99498c01"],
+    "kind": "rule",
+    "text": {
+      "en": "A servo motor with two ratchets gives exact quarter turns without an end."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "page \"Infinite stepper mechanism\"", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "geneva-radii",
+    "class": "geneva-drive",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "With n slots and the shafts C apart, the crank's pin runs on the radius C · sin(180°/n), and the wheel reaches out to C · cos(180°/n)."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "the pin enters and leaves a slot at a right angle to its own arm, so the two shafts and the pin form a right triangle with C as its longest side and the angle 180°/n at the wheel", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "geneva-moving-share",
+    "class": "geneva-drive",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "The wheel moves during (n − 2) / 2n of a turn of the crank, a quarter with 4 slots and a third with 6."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "the pin is in a slot while the crank turns by 180° − 360°/n, and that is (n − 2) / 2n of a turn", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "pawl-3713",
+    "class": "one-way-ratchet",
+    "parts": ["3713"],
+    "kind": "rule",
+    "text": {
+      "en": "A bush 3713 on an axle in a small lever serves as the pawl of a winch, the rim of its end in the teeth of the gear at most {value} off the pitch circle."
+    },
+    "unit": "LDU",
+    "evidence": [
+      { "source": "ldraw-omr", "basis": "sets", "value": 1.6, "seen": { "hits": 4, "of": 4, "sets": ["8856-1", "8074-1", "42108-1"], "exceptions": [] } }
+    ]
+  },
+  {
+    "id": "pawl-32039",
+    "class": "one-way-ratchet",
+    "parts": ["32039"],
+    "kind": "rule",
+    "text": {
+      "en": "A connector 32039 that turns on its cross hole serves as the pawl of a winch, the rim of its round end in the teeth of the gear at most {value} off the pitch circle."
+    },
+    "unit": "LDU",
+    "evidence": [
+      { "source": "ldraw-omr", "basis": "sets", "value": 1.6, "seen": { "hits": 2, "of": 2, "sets": ["42069-1", "42110-1"], "exceptions": [] } }
+    ]
+  }
+]

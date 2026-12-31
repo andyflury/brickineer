@@ -1,0 +1,17 @@
+  sketch s1 on xz(-61.2) { o = circle(d: 8) }
+  a1 = extrude(s1, 4)
+  color a1 "#d0d0d0"
+  sketch s2 on xz(-100.4) { o = circle(d: 4.8) }
+  a2 = extrude(s2, 39.2)
+  color a2 "#d0d0d0"
+  sketch s3 on xz(-105) { o = circle(d: 4.8) }
+  a3 = extrude(s3, 4.6)
+  color a3 "#646464"
+  sketch s4 on yz(-3.2) { o = slot(from: [108, 0], to: [116, 0], width: 7.2) - rect(4.8, 1.8, center: [108, 0]) - rect(1.8, 4.8, center: [108, 0]) - polygon([[111.1, -2.5], [112.9, -2.5], [112.4, 0], [112.9, 2.5], [111.1, 2.5], [111.5, 0]]) - circle(d: 4.8, center: [116, 0]) }
+  a4 = extrude(s4, 6.4)
+  color a4 "#646464"
+  sketch s5 on yz(-4) { o = slot(from: [108, 0], to: [116, 0], width: 7.2) - rect(4.8, 1.8, center: [108, 0]) - rect(1.8, 4.8, center: [108, 0]) - polygon([[111.1, -2.5], [112.9, -2.5], [112.4, 0], [112.9, 2.5], [111.1, 2.5], [111.5, 0]]) - circle(d: 6.4, center: [116, 0]) }
+  a5 = extrude(s5, 0.8)
+  color a5 "#646464"
+  a6 = extrude(s5, 0.8, from: 7.2)
+  color a6 "#646464"

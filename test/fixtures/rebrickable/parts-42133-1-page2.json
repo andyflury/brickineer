@@ -1,0 +1,9 @@
+{
+ "count": 6,
+ "next": null,
+ "previous": "https://rebrickable.com/api/v3/lego/sets/42133-1/parts/?inc_color_details=1&inc_part_details=1&page=1&page_size=1000",
+ "results": [
+  {"id": 5405, "inv_part_id": 5405, "part": {"part_num": "32524", "name": "Technic Beam 1 x 7 Thick", "part_cat_id": 51, "year_from": 1999, "year_to": 2024, "part_url": "https://rebrickable.com/parts/32524/", "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/4495935.jpg", "prints": [], "molds": [], "alternates": [], "external_ids": {"BrickLink": ["32524"], "LDraw": ["32524"]}, "print_of": null}, "color": {"id": 14, "name": "Yellow", "rgb": "F2CD37", "is_trans": false, "external_ids": {"BrickLink": {"ext_ids": [3], "ext_descrs": [["Yellow"]]}}}, "set_num": "42133-1", "quantity": 4, "is_spare": false, "element_id": "4495935", "num_sets": 700},
+  {"id": 5406, "inv_part_id": 5406, "part": {"part_num": "65470", "name": "Technic Axle and Pin Connector Hub, 2 Axles", "part_cat_id": 12, "year_from": 2022, "year_to": 2024, "part_url": "https://rebrickable.com/parts/65470/", "part_img_url": null, "prints": [], "molds": [], "alternates": [], "external_ids": {"LDraw": ["65470"]}, "print_of": null}, "color": {"id": 72, "name": "Dark Bluish Gray", "rgb": "6C6E68", "is_trans": false, "external_ids": {"BrickLink": {"ext_ids": [85], "ext_descrs": [["Dark Bluish Gray"]]}}}, "set_num": "42133-1", "quantity": 1, "is_spare": false, "element_id": null, "num_sets": 3}
+ ]
+}

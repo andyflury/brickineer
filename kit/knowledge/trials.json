@@ -1,0 +1,13 @@
+[
+  {
+    "id": "count-61927c01-turns",
+    "date": "2026-12-06",
+    "what": "reading",
+    "subject": "61927c01",
+    "outcome": "held",
+    "mechanisms": [],
+    "facts": ["actuator-61927c01-turns"],
+    "readings": [{ "fact": "actuator-61927c01-turns", "value": 27 }],
+    "report": "counted by the maintainer from fully retracted to fully extended"
+  }
+]

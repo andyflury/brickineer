@@ -1,0 +1,19 @@
+---
+name: setup
+description: Set up Brickineer on this computer, installing its packages, Chromium and part libraries and creating the family's workspace. Use when the session start says the Brickineer setup is incomplete, or when the user asks to set up, repair or update Brickineer.
+---
+
+# Set up Brickineer
+
+Talk to the user in the language the user writes in.
+
+1. Run `brickineer doctor`. If it answers that Brickineer needs Node 24 or newer, tell the user to install it from nodejs.org, on Windows inside WSL, where Claude Code runs too, and stop.
+2. Say that the setup needs the internet this once, then run `brickineer doctor --fix`. It installs the npm packages and a Chromium that opens no window and downloads the parts data, about 150 MB in all and most of it Chromium, which takes a few minutes; say so before it starts, and give the command ten minutes. While there is no workspace yet it ends with exit code 1, which is no failure of the installation. If `chromium` still fails, show the user the `sudo ... install-deps chromium` command from its fix, ask them to run it in their own terminal, since it needs their password, and run `brickineer doctor --fix` again afterwards.
+3. If the `workspace` check fails because no workspace exists yet, run `brickineer init`. It creates the folder of the plugin's `workspace` option, `~/my-brickineer` unless the user set another; in a checkout, ask for a folder and whether new models should be in English or German, and pass both as `brickineer init <dir> --language en|de`. In the plugin, where the parent writes German and `printenv CLAUDE_PLUGIN_OPTION_LANGUAGE` prints nothing, ask the same about the language and pass `--language` alone. When the folder holds other files, `init` refuses it and says how to choose another. Then run `brickineer doctor --fix` once more. When `git -C <workspace> config user.email` prints nothing, ask which name the history of the workspace should carry, say that a made-up name and address are fine, and set `user.name` and `user.email` with `git -C <workspace> config`, for this workspace alone. Then make its first commit, of all files. Say that the inventory is empty until the family's sets and parts are in it, and that finished example models are on the website, brickineer.com: the family says the line the model's page shows, or gives the page's address, and `brickineer library fetch <id>` brings it, which the `design-model` skill does.
+4. `catalog build`, which `doctor --fix` runs for the workspace, downloads the library's catalog snapshot and its geometry file, which holds the shape of every part in it. When it fails because the computer is offline, say so and run it again online.
+5. Run `brickineer doctor`. Every mandatory check passes; report any that does not with its fix. For each optional key that is not set, say in one line what it turns on and where it is set, which the doctor prints as its fix; a new session picks it up.
+6. Ask one question: does the family have parts of its own, or will it order the parts for its model? With parts of its own the next step is `scan-inventory`, which adds the sets and parts; without, it is `brainstorm-model` right away. Say that either can change at any time: parts can be added later, and a family with parts can order what is missing. Write the answer nowhere: an empty inventory says it.
+
+## Update
+
+When the user asks to update Brickineer, run `claude plugin marketplace update brickineer` and then `claude plugin update brickineer@brickineer`, in this order, so that the second finds the newest version; in a checkout run `git pull` instead. Then ask the user to start a new session and to ask there for the setup again, whose steps 1, 2 and 5 bring the packages and the catalog up to date. The workspace, the settings and the downloads stay.

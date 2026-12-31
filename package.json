@@ -1,0 +1,43 @@
+{
+  "name": "brickineer",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "engine",
+    "kit",
+    "test-kit"
+  ],
+  "exports": {
+    "./sketch/sketch.ts": "./entry/sketch.ts",
+    "./dsl/model.ts": "./entry/model.ts",
+    "./import/import.ts": "./entry/import.ts",
+    "./sketch/mechanisms/index.ts": "./entry/mechanisms.ts",
+    "./modules/tracked-hull.ts": "./entry/tracked-hull.ts",
+    "./math.ts": "./engine/src/math.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "brickineer": "bin/brickineer"
+  },
+  "scripts": {
+    "test": "npm run test:engine && npm run test:kit",
+    "test:engine": "NODE_COMPILE_CACHE=\"$PWD/data/compile-cache\" node --import ./engine/test/start.ts --test \"engine/test/**/*.test.ts\"",
+    "test:kit": "NODE_COMPILE_CACHE=\"$PWD/data/compile-cache\" node --import ./test/fixtures/workspace.ts --test --test-concurrency=5 \"$PWD/{kit/test/{motion,render-command,render,shape,checks},test/viewer-page}.test.ts\" \"kit/test/**/!(motion|render-command|render|shape|checks).test.ts\" \"test/**/!(viewer-page).test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource/fredoka": "^5.3.0",
+    "@types/node": "^24.19.2",
+    "esbuild": "^0.25.12",
+    "playwright-core": "^1.64.1",
+    "three": "^0.187.0",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0"
+  }
+}

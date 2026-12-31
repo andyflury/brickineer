@@ -1,0 +1,328 @@
+[
+  {
+    "id": "gear-8-teeth-rack-torque",
+    "class": "rack-and-pinion",
+    "parts": ["3647", "10928"],
+    "kind": "limit",
+    "text": {
+      "en": "Torque at which an 8 tooth gear gives way on a rack: {value}.",
+      "de": "Drehmoment, bei dem ein Zahnrad mit 8 Zähnen auf einer Zahnstange nachgibt: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Gears and other parts\"", "basis": "rough", "value": [80, 140] }
+    ]
+  },
+  {
+    "id": "parallel-steering-angle",
+    "class": "parallel-steering",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "When the tie rod and the two arms form a parallelogram, both wheels turn by the angle whose sine is the travel of the rack divided by the length of an arm.",
+      "de": "Bilden Spurstange und Lenkhebel ein Parallelogramm, so schwenken beide Räder um den Winkel, dessen Sinus der Weg der Zahnstange geteilt durch die Länge eines Lenkhebels ist."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "the end of an arm of the length a moves sideways by a · sin(angle), and the tie rod moves with it", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "parallel-steering-scrubs",
+    "class": "parallel-steering",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "With equal angles the front wheels scrub in a tight bend.",
+      "de": "Bei gleichen Winkeln radieren die Vorderräder in engen Kurven."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "in a bend the two wheels run on circles of different radius about one centre, so each wants an angle of its own", "basis": "formula" },
+      { "source": "wikipedia", "at": "Ackermann_steering_geometry", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "ackermann-angles",
+    "class": "ackermann-steering",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Both front wheels roll without scrubbing when cot(outer angle) − cot(inner angle) is the distance of the kingpins divided by the wheelbase, so at a ratio of 0.5 an inner wheel at 30 degrees wants the outer one at 24.",
+      "de": "Beide Vorderräder rollen ohne zu radieren, wenn cot(Winkel aussen) − cot(Winkel innen) der Abstand der Lenkachsen geteilt durch den Radstand ist, bei einem Verhältnis von 0,5 also 24 Grad aussen zu 30 Grad innen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "a bend about a point on the line of the rear axle, R from its middle, wants cot(outer) = (R + T/2)/L and cot(inner) = (R − T/2)/L, their difference is T/L for kingpins T apart and the wheelbase L, and cot 30° + 0.5 = cot 24.1°", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "ackermann-arms",
+    "class": "ackermann-steering",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Steering arms that point at the middle of the rear axle come close to the two angles a bend needs.",
+      "de": "Lenkhebel, die auf die Mitte der Hinterachse zeigen, kommen den beiden Winkeln nahe, die eine Kurve verlangt."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "wikipedia", "at": "Ackermann_steering_geometry", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "multi-axle-one-centre",
+    "class": "multi-axle-steering",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "The lines of all wheel axles have to meet in one point, so the tangent of the angle an axle steers by grows with its distance from the axle that does not steer."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "an axle at the distance x from the unsteered one points at a centre R to the side: tan(angle) = x/R", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "multi-axle-unsteered-group",
+    "class": "multi-axle-steering",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Where several axles do not steer, measure the distances of the others from the middle of that group."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "equal unsteered axles drag sideways alike, which balances when the centre lies level with their middle", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "servo-gear-down",
+    "class": "servo-steering",
+    "parts": ["99498c01"],
+    "kind": "rule",
+    "text": {
+      "en": "Gear the servo down by about 3 to 1, so that its 90 degrees each way turn the wheels by about 30.",
+      "de": "Übersetze den Servomotor etwa 3 zu 1 ins Langsame, dann werden aus seinen 90 Grad auf jede Seite etwa 30 Grad am Rad."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "90° / 3 = 30°", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "steering-centred-by-band",
+    "class": "servo-steering",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Without a servo, a rubber band that presses two arms onto a cross-piece brings the steering back to the middle.",
+      "de": "Ohne Servomotor bringt ein Gummiband die Lenkung zurück in die Mitte, wenn es zwei Hebel auf ein Querstück drückt."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "volcanorupt", "at": "on centring", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "kingpin-driven-joint",
+    "class": "kingpin-and-hub",
+    "parts": ["23801", "32494"],
+    "kind": "rule",
+    "text": {
+      "en": "The joint of a driven wheel belongs on the line of its kingpin, or steering pulls the shaft out.",
+      "de": "Das Gelenk eines angetriebenen Rads gehört auf die Linie der Lenkachse, sonst zieht das Lenken die Achse heraus."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "a joint beside the line moves on a circle about the kingpin, so its distance from the inner joint changes", "basis": "formula" },
+      { "source": "eurobricks", "at": "thread 102914", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "portal-axle-shaft-distance",
+    "class": "portal-axle-hub",
+    "parts": ["92909"],
+    "kind": "rule",
+    "text": {
+      "en": "Distance of the two shafts in the housing of a portal axle, which fits 8 on 24, 12 on 20 and 16 on 16 teeth: {value}."
+    },
+    "unit": "studs",
+    "evidence": [
+      { "source": "ldraw-library", "at": "parts/92908.dat", "basis": "geometry", "value": 2 }
+    ]
+  },
+  {
+    "id": "portal-axle-scrub",
+    "class": "portal-axle-hub",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "A portal hub puts the tyre far from the line of the kingpin, so steering on the spot takes more force."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 102914", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "planetary-hub-46490c01-ratio",
+    "class": "planetary-wheel-hub",
+    "parts": ["46490c01"],
+    "kind": "rule",
+    "text": {
+      "en": "Turns of the drive shaft for one turn of planetary hub 46490c01: {value}."
+    },
+    "unit": "turns",
+    "evidence": [
+      { "source": "new-elementary", "at": "on the wheel hub", "basis": "stated", "value": 5.5 }
+    ]
+  },
+  {
+    "id": "pendular-axle-pivot",
+    "class": "solid-live-axle-pendular",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Let the beam tilt about the line of the drive shaft, and the drive needs no joint."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "a beam that turns about the shaft's own line leaves the shaft where it is", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "live-axle-parts",
+    "class": "live-axle-on-links",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "A sprung solid axle needs links that take its thrust, a side link that keeps it in the middle, and a universal joint with a sliding shaft."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "of the six ways a beam can move the springs leave it two, up and down and leaning, so links have to hold the other four", "basis": "formula" },
+      { "source": "eurobricks", "at": "thread 102914", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "live-axle-ball-joint",
+    "class": "live-axle-on-links",
+    "parts": ["92911"],
+    "kind": "rule",
+    "text": {
+      "en": "A large ball joint with the shaft running through it takes the thrust in place of links."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 102914", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "wishbone-parallel-arms",
+    "class": "double-wishbone",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Two arms of the same length that lie parallel keep the wheel upright, and the longer they are, the less the track width changes as the wheel moves.",
+      "de": "Zwei gleich lange, parallele Querlenker halten das Rad aufrecht, und je länger sie sind, desto weniger ändert sich die Spurweite beim Federn."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "both arms of the length A turn by the same angle q, so the hub only shifts, sideways by A · (1 − cos q), about h²/2A for the travel h", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "wishbone-shaft-joints",
+    "class": "double-wishbone",
+    "parts": ["32494"],
+    "kind": "rule",
+    "text": {
+      "en": "The joints of the half shaft belong on the lines the arms swing about, and the shaft has to slide by what is left.",
+      "de": "Die Gelenke der Antriebswelle gehören auf die Linien, um die die Querlenker schwenken, und den Rest muss die Achse gleiten können."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "a joint on the line of a pivot stays there as the arm swings, and what is left is the difference between arm and shaft", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "bump-steer-tie-rod",
+    "class": "bump-steer-control",
+    "parts": ["15459", "6571"],
+    "kind": "rule",
+    "text": {
+      "en": "Put the ball joints of the tie rod on the lines through the pivots of the suspension arms and make the rod as long as the arms, or the wheels steer themselves over bumps."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "rod and arms then swing about the same lines in step, so the steering arm keeps its angle", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "spring-6-5l-load",
+    "class": "spring-selection",
+    "parts": ["731c05"],
+    "kind": "limit",
+    "text": {
+      "en": "Load that presses a normal 6.5L shock absorber to about 90 % of its travel: {value}.",
+      "de": "Last, die einen normalen Stossdämpfer 6.5L auf etwa 90 % seines Wegs zusammendrückt: {value}."
+    },
+    "unit": "g",
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 103445", "basis": "rough", "value": 500 }
+    ]
+  },
+  {
+    "id": "spring-6-5l-hard-load",
+    "class": "spring-selection",
+    "parts": ["731c04", "731c07"],
+    "kind": "limit",
+    "text": {
+      "en": "Load that presses a hard 6.5L shock absorber to about 90 % of its travel: {value}.",
+      "de": "Last, die einen harten Stossdämpfer 6.5L auf etwa 90 % seines Wegs zusammendrückt: {value}."
+    },
+    "unit": "g",
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 103445", "basis": "rough", "value": 1100 }
+    ]
+  },
+  {
+    "id": "spring-9-5l-extra-hard-load",
+    "class": "spring-selection",
+    "parts": ["95292c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Load that presses an extra hard 9.5L shock absorber to about 90 % of its travel: {value}.",
+      "de": "Last, die einen extraharten Stossdämpfer 9.5L auf etwa 90 % seines Wegs zusammendrückt: {value}."
+    },
+    "unit": "g",
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 103445", "basis": "rough", "value": 1200 }
+    ]
+  },
+  {
+    "id": "spring-731c05-load-10",
+    "class": "spring-selection",
+    "parts": ["731c05"],
+    "kind": "limit",
+    "text": {
+      "en": "Force that shortens shock absorber 731c05 by 10 LDU: {value}.",
+      "de": "Kraft, die den Stossdämpfer 731c05 um 10 LDU verkürzt: {value}."
+    },
+    "unit": "N",
+    "evidence": []
+  },
+  {
+    "id": "spring-731c05-load-15",
+    "class": "spring-selection",
+    "parts": ["731c05"],
+    "kind": "limit",
+    "text": {
+      "en": "Force that shortens shock absorber 731c05 by 15 LDU: {value}.",
+      "de": "Kraft, die den Stossdämpfer 731c05 um 15 LDU verkürzt: {value}."
+    },
+    "unit": "N",
+    "evidence": []
+  }
+]

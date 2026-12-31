@@ -1,0 +1,20 @@
+partdown 2
+assembly "Turning" {
+  use b = part("p3895_71.part")
+  use p15 = part("p4519_71.part")
+  use p16 = part("p3941_71.part")
+  use p17 = part("p3795_71.part")
+  use p18 = part("p3895_71.part")
+  use p19 = part("p32526_71.part")
+  use p20 = part("p2780_71.part")
+  use p21 = part("p2780_71.part")
+  use p22 = part("p3706_71.part")
+  joint j15 = fixed(b.seat, p15.seat, same_way: true, offset_a: place(origin: [-8, -4, -24.8], z: [-1, 0, 0], x: [0, 0, 1]))
+  joint j16 = fixed(b.seat, p16.seat, same_way: true, offset_a: place(origin: [-8, -4, -12.8], z: [0, 0, 1], x: [1, 0, 0]))
+  joint j17 = fixed(b.seat, p17.seat, same_way: true, offset_a: place(origin: [8, -4, -9.6], z: [0, 0, 1], x: [1, 0, 0]))
+  joint j18 = fixed(b.seat, p18.seat, same_way: true, offset_a: place(origin: [0, -8, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  joint j19 = fixed(b.seat, p19.seat, same_way: true, offset_a: place(origin: [24, -16, 28], z: [0, -1, 0], x: [-1, 0, 0]))
+  joint j20 = fixed(b.seat, p20.seat, same_way: true, offset_a: place(origin: [8, -12, -4], z: [0, 0, 1], x: [0, -1, 0]))
+  joint j21 = fixed(b.seat, p21.seat, same_way: true, offset_a: place(origin: [24, -12, -4], z: [0, 0, 1], x: [0, -1, 0]))
+  joint j22 = fixed(b.seat, p22.seat, same_way: true, offset_a: place(origin: [40, -12, -4], z: [0, 0, 1], x: [0, -1, 0]))
+}

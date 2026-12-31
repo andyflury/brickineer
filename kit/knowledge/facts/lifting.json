@@ -1,0 +1,312 @@
+[
+  {
+    "id": "actuator-61927c01-force",
+    "class": "large-linear-actuator",
+    "parts": ["61927c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Force with which linear actuator 61927c01 pushes when an M motor drives it: {value}.",
+      "de": "Kraft, mit der der Linearantrieb 61927c01 schiebt, wenn ihn ein M-Motor dreht: {value}."
+    },
+    "unit": "N",
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 108076", "basis": "stated", "value": 34 }
+    ]
+  },
+  {
+    "id": "actuator-61927c01-turns",
+    "class": "large-linear-actuator",
+    "parts": ["61927c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Linear actuator 61927c01 goes from fully retracted to fully extended in {value} of its input.",
+      "de": "Der Linearantrieb 61927c01 fährt mit {value} am Eingang von ganz eingefahren bis ganz ausgefahren."
+    },
+    "unit": "turns",
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 196207", "basis": "measured", "value": 26.8 }
+    ]
+  },
+  {
+    "id": "actuator-inner-clutch",
+    "class": "large-linear-actuator",
+    "parts": ["61927c01"],
+    "kind": "rule",
+    "text": {
+      "en": "At each end of its travel a clutch inside the actuator slips, so the motor does not stall.",
+      "de": "An beiden Enden seines Wegs rutscht im Linearantrieb eine Kupplung, darum bleibt der Motor nicht stehen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 108076", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "actuator-92693c01-turns",
+    "class": "mini-linear-actuator",
+    "parts": ["92693c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Linear actuator 92693c01 goes from fully retracted to fully extended in {value} of its input.",
+      "de": "Der Linearantrieb 92693c01 fährt mit {value} am Eingang von ganz eingefahren bis ganz ausgefahren."
+    },
+    "unit": "turns",
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 196207, 7160 degrees of the input", "basis": "measured", "value": 19.9 }
+    ]
+  },
+  {
+    "id": "actuator-40918c01-turns",
+    "class": "extra-long-linear-actuator",
+    "parts": ["40918c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Linear actuator 40918c01 goes from fully retracted to fully extended in {value} of its input.",
+      "de": "Der Linearantrieb 40918c01 fährt mit {value} am Eingang von ganz eingefahren bis ganz ausgefahren."
+    },
+    "unit": "turns",
+    "evidence": [
+      { "source": "own-derivation", "at": "with the screw of 61927c01 26.8 turns / 100 LDU · 160 LDU = 42.9 turns, with that of 92693c01 19.9 turns / 60 LDU · 160 LDU = 53.1 turns", "basis": "formula", "value": [42.9, 53.1] }
+    ]
+  },
+  {
+    "id": "actuator-40918c01-stroke",
+    "class": "extra-long-linear-actuator",
+    "parts": ["40918c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Travel of the extra-long linear actuator 40918c01: {value}.",
+      "de": "Hub des extralangen Linearantriebs 40918c01: {value}."
+    },
+    "unit": "studs",
+    "evidence": [
+      { "source": "ldraw-library", "at": "parts/40918-f1.dat and parts/40918-f2.dat", "basis": "geometry", "value": 8 }
+    ]
+  },
+  {
+    "id": "boom-pair-one-shaft",
+    "class": "actuator-boom",
+    "parts": ["61927c01"],
+    "kind": "rule",
+    "text": {
+      "en": "Two actuators on one arm move alike when two bevel gears that face the same way drive them from one cross shaft.",
+      "de": "Zwei Linearantriebe an einem Arm bewegen sich gleich, wenn zwei Kegelräder, die in dieselbe Richtung schauen, sie von einer Querachse aus antreiben."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/linear-actuators.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "boom-drive-joint-place",
+    "class": "actuator-boom",
+    "parts": ["61927c01", "9244c01"],
+    "kind": "rule",
+    "text": {
+      "en": "Put the centre of the drive's universal joint where the actuator's line crosses the drive shaft's at the middle of the stroke, and an axle that slides in the input makes one joint enough.",
+      "de": "Setze die Mitte des Kardangelenks dorthin, wo die Linie des Linearantriebs in der Mitte des Wegs die Antriebsachse kreuzt, dann genügt ein Gelenk mit einer Achse, die im Eingang gleitet."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/linear-actuators.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "boom-drive-second-joint",
+    "class": "actuator-boom",
+    "parts": ["61927c01", "9244c01"],
+    "kind": "rule",
+    "text": {
+      "en": "Where the drive slips or binds at one end of the stroke, give the actuator a second universal joint with a short sliding axle between the two.",
+      "de": "Rutscht oder klemmt der Antrieb an einem Ende des Wegs, gib dem Linearantrieb ein zweites Kardangelenk mit einer kurzen, gleitenden Achse dazwischen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/linear-actuators.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "boom-base-both-sides",
+    "class": "actuator-boom",
+    "parts": ["61927c01"],
+    "kind": "rule",
+    "text": {
+      "en": "Carry the base axle of each actuator on both of its sides.",
+      "de": "Halte die untere Achse jedes Linearantriebs auf beiden Seiten."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/linear-actuators.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "boom-test-drive-first",
+    "class": "actuator-boom",
+    "parts": ["61927c01"],
+    "kind": "rule",
+    "text": {
+      "en": "Run the drive over the whole stroke before the arm goes on, because it is hard to reach afterwards.",
+      "de": "Lass den Antrieb einmal über den ganzen Weg laufen, bevor der Arm draufkommt, denn danach kommst du schlecht heran."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/linear-actuators.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "cylinder-force-12-mm",
+    "class": "pneumatic-cylinder",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Push of a pneumatic cylinder with a bore of 12 mm at a pressure of 2 bar: {value}."
+    },
+    "unit": "N",
+    "evidence": [
+      { "source": "own-derivation", "at": "π · (6 mm)² · 0.2 N/mm² = 22.6 N", "basis": "formula", "value": 22.6 },
+      { "source": "orionrobots", "at": "on the bores", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "cylinder-2793c01-stroke",
+    "class": "pneumatic-cylinder",
+    "parts": ["2793c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Stroke of pneumatic cylinder 2793c01: {value}."
+    },
+    "unit": "studs",
+    "evidence": [
+      { "source": "ldraw-library", "at": "parts/2793c01-f1.dat and parts/2793c01-f2.dat", "basis": "geometry", "value": 3.4 }
+    ]
+  },
+  {
+    "id": "cylinder-19475c01-stroke",
+    "class": "pneumatic-cylinder",
+    "parts": ["19475c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Stroke of pneumatic cylinder 19475c01: {value}."
+    },
+    "unit": "studs",
+    "evidence": [
+      { "source": "ldraw-library", "at": "parts/19475-f1.dat and parts/19475-f2.dat", "basis": "geometry", "value": 1.9 }
+    ]
+  },
+  {
+    "id": "cylinder-11l-stroke",
+    "class": "pneumatic-cylinder",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Stroke of the pneumatic cylinders 11 studs long, LDraw's 19476 and 19478: {value}."
+    },
+    "unit": "studs",
+    "evidence": [
+      { "source": "ldraw-library", "at": "parts/19476-f1.dat, parts/19476-f2.dat, parts/19478-f1.dat and parts/19478-f2.dat", "basis": "geometry", "value": 6 }
+    ]
+  },
+  {
+    "id": "pneumatic-small-pump",
+    "class": "pneumatic-supply",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "The small pump reaches 2.1 bar and moves 0.28 cm³ of air with each stroke, or 1.7 cm³ a second with an M motor."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Pneumatic parts\"", "basis": "measured" }
+    ]
+  },
+  {
+    "id": "winch-worm-holds",
+    "class": "winch",
+    "parts": ["4716"],
+    "kind": "rule",
+    "text": {
+      "en": "A worm before the drum holds the load when the motor is off."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 3, on the worm gear", "basis": "stated" },
+      { "source": "brickineer-wiki", "at": "mechanisms/worm-winch.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "winch-stalls-at-the-end",
+    "class": "winch",
+    "parts": ["76019"],
+    "kind": "rule",
+    "text": {
+      "en": "Nothing in a winch slips when the hook arrives at the top, so the motor stalls there unless a slip clutch gear sits before the worm."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/worm-winch.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "winch-round-brick-drum",
+    "class": "winch",
+    "parts": ["3941"],
+    "kind": "rule",
+    "text": {
+      "en": "An axle through round brick 3941 with a gear beside it makes a drum."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/worm-winch.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "tackle-gain",
+    "class": "block-and-tackle",
+    "parts": ["4185"],
+    "kind": "rule",
+    "text": {
+      "en": "A tackle with n lines at the load lifts n times the pull, and the string runs n times as far as the load."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "wikipedia", "at": "Block_and_tackle", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "tackle-gain-measured",
+    "class": "block-and-tackle",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "A rig of students that should have doubled the pull reached a gain of 1.2."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "csu-pulley-poster", "at": "the poster", "basis": "rough" }
+    ]
+  },
+  {
+    "id": "telescope-second-stage",
+    "class": "telescoping-boom",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "A string round the end of the first stage pulls the second out at twice its speed."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "the string runs from the frame round the end of the first stage to the second, so s on the first makes 2s on the second", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "grip-brick-on-brick",
+    "class": "grab-or-claw",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Friction coefficient of bricks on each other: {value}."
+    },
+    "unit": "grip",
+    "evidence": []
+  }
+]

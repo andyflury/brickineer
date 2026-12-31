@@ -1,0 +1,18 @@
+0 Turner
+0 Name: turner.dat
+0 Drawn for the tests of Brickineer's engine
+
+1 16 -25 0 0 12.5 0 0 0 12.5 0 0 0 1 holed.dat
+1 16 0 0 0 12.5 0 0 0 12.5 0 0 0 1 holed.dat
+1 16 25 0 0 12.5 0 0 0 12.5 0 0 0 1 holed.dat
+1 16 0 0 0 5 0 0 0 5 0 0 0 25 tube.dat
+1 16 0 0 25 5 0 0 0 5 0 0 0 1 disc.dat
+1 16 -25 0 0 5 0 0 0 5 0 0 0 12.5 tube.dat
+1 16 -25 0 12.5 5 0 0 0 5 0 0 0 1 disc.dat
+1 16 25 0 0 5 0 0 0 5 0 0 0 12.5 tube.dat
+1 16 25 0 12.5 5 0 0 0 5 0 0 0 1 disc.dat
+1 16 0 0 50 37.5 0 0 0 12.5 0 0 0 1 square.dat
+1 16 0 -12.5 25 37.5 0 0 0 0 1 0 25 0 square.dat
+1 16 0 12.5 25 37.5 0 0 0 0 1 0 25 0 square.dat
+1 16 -37.5 0 25 0 0 1 12.5 0 0 0 25 0 square.dat
+1 16 37.5 0 25 0 0 1 12.5 0 0 0 25 0 square.dat

@@ -1,0 +1,29 @@
+  sketch s1 on xz(-1.6) { o = circle(d: 21) + rect(16, 12, center: [0, -6]) - repeat(circle(d: 6.4), at: [[-8, 0], [8, 0], [0, -8], [0, 8]]) - spin(polygon([[4, 4], [7.4, 4], [4, 7.4]]), count: 4) - circle(d: 7.2) }
+  a1 = extrude(s1, 1.2)
+  color a1 "#646464"
+  sketch s2 on xz(-7.5) { o = circle(d: 23.2) + rect(16, 12, center: [0, -6]) - repeat(circle(d: 4.8), at: [[-8, 0], [8, 0], [0, -8], [0, 8]]) - circle(d: 7.2) }
+  a2 = extrude(s2, 5.9)
+  color a2 "#646464"
+  sketch s3 on xz(-8) { o = circle(d: 7.2) - rect(4.8, 1.8) - rect(1.8, 4.8) }
+  a3 = extrude(s3, 8)
+  color a3 "#d67923"
+  sketch s4 on xz(-1.6) { o = repeat(circle(d: 7), at: [[-8, 0], [8, 0], [0, -8], [0, 8]]) - repeat(circle(d: 6.4), at: [[-8, 0], [8, 0], [0, -8], [0, 8]]) }
+  a4 = extrude(s4, 1.6)
+  color a4 "#646464"
+  sketch s5 on xz(-45) { o = polygon([[-10.1, -5.6], [-10.72, -4.44], [-11.6, 0], [-10.72, 4.44], [-10.72, 8], [-8, 10.72], [-4.44, 10.72], [0, 11.6], [4.44, 10.72], [8, 10.72], [10.72, 8], [10.72, 4.44], [11.6, 0], [10.72, -4.44], [10.1, -5.6]]) }
+  a5 = extrude(s5, 29)
+  a6 = extrude(s5, 8.5, from: 29)
+  color a6 "#646464"
+  sketch s6 on xz(-48) { o = polygon([[-8.4, -5.6], [-9.34, -3.86], [-10.1, 0], [-9.34, 3.86], [-8.3, 5.8], [-7.14, 7.14], [-4.6, 8.8], [0, 8.8], [4.6, 8.8], [7.14, 7.14], [8.3, 5.8], [9.34, 3.86], [10.1, 0], [9.34, -3.86], [8.4, -5.6]]) }
+  a7 = loft([s5, s6])
+  sketch s7 on xz(-46) { o = polygon([[-8, -10.4], [-8, -9.6], [-10.1, -5.5], [10.1, -5.5], [8, -9.6], [8, -10.4]]) }
+  a8 = extrude(s7, 38.5)
+  color a8 "#646464"
+  sketch s8 on xz(-48) { o = rect(16, 4.9, center: [0, -7.95]) }
+  a9 = extrude(s8, 2)
+  sketch s9 on xy(-12) { o = rect(16, 40.6, center: [0, 27.7]) - repeat(rect(4.8, 38.4), at: [[-4, 27], [4, 27]]) + repeat(circle(d: 3.2), at: grid(center: [0, 26], count: [2, 5], step: [8, 8])) }
+  a10 = extrude(s9, 1.6)
+  color a10 "#646464"
+  sketch s10 on xz(-48.1) { o = slot(from: [-1.8, 7.6], to: [1.8, 7.6], width: 1.4) }
+  a11 = extrude(s10, 1)
+  color a11 "#1b2a34"

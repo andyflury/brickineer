@@ -1,0 +1,195 @@
+[
+  {
+    "id": "stud-wall-hole-spacing",
+    "class": "stud-wall-with-plates",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Two plates between two Technic bricks put their holes 2 studs apart, and an upright beam pinned through both ties the wall together."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/structures.md", "basis": "stated" },
+      { "source": "own-derivation", "at": "1.2 + 2 · 0.4 = 2 studs", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "stud-wall-courses",
+    "class": "stud-wall-with-plates",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Holes also stand a whole number of studs apart over 3 bricks and 1 plate, 5 bricks, 6 bricks and 2 plates, and 8 bricks and 1 plate, which make 4, 6, 8 and 10."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "3 · 1.2 + 0.4 = 4, 5 · 1.2 = 6, 6 · 1.2 + 2 · 0.4 = 8, 8 · 1.2 + 0.4 = 10 studs", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "stud-wall-needs-upright",
+    "class": "stud-wall-with-plates",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Upright beams pinned across a wall of studded bricks keep it from falling apart."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "mit-6270", "at": "chapter 7, section 7.1, on bracing stacks of bricks", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "stud-pull-off-force",
+    "class": "stud-wall-with-plates",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Force that pulls one stud out of the part on it: {value}."
+    },
+    "unit": "N",
+    "evidence": []
+  },
+  {
+    "id": "frame-two-pins",
+    "class": "studless-frame",
+    "parts": ["64179", "64178"],
+    "kind": "rule",
+    "text": {
+      "en": "Hold each corner of a frame with two pins or an axle in cross holes, because a single pin is a hinge.",
+      "de": "Halte jede Ecke eines Rahmens mit zwei Pins oder mit einer Achse in Kreuzlöchern, denn ein einzelner Pin ist ein Scharnier."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/structures.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "pin-pull-out-force",
+    "class": "studless-frame",
+    "parts": ["2780"],
+    "kind": "limit",
+    "text": {
+      "en": "Force that pulls one friction pin out of its hole: {value}.",
+      "de": "Kraft, die einen Pin mit Reibung aus seinem Loch zieht: {value}."
+    },
+    "unit": "N",
+    "evidence": []
+  },
+  {
+    "id": "frame-diagonal",
+    "class": "triangulated-frame",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "One diagonal keeps a frame of four beams from leaning over, and one of the wrong length strains its pins before any load does."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/structures.md", "basis": "stated" },
+      { "source": "own-derivation", "at": "three lengths give a triangle one shape, four give a frame many", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "gear-cage-one-part",
+    "class": "gear-cage",
+    "parts": ["64179", "6536"],
+    "kind": "rule",
+    "text": {
+      "en": "Lead both shafts of a mesh through the holes of one beam, which gives them their exact distance, and carry both in a second beam as well."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "mit-6270", "at": "chapter 7, section 7.2, on spacing and supporting axles", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "gear-next-to-beam",
+    "class": "gear-cage",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Put a gear next to the beam that carries its shaft, not on a free end of the axle."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "mit-6270", "at": "chapter 7, on gears and axles", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "axle-two-bearings",
+    "class": "axle-support",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Carry every axle in at least two beams that are fixed to each other, or it binds."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "mit-6270", "at": "chapter 7, on axles", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "axle-end-play",
+    "class": "axle-support",
+    "parts": ["3713"],
+    "kind": "rule",
+    "text": {
+      "en": "Leave an axle a little play along its length, because bushes pressed against the beams rub."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "mit-6270", "at": "chapter 7, on axles", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "gear-held-along-axle",
+    "class": "axle-support",
+    "parts": ["3713"],
+    "kind": "rule",
+    "text": {
+      "en": "A gear that can slide on its axle leaves its mesh, so hold it on both sides with a wall or a bush."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/spur-gear-trains.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "overhang-limit",
+    "class": "overhung-gear-or-wheel",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Distance from the last bearing at which an overhung gear or wheel starts to bend its axle: {value}."
+    },
+    "unit": "studs",
+    "evidence": [
+      { "source": "mit-6270", "at": "chapter 7, on gears and axles", "basis": "stated", "value": 2 }
+    ]
+  },
+  {
+    "id": "thrust-both-ends",
+    "class": "thrust-support",
+    "parts": ["32905"],
+    "kind": "rule",
+    "text": {
+      "en": "Hold a worm along its axle in a firm frame, because under a high torque its push grinds into the part beside it."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "volcanorupt", "at": "\"Differences between worms and regulars\"", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "turntable-load",
+    "class": "turntable-seat",
+    "parts": ["48452cx1"],
+    "kind": "limit",
+    "text": {
+      "en": "Tilting load that a turntable bears before its halves come apart: {value}."
+    },
+    "unit": "N·cm",
+    "evidence": []
+  }
+]

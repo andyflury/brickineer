@@ -1,0 +1,125 @@
+[
+  {
+    "id": "four-bar-full-turn",
+    "class": "four-bar-crank-rocker",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "The crank turns all the way round when the shortest and the longest link together are no longer than the other two and the shortest is the crank or the frame.",
+      "de": "Die Kurbel dreht ganz herum, wenn das kürzeste und das längste Glied zusammen nicht länger sind als die beiden anderen und das kürzeste die Kurbel oder das Gestell ist."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "wikipedia", "at": "Four-bar_linkage", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "four-bar-parallelogram",
+    "class": "four-bar-crank-rocker",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Opposite links of equal length make a parallelogram, whose coupler moves without turning.",
+      "de": "Sind gegenüberliegende Glieder gleich lang, entsteht ein Parallelogramm, dessen Koppel sich bewegt, ohne sich zu drehen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "opposite sides of a parallelogram stay parallel, and the frame stands still", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "crank-needs-no-end-stop",
+    "class": "four-bar-crank-rocker",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "A crank that turns all the way round needs no end stop and no clutch, because the load turns back by itself at each end.",
+      "de": "Eine Kurbel, die ganz herum dreht, braucht weder Anschlag noch Rutschkupplung, weil die Last an jedem Ende von selbst umkehrt."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/crank-rocker-lift.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "crank-holds-at-dead-centre",
+    "class": "four-bar-crank-rocker",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "At its two dead centres a crank holds the load without a worm, and between them the load pushes back through the gears into the motor.",
+      "de": "An ihren beiden Totpunkten hält eine Kurbel die Last ohne Schneckenrad, dazwischen drückt die Last über die Zahnräder zurück auf den Motor."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/crank-rocker-lift.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "crank-pair-alike",
+    "class": "four-bar-crank-rocker",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Two cranks on one shaft have to point the same way, and because an axle also fits a quarter turn off, check both angles before the first run.",
+      "de": "Zwei Kurbeln auf einer Achse müssen gleich stehen, und weil die Achse auch um eine Vierteldrehung versetzt passt, prüfe beide Winkel vor dem ersten Lauf."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/crank-rocker-lift.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "crank-built-pose",
+    "class": "four-bar-crank-rocker",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Build a linkage in a pose in which all its joints lie on the stud grid, because they leave the grid in every other one.",
+      "de": "Baue ein Gestänge in einer Stellung, in der alle Gelenke auf dem Noppenraster liegen, denn in jeder anderen verlassen sie es."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/crank-rocker-lift.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "scissor-lift-flat-start",
+    "class": "scissor-lift",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Do not start a scissor lift flat, because the push is 3.7 times the load for one stage at 15 degrees and grows without end below."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "1 / tan 15° = 3.7, and tan 0° = 0", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "straight-line-links",
+    "class": "straight-line-linkage",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Peaucellier's linkage of seven bars on two fixed points guides a point along an exactly straight line."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "wikipedia", "at": "Peaucellier–Lipkin_linkage", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "walking-crank-phase",
+    "class": "walking-linkage",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Legs that hang on two cranks jam when one crank sits a quarter turn off, which the cross of an axle allows."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "own-derivation", "at": "an axle's cross fits at every quarter turn, and two cranks set differently ask one leg for two places", "basis": "formula" }
+    ]
+  }
+]

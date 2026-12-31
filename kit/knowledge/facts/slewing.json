@@ -1,0 +1,370 @@
+[
+  {
+    "id": "turntable-toothed-half-down",
+    "class": "turntable-slewing",
+    "parts": ["48452cx1"],
+    "kind": "rule",
+    "text": {
+      "en": "With the toothed half fixed to the lower body, a pinion on the upper body walks round it, and the motor can sit above the ring."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/turntable-slewing.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "turntable-no-cable-across",
+    "class": "turntable-slewing",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "With all motors and batteries above the ring no cable crosses it, and the upper body turns without an end."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/turntable-slewing.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "turntable-60-teeth-bevel",
+    "class": "turntable-slewing",
+    "parts": ["18938"],
+    "kind": "rule",
+    "text": {
+      "en": "The ring with 60 teeth meshes a bevel gear only on its bevelled edge."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "eurobricks", "at": "thread 114560", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "tread-grip-57518",
+    "class": "tread-drive",
+    "parts": ["57518"],
+    "kind": "limit",
+    "text": {
+      "en": "Grip of tread 57518 on plywood: {value}.",
+      "de": "Reibwert der Raupenkette 57518 auf Sperrholz: {value}."
+    },
+    "unit": "grip",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Lego wheels\"", "basis": "measured", "value": 0.25 }
+    ]
+  },
+  {
+    "id": "tread-grip-57518-with-pads",
+    "class": "tread-drive",
+    "parts": ["57518"],
+    "kind": "limit",
+    "text": {
+      "en": "Grip of tread 57518 on plywood with rubber pads 14149 or 24375: {value}.",
+      "de": "Reibwert der Raupenkette 57518 auf Sperrholz mit den Gummistücken 14149 oder 24375: {value}."
+    },
+    "unit": "grip",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Lego wheels\"", "basis": "measured", "value": [0.65, 0.78] }
+    ]
+  },
+  {
+    "id": "tread-grip-3873",
+    "class": "tread-drive",
+    "parts": ["3873"],
+    "kind": "limit",
+    "text": {
+      "en": "Grip of tread 3873 on plywood: {value}.",
+      "de": "Reibwert der Raupenkette 3873 auf Sperrholz: {value}."
+    },
+    "unit": "grip",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Lego wheels\"", "basis": "measured", "value": 0.23 }
+    ]
+  },
+  {
+    "id": "tread-comes-off",
+    "class": "tread-drive",
+    "parts": ["57518"],
+    "kind": "rule",
+    "text": {
+      "en": "A tread may come off when the machine turns on carpet or with a heavy load at the front.",
+      "de": "Eine Raupenkette springt vielleicht ab, wenn die Maschine auf Teppich oder mit viel Last vorne dreht."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/tread-drive.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "tread-57519-rim",
+    "class": "tread-drive",
+    "parts": ["57518", "57519"],
+    "kind": "rule",
+    "text": {
+      "en": "The rim of sprocket 57519 runs between the clips of the links and keeps the tread from walking off sideways, and a bush beside it keeps it off the frame.",
+      "de": "Der Rand des Kettenrads 57519 läuft zwischen den Klammern der Glieder und hält die Raupenkette in der Spur, und eine Buchse daneben hält ihn vom Rahmen weg."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "parts/57519.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "tread-3873-on-gears",
+    "class": "tread-drive",
+    "parts": ["3873", "4019"],
+    "kind": "rule",
+    "text": {
+      "en": "The narrow tread 3873 runs on spur gears and not on sprockets 57519 and 57520, whose notches are too far apart for it.",
+      "de": "Die schmale Raupenkette 3873 läuft auf Stirnrädern und nicht auf den Kettenrädern 57519 und 57520, deren Kerben für sie zu weit auseinander liegen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "ldraw-library", "at": "parts/3873.dat, parts/57519.dat and parts/57520.dat", "basis": "geometry" },
+      { "source": "brickineer-wiki", "at": "parts/57518.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "tread-goes-on-with-sprockets",
+    "class": "tread-drive",
+    "parts": ["57518", "57519"],
+    "kind": "rule",
+    "text": {
+      "en": "Close the tread round both sprockets on the table and push it onto the axles from outside, turning each axle until its cross fits.",
+      "de": "Schliess die Raupenkette auf dem Tisch um beide Kettenräder und schieb sie von aussen auf die Achsen, wobei du jede Achse drehst, bis ihr Kreuz passt."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/tread-drive.md", "basis": "stated" },
+      { "source": "brickineer-wiki", "at": "parts/57519.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "tread-slides",
+    "class": "tread-drive",
+    "parts": ["57518"],
+    "kind": "rule",
+    "text": {
+      "en": "Slides above and below the frame keep the free runs of a long tread from sagging.",
+      "de": "Gleitschienen über und unter dem Rahmen halten eine lange Raupenkette davon ab, durchzuhängen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/tread-drive.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "tread-one-motor-each",
+    "class": "tread-drive",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "One motor for each tread steers the machine by the difference of their speeds.",
+      "de": "Mit einem Motor pro Raupenkette lenkst du die Maschine über den Unterschied der Geschwindigkeiten."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/tread-drive.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "tread-57518-slack",
+    "class": "tread-drive",
+    "parts": ["57518"],
+    "kind": "range",
+    "text": {
+      "en": "The links of a tread 57518 are together {value} longer than the way round its wheels.",
+      "de": "Die Glieder einer Raupenkette 57518 sind zusammen {value} länger als der Weg um ihre Räder."
+    },
+    "unit": "studs",
+    "evidence": [
+      { "source": "ldraw-omr", "basis": "sets", "value": [-0.07, 0.64], "seen": { "hits": 8, "of": 8, "sets": ["8272-1", "8275-1", "42006-1", "42038-1", "42042-1", "42055-1", "42065-1", "42094-1"], "exceptions": [] } }
+    ]
+  },
+  {
+    "id": "motor-best-power",
+    "class": "wheel-drive-sizing",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "A motor gives the most power at half its stall torque, where it turns at half its speed without load."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "philohome", "at": "motors/motorcomp.htm, on the power a motor draws from an RCX output", "basis": "formula" }
+    ]
+  },
+  {
+    "id": "tyre-grip-plywood",
+    "class": "wheel-drive-sizing",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Grip of all wheels measured on plywood, from pulley 3736 used as a wheel to the best tyres: {value}."
+    },
+    "unit": "grip",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Lego wheels\"", "basis": "measured", "value": [0.4, 1.38] }
+    ]
+  },
+  {
+    "id": "tyre-grip-56145c01",
+    "class": "wheel-drive-sizing",
+    "parts": ["56145c01"],
+    "kind": "limit",
+    "text": {
+      "en": "Grip of wheel 56145c01 with its tyre on plywood: {value}."
+    },
+    "unit": "grip",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Lego wheels\"", "basis": "measured", "value": 1.19 }
+    ]
+  },
+  {
+    "id": "tyre-grip-32020c01",
+    "class": "wheel-drive-sizing",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Grip of wheel 32020c01 with its tyre on plywood: {value}."
+    },
+    "unit": "grip",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Lego wheels\"", "basis": "measured", "value": 1.38 }
+    ]
+  },
+  {
+    "id": "tyre-grip-32077c01",
+    "class": "wheel-drive-sizing",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Grip of wheel 32077c01 with its tyre on plywood: {value}."
+    },
+    "unit": "grip",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Lego wheels\"", "basis": "measured", "value": 1.38 }
+    ]
+  },
+  {
+    "id": "tyre-grip-6595c01",
+    "class": "wheel-drive-sizing",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Grip of wheel 6595c01 with its tyre on plywood: {value}."
+    },
+    "unit": "grip",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Lego wheels\"", "basis": "measured", "value": 1.38 }
+    ]
+  },
+  {
+    "id": "tyre-grip-3482c01",
+    "class": "wheel-drive-sizing",
+    "parts": [],
+    "kind": "limit",
+    "text": {
+      "en": "Grip of wheel 3482c01 with its tyre on plywood: {value}."
+    },
+    "unit": "grip",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Lego wheels\"", "basis": "measured", "value": 0.65 }
+    ]
+  },
+  {
+    "id": "tyre-grip-3736",
+    "class": "wheel-drive-sizing",
+    "parts": ["3736"],
+    "kind": "limit",
+    "text": {
+      "en": "Grip of pulley 3736 on plywood, used as a wheel: {value}."
+    },
+    "unit": "grip",
+    "evidence": [
+      { "source": "brick-experiment-channel", "at": "\"Lego wheels\"", "basis": "measured", "value": 0.4 }
+    ]
+  },
+  {
+    "id": "motor-pins-and-studs",
+    "class": "motor-mount",
+    "parts": ["58120c01"],
+    "kind": "rule",
+    "text": {
+      "en": "Pins in the front face of an M motor and studs under it hold it across a frame.",
+      "de": "Pins in der Vorderseite eines M-Motors und Noppen unter ihm halten ihn quer im Rahmen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/motor-mounting.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "motor-block-first",
+    "class": "motor-mount",
+    "parts": ["58120c01", "3701"],
+    "kind": "rule",
+    "text": {
+      "en": "Where gears leave no room to push a pin in, pin a Technic brick to the front of the motor first and put both down onto their studs together.",
+      "de": "Wo die Zahnräder keinen Platz für einen Pin lassen, stecke zuerst einen Lochstein vorne an den Motor und setze dann beide zusammen auf die Noppen."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/motor-mounting.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "motor-l-on-a-wall",
+    "class": "motor-mount",
+    "parts": ["99499c01"],
+    "kind": "rule",
+    "text": {
+      "en": "An L motor hangs on a wall by two pins in its front face, with its axle through the wall.",
+      "de": "Ein L-Motor hängt mit zwei Pins in der Vorderseite an einer Wand, und seine Achse geht durch die Wand."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/motor-mounting.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "end-stop-choice",
+    "class": "end-stop-handling",
+    "parts": ["60c01", "76019", "61927c01", "99498c01"],
+    "kind": "rule",
+    "text": {
+      "en": "Give every limited travel one of four ends: a slip clutch, a crank that turns on, an actuator's own clutch or a servo motor."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "sariel", "at": "Gears Tutorial, section 3, on the 24 tooth gear with clutch, and comment 21, on the servo", "basis": "stated" },
+      { "source": "eurobricks", "at": "thread 108076", "basis": "stated" },
+      { "source": "brickineer-wiki", "at": "mechanisms/crank-rocker-lift.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "end-stop-never-stall",
+    "class": "end-stop-handling",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "Build nothing that can hold a running motor fast at the end of its travel."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/power-functions.md", "basis": "stated" }
+    ]
+  },
+  {
+    "id": "end-stop-on-axle-pin",
+    "class": "end-stop-handling",
+    "parts": [],
+    "kind": "rule",
+    "text": {
+      "en": "A part on an axle pin through the moving beam makes a stop where it runs into the end of a beam that stands still."
+    },
+    "unit": null,
+    "evidence": [
+      { "source": "brickineer-wiki", "at": "mechanisms/slip-clutch-stops.md", "basis": "stated" }
+    ]
+  }
+]

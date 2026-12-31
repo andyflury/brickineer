@@ -1,0 +1,21 @@
+id,ext_system,ext_id,ext_descr,is_export_id,is_import_id
+0,BL,11,"[""Test Black"", ""Black, tested""]",True,True
+0,BO,5,"[""Test""]",True,True
+0,LD,0,"[""Test_Black""]",True,True
+1,BL,7,"[""Test Blue"", ""Blue, tested""]",True,True
+1,LD,1,"[""Test_Blue""]",True,True
+4,BL,5,"[""Test Red"", ""Red, tested""]",True,True
+4,LD,4,"[""Test_Red""]",True,True
+7,BL,9,"[""Test Old Grey"", ""Old Grey, tested""]",True,True
+7,LD,7,"[""Test_Old_Grey""]",True,True
+14,BL,3,"[""Test Yellow"", ""Yellow, tested""]",True,True
+14,LD,14,"[""Test_Yellow""]",True,True
+57,BL,18,"[""Test Neon"", ""Neon, tested""]",True,True
+57,LD,38,"[""Test_Neon""]",True,True
+182,BL,98,"[""Test Clear Orange"", ""Clear Orange, tested""]",True,True
+182,LD,57,"[""Test_Clear_Orange""]",True,True
+313,BL,72,"[""Test Ship Blue"", ""Ship Blue, tested""]",True,True
+313,LD,313,"[""Test_Ship_Blue""]",True,True
+1051,BL,72,"[""Test Soft Blue"", ""Soft Blue, tested""]",True,True
+2000,BL,9998,"[""Test Test Teal"", ""Test Teal, tested""]",True,True
+2000,LD,9999,"[""Test_Test_Teal""]",True,True

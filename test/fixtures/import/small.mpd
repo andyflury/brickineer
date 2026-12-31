@@ -1,0 +1,28 @@
+0 FILE small.ldr
+0 Small frame
+0 Name: small.ldr
+0 Author: Test Author
+0 !LDRAW_ORG Unofficial_Model
+
+1 1 0 0 0 1 0 0 0 1 0 0 0 1 frame.ldr
+1 4 40 0 0 1 0 0 0 1 0 0 0 1 Frame.ldr
+0 STEP
+1 14 20 -20 60 0 0 1 0 1 0 -1 0 0 32524.dat
+1 14 20 -20 -60 0 0 1 0 1 0 -1 0 0 32524.dat
+0 STEP
+1 71 0 -30 0 0 -1 0 1 0 0 0 0 1 3705.dat
+2 0 0 -70 0 0 -100 0
+0 STEP
+0 NOFILE
+
+0 FILE frame.ldr
+0 Frame: a beam with two pins
+0 Name: frame.ldr
+0 Author: Test Author
+
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 32524.dat
+0 STEP
+1 0 0 -10 -60 0 -1 0 -1 0 0 0 0 -1 2780.dat
+1 0 0 -10 60 0 -1 0 -1 0 0 0 0 -1 2780.dat
+0 STEP
+0 NOFILE

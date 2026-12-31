@@ -107,9 +107,16 @@ test("a part the shop could not look up is asked for once more after 5 seconds",
   const never = playShop();
   never.stock = () => later;
   rmSync(prepared(ws));
-  await assert.rejects(prepare(never), /^Error: The shop cannot answer at the moment; try again later\.$/);
+  await assert.rejects(prepare(never), /^Error: The shop cannot answer for 32198 in colour 4 and 3713 in colour 0 at the moment; try again later\.$/);
   assert.equal(checksOf(never).length, 2);
   assert.ok(!existsSync(prepared(ws)));
+  const one = playShop();
+  one.stock = ({ part }, check) => (check === 1 || part === "3713" ? later : THERE);
+  await assert.rejects(prepare(one), /^Error: The shop cannot answer for 3713 in colour 0 at the moment; try again later\.$/);
+  await writeModel(ws, "wagon", { steps: [[["32198", 4, 5], ["3713", 0, 1], ["2780", 0, 3]]] });
+  const many = playShop();
+  many.stock = () => later;
+  await assert.rejects(prepare(many, "wagon"), /^Error: The shop cannot answer for \d+ in colour \d+, \d+ in colour \d+ and \d+ in colour \d+ at the moment; try again later\.$/);
 }));
 
 test("a check and an order may take 5 minutes, any other request 15 seconds", (t) => inWorkspace(ROWS, async (ws) => {

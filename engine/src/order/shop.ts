@@ -22,6 +22,8 @@ export class ShopError extends Error {}
 const UNAVAILABLE = "The shop cannot answer at the moment; try again later.";
 const UNREADABLE = "The shop's answer cannot be read; update Brickineer.";
 
+const named = ({ part, colour }: ShopLine): string => `${part} in colour ${colour}`;
+
 // Why nothing can be ordered to a country, null where it can. `models`: whose missing parts the family can have as a file instead.
 function closedFor(countries: string[], country: string, models: string): string | null {
   const instead = `brickineer shortfall ${models} lists the missing parts to buy elsewhere.`;
@@ -68,7 +70,7 @@ export const sayChecking = ({ say }: Shop, parts: string[]): void => {
   say(`Checking ${kinds} kind${kinds === 1 ? "" : "s"} of parts with the shop; this can take some minutes.`);
 };
 
-// Whether the shop has these lines; where it could not answer for one of them, the list is asked for once more. Only numbers, colours and counts are sent.
+// Whether the shop has these lines; where it could not answer for one of them, the list is asked for once more, and what is still without an answer is named in the error. Only numbers, colours and counts are sent.
 export async function checkLines({ client }: Shop, country: string, lines: ShopLine[], models: string): Promise<ShopCheck> {
   const request = { country, lines: lines.map(({ part, colour, count }) => ({ part, colour, count })) };
   const wrong = parseShopCheckRequest(JSON.stringify(request));
@@ -79,12 +81,13 @@ export async function checkLines({ client }: Shop, country: string, lines: ShopL
     });
     return readBy((raw) => parseShopCheck(raw, lines), answer);
   };
-  const waits = (c: ShopCheck): boolean => c.lines.some((l) => !l.available && l.reason === "try_again");
+  const waiting = (c: ShopCheck): ShopLine[] => c.lines.flatMap((l, i) => (!l.available && l.reason === "try_again" ? [lines[i]] : []));
   let check = await once();
-  if (!waits(check)) return check;
+  if (waiting(check).length === 0) return check;
   await (client.sleep ?? sleep)(AGAIN_MS);
   check = await once();
-  if (waits(check)) throw new ShopError(UNAVAILABLE);
+  const unanswered = waiting(check).map(named);
+  if (unanswered.length > 0) throw new ShopError(`The shop cannot answer for ${new Intl.ListFormat("en-GB").format(unanswered)} at the moment; try again later.`);
   return check;
 }
 
@@ -93,7 +96,7 @@ export async function postOrder({ client }: Shop, form: FormData, lines: ShopLin
   const answer = await libraryPostForm({ ...client, timeoutMs: LONG_MS }, "/api/shop/orders", form).catch((e: unknown) => {
     if (e instanceof LibraryError && e.status === 409) {
       const check = parseShopCheck(JSON.stringify((e.body as { check?: unknown } | null)?.check ?? null), lines);
-      const lacking = typeof check === "string" ? [] : check.lines.flatMap((l, i) => (l.available ? [] : [`${lines[i].part} in colour ${lines[i].colour}: ${l.reason}${l.stock === undefined ? "" : `, ${l.stock} there`}`]));
+      const lacking = typeof check === "string" ? [] : check.lines.flatMap((l, i) => (l.available ? [] : [`${named(lines[i])}: ${l.reason}${l.stock === undefined ? "" : `, ${l.stock} there`}`]));
       if (lacking.length > 0) throw new ShopError(`The shop no longer has every part of this order (${lacking.join("; ")}). Nothing was ordered; prepare the order anew.`);
     }
     if (e instanceof LibraryError || e instanceof NotJson) throw told(e, country, models);

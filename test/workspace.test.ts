@@ -321,3 +321,27 @@ test("a wrong call is answered with the forms of its command, an unknown command
   assert.deepEqual(run("render-part", "3001", "--buy"), ["render-part 3001 takes no --buy", ...answer(formsOf("render-part"))]);
   assert.deepEqual(run("import", "x.ldr", "--name", "x", "--source", "y").slice(0, 1).map((l) => /^Unknown option '--source'/.test(l)), [true]);
 });
+
+test("--help prints the forms of any call on stdout and runs nothing, and without a command what brickineer alone prints", () => {
+  const run = (...args: string[]) => spawnSync(process.execPath, [CLI, ...args], { encoding: "utf8" });
+  const help = (...args: string[]): string => {
+    const { status, stdout, stderr } = run(...args, "--help");
+    assert.deepEqual([status, stderr], [0, ""], args.join(" "));
+    return stdout;
+  };
+  const whole = run().stderr;
+  assert.equal(help(), whole);
+  const all = whole.split("\n").filter((l) => l.startsWith("  brickineer "));
+  const answer = (forms: string[]): string => ["usage:", ...forms, "", "brickineer alone prints what every command does.", ""].join("\n");
+  for (const command of new Set(all.map((l) => l.split(" ")[3]))) {
+    const forms = help(command).split("\n").filter((l) => l.startsWith("  "));
+    assert.ok(forms.length > 0 && forms.every((l) => `${l} `.startsWith(`  brickineer ${command} `)), command);
+  }
+  assert.equal(help("catalog", "propose"), answer(all.filter((l) => l.startsWith("  brickineer catalog propose "))));
+  assert.equal(help("check", "crane", "--bare"), answer(all.filter((l) => l.startsWith("  brickineer check "))));
+  const dir = join(tmpdir(), `brickineer-help-${process.pid}`);
+  assert.equal(help("init", dir), answer(all.filter((l) => l.startsWith("  brickineer init "))));
+  assert.ok(!existsSync(dir), "init ran");
+  const unknown = run("chekc", "--help");
+  assert.deepEqual([unknown.status, unknown.stdout, unknown.stderr], [1, "", "no command chekc; brickineer without arguments lists them\n"]);
+});

@@ -35,7 +35,7 @@ function kind(text: string, what: string): HoleKind {
 const ringPoints = (n: number, radius: number, k: HoleKind): PatternPoint[] =>
   Array.from({ length: n }, (_, i) => ({ at: [radius * Math.cos((2 * Math.PI * i) / n), radius * Math.sin((2 * Math.PI * i) / n)] as Vec2, kind: k }));
 
-// Grammar: <shape> <arguments> [holes=pin|axle|any] [centre=pin|axle|any] [tol=<LDU>]; see USAGE in bin/brickineer.ts.
+// Grammar: <shape> <arguments> [holes=pin|axle|any] [centre=pin|axle|any] [tol=<LDU>]; see USAGE in entry/usage.ts.
 export function parsePattern(spec: string): Pattern {
   const { words, args: [, ...args], number, option } = readSpec(spec, "pattern", ["holes", "centre", "tol"]);
   const [shape] = words;

@@ -534,10 +534,18 @@ test("a doctor that fails says why in one line and exits 1", () => {
   }
 });
 
+const NO_PACKAGES = "data:text/javascript,import{registerHooks}from'node:module';registerHooks({resolve(s,c,n){if(!s.startsWith('.')&&!s.startsWith('node:')&&!s.startsWith('file:'))throw new Error('npm package '+s);return n(s,c)}})";
+
 test("the doctor runs from bin/brickineer without loading any npm package", () => {
-  const run = spawnSync(process.execPath, ["--import", "data:text/javascript,import{registerHooks}from'node:module';registerHooks({resolve(s,c,n){if(!s.startsWith('.')&&!s.startsWith('node:')&&!s.startsWith('file:'))throw new Error('npm package '+s);return n(s,c)}})", join(import.meta.dirname, "../entry/doctor.ts"), "doctor", "--json"], { encoding: "utf8" });
+  const run = spawnSync(process.execPath, ["--import", NO_PACKAGES, join(import.meta.dirname, "../entry/doctor.ts"), "doctor", "--json"], { encoding: "utf8" });
   assert.doesNotMatch(run.stderr, /npm package (?!playwright-core)/);
   assert.ok(Array.isArray(JSON.parse(run.stdout).findings));
+});
+
+test("doctor --help prints the doctor's form alone, without loading any npm package or the kit", () => {
+  const noKit = NO_PACKAGES.replace("return n(s,c)", "const r=n(s,c);if(r.url.includes('/kit/'))throw new Error('kit '+s);return r");
+  const run = spawnSync(process.execPath, ["--import", noKit, join(APP, "entry/doctor.ts"), "doctor", "--help"], { encoding: "utf8" });
+  assert.deepEqual([run.status, run.stdout, run.stderr], [0, "usage:\n  brickineer doctor [--fix] [--json] [--quiet]\n\nbrickineer alone prints what every command does.\n", ""]);
 });
 
 test("a failed Chromium install does not stop the library downloads", withApp(async ({ local, probes }) => {

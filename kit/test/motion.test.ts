@@ -2414,6 +2414,29 @@ test("a larger part nothing holds is a warning, unless a build drives it or a st
   }
 });
 
+test("what hangs on a part that a motor moves is an info, as its swing is not followed, and what hangs on the frame is none", SKIP, () => {
+  const c = new Checked(f.armWithBar("down").m);
+  const [swing, ...others] = c.of("swing");
+  assert.equal(others.length, 0);
+  assert.equal(swing.severity, "info");
+  assert.match(swing.message, /^1 group\(s\) hang on what a drive moves and stay level in the check, which does not follow how they swing: p\d+ \(\w+\)/);
+  // Hung by its middle hole a beam is balanced.
+  const even = new Checked(f.threeGearTrain((s) => {
+    s.beam("6632", [1, -0.5, 1.75], "+x", { axis: "z" });
+    s.on("3706", [3, -0.5, 4.6], "z");
+    s.beam("32524", [3, 2.5, 4.5], "-y", { axis: "z", label: "bar" });
+  }));
+  const bar = even.part("bar").id;
+  assert.ok(even.report.freedoms.some((x) => x.held === "hangs" && x.parts.includes(bar)));
+  assert.deepEqual(even.of("swing"), []);
+  const s = new Sketch("pendulum", { stepLimit: null });
+  s.beam("32278", [-7, 0, 0], "+x", { axis: "z" });
+  s.on("3673", [0, 0, 0.5], "z");
+  s.beam("32523", [0, 0, 1], "-y", { axis: "z" });
+  const still = new Checked(f.built(s));
+  assert.deepEqual([still.report.freedoms.map((x) => x.held), still.of("swing")], [["hangs"], []]);
+});
+
 test("a part that hangs on a hanging part is not loose", SKIP, () => {
   // A rod between two links on the axle at the end of a turning arm.
   const hung = (way: 1 | -1): Checked => new Checked(f.threeGearTrain((s) => {

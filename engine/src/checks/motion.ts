@@ -20,7 +20,7 @@ import { tiedBy } from "./mechanism/kind.ts";
 import type { Coupling, MotionKind } from "./mechanism/kind.ts";
 import { heldBy, networkOf, slides } from "./mechanism/network.ts";
 import type { JointType, MechanismJoint } from "./mechanism/network.ts";
-import { CLOSES } from "./mechanism/solver.ts";
+import { armOf, BALANCED, CLOSES } from "./mechanism/solver.ts";
 import type { Analysis, Held, Mechanism, Movement, State } from "./mechanism/solver.ts";
 import { against, areClutches, bendsOf, bound, driverText, fastestOf, goesAgainst, isBare, isPowered, moved, openBend, readingOf, samePlace, SERVO_PLAY, sidesOf, slipText, solveMotion, standing, STANDS, turnsOf } from "./mechanism/sweep.ts";
 import type { Driver, DriverMotion, Hit, Lock, Motion, Run } from "./mechanism/sweep.ts";
@@ -426,6 +426,20 @@ function foldFinding(view: ModelView, an: Analysis, builds: ModelView[]): Findin
   }];
 }
 
+// What hangs on a part that a motor, a hand or a cylinder moves, but for what is balanced on its hinge, as a wheel is, and does not swing.
+function swingFinding(view: ModelView, an: Analysis, { trains }: MotionReport): Finding[] {
+  const carried = new Set(trains.flatMap((t) => t.moves));
+  const hanging = an.movements.filter((m) => m.held === "hangs").map((m) => ({ parts: partsIn(an, m), hinge: an.mech.coords[m.coord].joint }))
+    .filter(({ parts, hinge }) => parts.some((p) => carried.has(p.id)) && !parts.every(isBare) && length(armOf(parts, hinge)) > BALANCED).map(({ parts }) => ({ largest: heaviest(parts), others: parts.length - 1 }));
+  if (hanging.length === 0) return [];
+  return [{
+    severity: "info", code: "swing",
+    message: `${hanging.length} group(s) hang on what a drive moves and stay level in the check, which does not follow how they swing: ${few(hanging.map(withOthers))}`,
+    parts: hanging.map((x) => refOf(x.largest)),
+    fix: "Move the drive slowly on the bricks and see that nothing swings into another part.",
+  }];
+}
+
 // What nothing drives or holds, in every build, but for what a loose drive is named for.
 function looseFindings(view: ModelView, { analysis, drivers }: Motion, builds: ModelView[]): Finding[] {
   const named = new Set(drivers.map((d) => (d.fault?.kind === "loose" ? d.fault.movement : null)));
@@ -568,7 +582,7 @@ export function checkMotion(view: ModelView, builds: ModelView[] = [view]): Chec
   const findings = [
     ...placedFindings(view), ...off, ...locks.map((l) => lockFinding(view, l)),
     ...drivers.flatMap((d) => [...driveFindings(view, d), ...sweepFindings(view, motion, d, builds), ...groundFindings(view, analysis, d)]),
-    ...bendFindings(view, motion), ...fitFindings(view, motion), ...guideFindings(view, analysis), ...looseFindings(view, motion, builds), ...returnFindings(view, motion), ...foldFinding(view, analysis, builds), ...stillFindings(view, motion, builds), ...idleFindings(view, motion), ...kit().motion.flatMap((k) => k.swept?.(view, motion) ?? []), ...stillSprings(view, motion),
+    ...bendFindings(view, motion), ...fitFindings(view, motion), ...guideFindings(view, analysis), ...looseFindings(view, motion, builds), ...returnFindings(view, motion), ...foldFinding(view, analysis, builds), ...swingFinding(view, analysis, report), ...stillFindings(view, motion, builds), ...idleFindings(view, motion), ...kit().motion.flatMap((k) => k.swept?.(view, motion) ?? []), ...stillSprings(view, motion),
     ...loadFindings(view, analysis, report), ...frameFindings(view, motion),
   ];
   return checkReport("kinematics", findings, report);

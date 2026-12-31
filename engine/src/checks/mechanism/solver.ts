@@ -46,7 +46,7 @@ const FACING = 0.1; // least value of 1 plus the cosine between the two shafts o
 const NO_TURN = 1e-9; // radians, or the sine of an angle, below which there is no turn
 const YIELDS = 0.01; // per unit of a drive, below which another driver's joint gives way by its finite stiffness alone
 const NO_RATE = 1e-6; // per unit of a movement, below which a coordinate has no part in it
-const BALANCED = 1; // LDU from its hinge within which a part's centre of mass is balanced on it
+export const BALANCED = 1; // LDU from its hinge within which a part's centre of mass is balanced on it
 
 const STIFF = { driver: 1e4, fit: 100, friction: 30, bore: 10, plain: 1, hanging: 1e-3 }; // resistance of a coordinate, as a multiple of DAMP
 const COST: Record<MechanismJoint["type"], number> = { revolute: 0, prismatic: 1, cylindrical: 2, ball: 5, cv: 6, universal: 7 }; // the cheapest joints become coordinates
@@ -765,6 +765,13 @@ export function freedomsOf(view: ModelView): Freedoms {
   return found;
 }
 
+// From the line of a hinge to the centre of mass of what turns on it as drawn.
+export function armOf(parts: PartView[], hinge: MechanismJoint): Vec3 {
+  const { grams, moment } = weigh(parts);
+  const from = subVec(scaleVec(moment, 1 / grams), hinge.point);
+  return subVec(from, scaleVec(hinge.axis, dot(from, hinge.axis)));
+}
+
 // The bodies that hang: without a mesh, on one line of free, horizontal hinges on a single other body, their weight under it. Decided from the ends inward: what hangs on a body, and what only friction pins hold to it, goes with it and is no other body.
 function hangingOf(net: Network, mech: Mechanism): Set<number> {
   const geared = new Set(net.couplings.flatMap(tiedBy).map((p) => mech.bodyOf(p)));
@@ -773,9 +780,7 @@ function hangingOf(net: Network, mech: Mechanism): Set<number> {
   const withRiders = (b: number): number[] => [b, ...(riders.get(b) ?? []).flatMap(withRiders)];
   // It comes to rest with its centre of mass under the hinge, nearer to the plumb line than to the level, or balanced on it.
   const rests = (bodies: number[], hinge: MechanismJoint): boolean => {
-    const { grams, moment } = weigh(bodies.flatMap((b) => mech.partsOf(b)));
-    const from = subVec(scaleVec(moment, 1 / grams), hinge.point);
-    const arm = subVec(from, scaleVec(hinge.axis, dot(from, hinge.axis)));
+    const arm = armOf(bodies.flatMap((b) => mech.partsOf(b)), hinge);
     return length(arm) <= BALANCED || arm[1] > Math.SQRT1_2 * length(arm); // LDraw's y points down
   };
   for (let before = -1; before < riders.size;) {

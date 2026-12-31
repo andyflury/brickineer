@@ -17,7 +17,7 @@ import { COLOURS } from "../looks/colours.ts";
 import { limitOf } from "../parts/limits.ts";
 import { STUD } from "../parts/measures.ts";
 import { boreOf } from "../../engine/src/catalog/gears.ts";
-import { cableOf, socketsOf, stallMost } from "../../engine/src/catalog/limits.ts";
+import { cableOf, ribbonOf, socketsOf, stallMost } from "../../engine/src/catalog/limits.ts";
 import { catalogPart, getPart, loadCatalog, usable } from "../../engine/src/catalog/load.ts";
 import type { CatalogConnector, CatalogPart } from "../../engine/src/catalog/types.ts";
 import { findCollisions } from "../../engine/src/checks/collision.ts";
@@ -234,7 +234,7 @@ test("a part is answered with its facts, also one design refuses, and no answer 
     for (const f of factsOf(p)) assert.ok(answer.includes(factText(f)), `${p.id} leaves out ${f.name}`);
   }
   const motor = await lookup(["part", "58120c01"]);
-  for (const said of ["2x6", "output axlehole0, 405 rpm, stalls at 11 Ncm", "axlehole0 (1,1.5,5.5)", "box -0.45..2.45 2.95 6", "15 N·cm", "its cable leaves at (1,2.68,0.2), length not measured"]) assert.ok(motor.includes(said), `${said} in ${motor}`);
+  for (const said of ["2x6", "output axlehole0, 405 rpm, stalls at 11 Ncm", "axlehole0 (1,1.5,5.5)", "box -0.45..2.45 2.95 6", "15 N·cm", "its cable leaves at (1,2.68,0.22), length not measured"]) assert.ok(motor.includes(said), `${said} in ${motor}`);
   assert.match(await lookup(["part", "99498c01"]), /output axlehole0, 125 rpm, surely gives 12\.8 N·cm, its stall torque not measured, turns 90 degrees each way/);
   assert.match(await lookup(["part", "9244c01"]), /not measured; 62520c01 comes apart at 40/);
   assert.match(await lookup(["part", "8168"]), / end: axle 3\.5\n/);
@@ -708,8 +708,13 @@ test("limits, cable exits and sockets are those of the parts, and a universal jo
     assert.deepEqual([ncm, gives], [null, "not measured; 62520c01 comes apart at 40"]);
   }
   assert.deepEqual(["58120c01", "99499c01", "58121c01", "99498c01"].map((id) => stallMost(catalogPart(id))), [15, 22, 40, null], "nobody measured the servo's");
-  const exits = { "58120c01": [0, -23.5, 116], "58121c01": [0, -23.5, 116], "99499c01": [0, 0, 130], "99498c01": [0, -45.12, 145], "58123c01": [0, 10, 40.4] };
-  for (const [id, exit] of Object.entries(exits)) assert.deepEqual(cableOf(catalogPart(id)), { exit, cm: null }, id);
+  const exits = { "58120c01": [0, -23.5, 115.6], "58121c01": [0, -41.22, 107.02], "99499c01": [0, 0, 129.6], "99498c01": [0, -62.84, 136.02], "58123c01": [0, 10, 40] };
+  for (const [id, exit] of Object.entries(exits)) {
+    const cable = cableOf(catalogPart(id))!;
+    cable.exit.forEach((v, i) => assert.ok(Math.abs(v - exit[i]) < 0.01, `${id}: ${cable.exit}`));
+    assert.equal(cable.cm, null, id);
+    assert.deepEqual(cable.exit, ribbonOf(catalogPart(id))!.start, `${id}: one answer to where a cable leaves`);
+  }
   assert.equal(cableOf(catalogPart("58119c01")), null);
   assert.deepEqual(socketsOf(catalogPart("58119c01")), [[-40, -72, -8.5]]);
   assert.deepEqual(socketsOf(catalogPart("58123c01")), [[-20, -2, 28.5], [20, -2, 28.5]]);
@@ -742,7 +747,7 @@ test("a mechanism is looked up by name, with options and beside a model, in 2,00
 
   const options = JSON.stringify({ kind: "M", at: [0, 3.9, 0], dir: "+x" });
   const own = await fits(["motor", options]);
-  for (const line of ["room: x -6..1, y 0.8..5.35, z -2..2", "- out: at (0, 3.9, 0), dir +x, held 1, into 1", "- cable: (-5.8, 5.08, 0)", "- cells: x -6..1 z -2..2", "- top: 11", "- body: motor-body"]) assert.ok(own.split("\n").includes(line), `${line} in\n${own}`);
+  for (const line of ["room: x -6..1, y 0.8..5.35, z -2..2", "- out: at (0, 3.9, 0), dir +x, held 1, into 1", "- cable: (-5.78, 5.08, 0)", "- cells: x -6..1 z -2..2", "- top: 11", "- body: motor-body"]) assert.ok(own.split("\n").includes(line), `${line} in\n${own}`);
   // Two bricks apart: what a servo's ports give, and a list of cells as one rectangle.
   assert.match(await fits(["motor", JSON.stringify({ kind: "servo", at: [0, 3.9, 0], dir: "-z" })]), /^- cells: x -2\.\.2 z -2\.\.7$/m);
 

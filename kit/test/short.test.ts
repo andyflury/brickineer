@@ -380,7 +380,7 @@ test("both ends of a range are told in studs, each with its unit", () => {
 
 test("a cable's run is in studs, with and without a measured length", SKIP, () => {
   // The battery box's socket is at -40 -72 -8.5, and the motor's cable leaves 316 LDU beside it.
-  const small = json(at("58119c01", [0, 0, 0], "box", 3), at("58121c01", [276, -48.5, -124.5], "motor", 4));
+  const small = json(at("58119c01", [0, 0, 0], "box", 3), at("58121c01", [276, -30.78, -115.52], "motor", 4));
   const lineWith = (cm: number | null): string => {
     const report = fullReport("small", [checkReport("structure", cableRuns(new ModelView(small), (part) => (part.motor ? { ...cableOf(part)!, cm } : null)), null)]);
     return shortReport([report], [small], "report.json").split("\n").find((l) => l.startsWith("  cable-run 1: "))!;

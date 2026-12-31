@@ -42,12 +42,6 @@ function drawnCable(part: CatalogPart): { piece: Piece; cable: SubfileRef } | nu
   return null;
 }
 
-// Where a part's cable leaves it, LDU in the part's frame, and the cable's free length; null for a part without one.
-export function cableOf(part: CatalogPart): { exit: Vec3; cm: number | null } | null {
-  const drawn = drawnCable(part);
-  return drawn && { exit: addVec(mulVec(drawn.piece.rotation, drawn.cable.pos), drawn.piece.position), cm: knownIfAny(`cable-${part.id}-length`)?.low ?? null };
-}
-
 export interface Ribbon {
   start: Vec3; // LDU in the part's frame
   way: Vec3; // of length 1
@@ -55,7 +49,7 @@ export interface Ribbon {
   wide: number;
 }
 
-// Where the ribbon of a part's cable is drawn to come out of the part's body, the way it leads there, and its section; null for a part without one. It may begin about a stud from the place `cableOf` gives.
+// Where the ribbon of a part's cable is drawn to come out of the part's body, the way it leads there, and its section; null for a part without one.
 export function ribbonOf(part: CatalogPart): Ribbon | null {
   const { ribbon } = kit().parts.cable;
   const drawn = drawnCable(part);
@@ -70,6 +64,12 @@ export function ribbonOf(part: CatalogPart): Ribbon | null {
     way: unit(scaleVec(mulVec(piece.rotation, mulVec(cable.mat, along)), -1)),
     thick: 2 * Math.min(...reach), wide: 2 * Math.max(...reach),
   };
+}
+
+// Where a part's cable leaves it, which is where its ribbon begins, and the cable's free length; null for a part without one.
+export function cableOf(part: CatalogPart): { exit: Vec3; cm: number | null } | null {
+  const ribbon = ribbonOf(part);
+  return ribbon && { exit: ribbon.start, cm: knownIfAny(`cable-${part.id}-length`)?.low ?? null };
 }
 
 // The sockets for a cable's plug on a part's body, LDU in the part's frame.

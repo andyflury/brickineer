@@ -1829,7 +1829,7 @@ test("the kinds of which a model takes more than half of an estimated count are 
 });
 
 test("a cable's run goes from where it leaves its part to the nearest socket it fits, and says when its length is not measured", SKIP, () => {
-  // The motor's cable leaves at 0 -23.5 116 and the receiver's at 100 -11.5 127.9; the receiver's sockets are at 80 and 120 -23.5 116, the battery box's at 400 -11.5 127.9.
+  // The motor's cable leaves at 0 -23.5 115.6 and the receiver's at 100 -11.5 127.5; the receiver's sockets are at 80 and 120 -23.5 116, the battery box's at 400 -11.5 127.9.
   const [motor, receiver, box]: [string, Vec3][] = [["58120c01", [0, 0, 0]], ["58123c01", [100, -21.5, 87.5]], ["58119c01", [440, 60.5, 136.4]]];
   const [[said], ...more] = [cableRuns(new ModelView(parts("cables", motor, receiver, box)))];
   assert.deepEqual([said.severity, said.code, more], ["info", "cable-run", []]);

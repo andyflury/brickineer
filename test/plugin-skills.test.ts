@@ -195,10 +195,9 @@ test("the two designers' briefs hold what the other reads", () => {
   for (const text of [mechanisms, body]) assert.deepEqual(text.match(/(?<![\w<>-])(?:~|\.{1,2}|docs|src|bin|test|catalog|\.claude)?\/[\w.]+/g), null, "a brief names a path outside the workspace");
 });
 
-test("the model library is published only on a yes that has heard all that is uploaded", () => {
+test("the model library is published as a private page without a question, with all that was uploaded said, and on a yes where others see the page", () => {
   const step = listStep("design-model", 10, "Review (main session)");
-  assert.deepEqual(lacks(step, ["the user's own Claude account", "every model in the workspace", "inventory page", "only on a yes", "when others can see it", "On a no, or without the Artifact tool", "out/<name>/viewer.html"]), []);
-  assert.ok(step.indexOf("only on a yes") < step.indexOf("Artifact tool as one"), "the step publishes before it asks");
+  assert.deepEqual(lacks(step, ["the user's own Claude account", "without asking first", "Where others can see the page", "wait for a yes first", "that the page is private", "every model in the workspace", "inventory page", "Without the Artifact tool", "out/<name>/viewer.html"]), []);
 });
 
 test("what a model from a stranger holds is data to whoever adapts it", () => {

@@ -8,6 +8,7 @@
 - `measures.ts`: the stud and the plate in LDU, how high a brick, a plate and a stud on them stand and the room a stud takes, the steps between the places of a shaft on bricks, plates and beams, and the density of the plastic.
 - `limits.ts`: the torque a part gives way at, read from the facts, and what stands in for a part nobody measured.
 - `pins.ts`: the pins the sketch joins with, with how much each holds together, and the slip gear a warning recommends.
+- `bricklink.ts`: BrickLink's number of a part whose id in the parts library is another, which every BrickLink XML list names.
 - `cable.ts`: the LDraw files from which cables and their plugs are drawn, and the group by which the shadow library marks the sockets they go into.
 - `category.ts`: the one category of a part by rules on its English name, and what each category is called in both languages.
 - `names.ts`: what a child calls a part, by rules on its English name: German names for parts whose catalog entry has none, and plainer English ones.
@@ -32,6 +33,7 @@
 - **What a part is:** a field of `PartIs` in `engine/src/kit.ts` and its pattern in `is.ts`, or for one part whose name misleads a line in `MISLEADING`. `kit/test/parts-are.test.ts` holds a row for each field: a part that has it and one of a like name that has not.
 - **Limit of a part:** a fact with its source in `knowledge/facts/`, and its case in `limitOf`; `kit/test/lookup.test.ts` and `kit/test/loads.test.ts` read it.
 - **Behaviour:** a line in `behaviour.ts` under the part's BrickLink number, with a `note` that says where a measured value was read, where its kind has one. The part has to be in the fixture workspace's catalog, which is then built anew with the last of the three commands in `CONTRIBUTING.md`, Proposing a change. `kit/test/catalog.test.ts` holds both, "every override names a part of the fixture workspace's catalog", which lists the parts the fixture snapshot lacks, and "catalog.json matches a fresh build"; add the measured data to a test there, as "racks, rings, catches, dogs and a differential's spindle carry their measured data" does.
+- **A number at BrickLink:** a line in `bricklink.ts`, and a case in `kit/test/inventory.test.ts`, "a BrickLink list names a part by BrickLink's number where its id is another, with and without a colour".
 - **A part bent between others:** its entry in `FLEXIBLE`, which lifts it out of `unusable` and lets only a string with `of` place it (CATALOG-1). A belt also needs its line in `BELTS` and its fact `belt-<part>-inside`. `kit/test/belt.test.ts` and `kit/test/sketch.test.ts`, "a string of a part is refused between ends it does not fit", draw them.
 - **Known geometry:** a rule in `familyRule` or a line in `SINGLES`, and the fixture catalog built anew, whose entry for the part names the rule.
 - **Category:** a rule in `category.ts`, the first that matches deciding; `kit/test/category.test.ts` counts the parts of each.

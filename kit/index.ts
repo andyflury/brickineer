@@ -20,6 +20,7 @@ import { SPRING } from "./motion/spring.ts";
 import { TEETH } from "./motion/teeth.ts";
 import { CHAIN_PART, TRACK } from "./motion/track.ts";
 import { EVIDENCE_EXEMPT, OVERRIDES } from "./parts/behaviour.ts";
+import { BRICKLINK_NUMBERS } from "./parts/bricklink.ts";
 import { CABLE } from "./parts/cable.ts";
 import { CARD, COMMON } from "./parts/card.ts";
 import { CATALOGUE } from "./parts/catalogue.ts";
@@ -42,7 +43,7 @@ export const kit: Kit = {
   parts: {
     behaviour: OVERRIDES, flexible: FLEXIBLE, exempt: EVIDENCE_EXEMPT, gear: gearFromTitle, teeth: TEETH, friction: pinFriction, assert: assertPart,
     category: categoryOf, categories: CATEGORIES, categoryNames: CATEGORY_NAMES, catalogue: CATALOGUE, electric: isElectric, tyre: TYRE, named,
-    is, common: COMMON, limit: limitOf, strength: STRENGTH, density: DENSITY, pins: PINS, slipGear: SLIP_GEAR, cable: CABLE, card: CARD,
+    is, common: COMMON, limit: limitOf, strength: STRENGTH, density: DENSITY, pins: PINS, slipGear: SLIP_GEAR, cable: CABLE, bricklink: BRICKLINK_NUMBERS, card: CARD,
   },
   looks: { colours, frame: FRAME, families: PICTURE_FAMILIES, panel: panelName, defaults: colours.DEFAULTS, brick: BRICK },
   mechanisms: MECHANISMS,

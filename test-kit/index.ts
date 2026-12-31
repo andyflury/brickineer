@@ -22,7 +22,7 @@ export const testKit: Kit = {
     electric: () => false, tyre: { isTyre: () => false, alone: () => false, colour: 301 }, named: () => null,
     is, common: [], limit: () => null, strength: { actuatorN: 0, slipNcm: 0, grip: 0.5 }, density: 0.7e-3,
     pins: { short: { tight: "plug", free: NONE, through: 1 }, long: { tight: "plug", free: NONE, through: 1 } }, slipGear: NONE,
-    cable: { ribbon: NONE, coil: NEVER, plug: NEVER, plugUnder: NEVER, socket: NONE },
+    cable: { ribbon: NONE, coil: NEVER, plug: NEVER, plugUnder: NEVER, socket: NONE }, bricklink: {},
     card: { short: (name) => name, bare: (name) => name, told: () => false, sections: [] },
   },
   looks: { colours, frame: (idea) => idea, families: { notable: NEVER, frame: [], body: [] }, panel: () => null, defaults: { part: 301, strand: 303 }, brick: { size: [50, 10, 5], prop: {} } },

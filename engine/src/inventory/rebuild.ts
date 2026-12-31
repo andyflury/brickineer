@@ -40,9 +40,10 @@ export const serialiseLots = (lots: Lot[]): string => writeCsv([[...LOT_COLUMNS]
 
 const escapeXml = (s: string): string => s.replaceAll("&", "&amp;").replaceAll(">", "&gt;").replaceAll("<", "&lt;");
 
-// A BrickLink XML list of parts: an inventory's lots, or a wanted list, where a line without a colour takes any.
+// A BrickLink XML list of parts, each by BrickLink's number: an inventory's lots, or a wanted list, where a line without a colour takes any.
 export function bricklinkXml(lots: { part_id: string; color_id?: string; qty: number }[]): string {
-  const items = lots.map((l) => `  <ITEM><ITEMTYPE>P</ITEMTYPE><ITEMID>${escapeXml(l.part_id)}</ITEMID>${l.color_id === undefined ? "" : `<COLOR>${l.color_id}</COLOR>`}<MINQTY>${l.qty}</MINQTY></ITEM>`);
+  const { bricklink } = kit().parts;
+  const items = lots.map((l) => `  <ITEM><ITEMTYPE>P</ITEMTYPE><ITEMID>${escapeXml(bricklink[l.part_id] ?? l.part_id)}</ITEMID>${l.color_id === undefined ? "" : `<COLOR>${l.color_id}</COLOR>`}<MINQTY>${l.qty}</MINQTY></ITEM>`);
   return `${['<?xml version="1.0" encoding="UTF-8"?>', "<INVENTORY>", ...items, "</INVENTORY>"].join("\n")}\n`;
 }
 

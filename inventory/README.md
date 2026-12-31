@@ -6,7 +6,7 @@ A family's parts collection lives in its workspace's `inventory/`. Counts may be
 |---|---|
 | `inventory.csv` | **Master list.** Columns: `part_id, color_id, color, name, qty, source` |
 | `orders.json` | What was ordered at the Brickineer shop and how each order stands. Written by `brickineer order` alone; absent before the first order |
-| `inventory-bricklink.xml` | Generated. BrickLink XML for Rebrickable import and the Studio palette |
+| `inventory-bricklink.xml` | Generated. BrickLink XML for Rebrickable import and the Studio palette, with BrickLink's own number where a `part_id` is another |
 | `inventory-by-part.csv` | Generated. Totals per part, all colors combined |
 | `inventory-for-claude.md` | Generated. Inventory by the twelve categories of `categoryOf` (`kit/parts/category.ts`), for design work. A part's category follows from its name in the workspace's catalog, and the list shows the inventory's name |
 | `processed-photos.txt` | Photos already counted. Check it before scanning |

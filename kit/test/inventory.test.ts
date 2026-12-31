@@ -39,6 +39,11 @@ test("the generated inventory files match a fresh rebuild of inventory.csv", () 
   assert.equal(forClaudeMd(lots, toldBy(FIXTURE_WORKSPACE.catalogJson)), readFileSync(join(INVENTORY_DIR, "inventory-for-claude.md"), "utf8"));
 });
 
+test("a BrickLink list names a part by BrickLink's number where its id is another, with and without a colour", () => {
+  const ids = (lots: Parameters<typeof bricklinkXml>[0]): string[] => [...bricklinkXml(lots).matchAll(/<ITEMID>(.*?)<\/ITEMID>/g)].map(([, id]) => id);
+  assert.deepEqual(ids([{ part_id: "58119c01", color_id: "86", qty: 1 }, { part_id: "58119c01", qty: 1 }, { part_id: "58120c01", qty: 1 }]), ["59510c01", "59510c01", "58120c01"]);
+});
+
 test("inventory.csv survives a parse and rewrite unchanged", () => {
   const text = readFileSync(join(INVENTORY_DIR, "inventory.csv"), "utf8");
   assert.equal(serialiseLots(parseLots(text)), text);

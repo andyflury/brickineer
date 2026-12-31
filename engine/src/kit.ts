@@ -162,6 +162,7 @@ export interface KitParts {
   pins: Record<"short" | "long", { tight: string; free: string; through: number }>; // through: units of parts one holds together, at most
   slipGear: string; // the one a warning recommends
   cable: { ribbon: string; coil: RegExp; plug: RegExp; plugUnder: RegExp; socket: string }; // LDraw files of the drawn cables: the slice they are drawn from, a cable with the plug at its end, a plug, and the underside of one; socket: the LDCad group of what a plug goes into
+  bricklink: Readonly<Record<string, string>>; // BrickLink's number of a part whose id is not one, by its id
   card: { // the words and the order of the parts card
     short(name: string): string;
     bare(name: string): string; // the short one without its notes in brackets

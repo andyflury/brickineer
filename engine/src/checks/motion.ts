@@ -22,7 +22,7 @@ import { heldBy, networkOf, slides } from "./mechanism/network.ts";
 import type { JointType, MechanismJoint } from "./mechanism/network.ts";
 import { CLOSES } from "./mechanism/solver.ts";
 import type { Analysis, Held, Mechanism, Movement, State } from "./mechanism/solver.ts";
-import { against, areClutches, bendsOf, bound, driverText, goesAgainst, isBare, isPowered, moved, openBend, readingOf, samePlace, SERVO_PLAY, sidesOf, slipText, solveMotion, standing, STANDS, turnsOf } from "./mechanism/sweep.ts";
+import { against, areClutches, bendsOf, bound, driverText, fastestOf, goesAgainst, isBare, isPowered, moved, openBend, readingOf, samePlace, SERVO_PLAY, sidesOf, slipText, solveMotion, standing, STANDS, turnsOf } from "./mechanism/sweep.ts";
 import type { Driver, DriverMotion, Hit, Lock, Motion, Run } from "./mechanism/sweep.ts";
 import { boxesTouch, overlap, worldBox } from "./overlap.ts";
 import { checkReport, placeOf } from "./report.ts";
@@ -42,6 +42,7 @@ const MAX_NAMED = 5; // parts a message names
 const SPRINGS = 0.5; // LDU a shock absorber moves at least where it is followed
 const POSE_SPRING = "Draw a pose with it as far in as it goes and one with it as far out, which the check looks at, and free what holds it where it is to spring.";
 const STRAIGHT = 10; // degrees up to which a joint whose limit nobody has measured is not named
+const DEAD_POINT = 10; // times the speed a joint of a loop usually stays under, above which it is at a dead point
 const BEND_FIX = "Bend the joint less, or check on the bricks how far it goes.";
 
 // A shaft that turns in a train: a body, with the bodies it is fitted to in shaft joints and on a slide with detents.
@@ -233,6 +234,12 @@ function sweepFindings(view: ModelView, { analysis }: Motion, d: DriverMotion, [
 
   const bends = uniqueBy(d.runs.flatMap((r) => r.ends).filter((e) => e?.kind === "bend"), (e) => e!.text);
   for (const e of bends) out.push({ severity: "warning", code: "joint-angle", message: `${text} turns only from ${d.runs[0].at[0].toFixed(0)} to ${d.runs[0].at.at(-1)!.toFixed(0)} ${d.unit}, as far as ${e!.text}`, parts: [own, ...e!.parts.map((p) => refOf(view.part(p)))], fix: BEND_FIX });
+
+  const dead = spring ? null : fastestOf(analysis, d);
+  if (dead && dead.times > DEAD_POINT) {
+    const [a, b] = [dead.joint.a, dead.joint.b].map((p) => view.part(p));
+    out.push({ severity: "warning", code: "dead-point", message: `${text}${dead.run.from} brings its linkage to a dead point at ${dead.at.toFixed(0)} ${d.unit}, where ${nameOf(a)} turns on ${nameOf(b)} more than ${DEAD_POINT} times as fast as it usually does, so on the bricks the linkage may flip to its other side`, parts: [own, refOf(a), refOf(b)], fix: "Change the lengths of the bars or the travel, so that the linkage stays clear of its dead point." });
+  }
 
   const most = view.part(d.id).catalog.motor?.travelDegrees;
   if (most !== undefined && Math.abs(d.turned) > most + SERVO_PLAY) out.push({ severity: "warning", code: "servo-range", message: `${text} would stand ${Math.round(d.turned)} degrees from its middle here, counted from the first build, and turns ${most} each way`, parts: [own], fix: "Pose what it moves within its reach, or gear it so that all its places lie within 180 degrees." });

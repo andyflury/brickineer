@@ -61,6 +61,8 @@ const LOOSE_PAIRS = 3; // pairs of bodies that move in both of two movements whe
 const SHARE = 0.02; // of the fastest pair's movement, above which a pair takes part in one
 export const MOVED = 0.5; // LDU a part comes from its place and
 export const MOVED_TURN = 0.3; // degrees its body turns, from either of which on a driver moves it; the solver lets it creep by less
+const USUAL = 0.9; // of the positions of a run, at which a joint turns no faster than it usually does
+const NEXT_TO_NOTHING = 1e-3; // of the fastest joint of the same loops
 const TINY = 1e-9;
 
 const DEGREES = 180 / Math.PI;
@@ -870,6 +872,28 @@ export function openBend(view: ModelView, { analysis: { net, mech }, drivers }: 
   const open = net.joints.filter((j) => isBending(j) && [j.a, j.b].every((id) => !view.part(id).catalog.bendLimit));
   return open.map((j) => ({ part: view.part(j.a), degrees: states.reduce((most, s) => Math.max(most, bendOf(mech, s, j)), degreesBetween(j.axis, j.axisB)) }))
     .reduce<{ part: PartView; degrees: number } | null>((most, x) => (x.degrees > (most?.degrees ?? 0) ? x : most), null);
+}
+
+export interface Fastest { joint: MechanismJoint; run: Run; at: number; times: number }
+
+// The joint of a driver's loops that at some position turns the most times as fast as it usually does, which is the speed it stays under at nine of ten positions of the run. A joint that usually turns next to nothing is not read, nor is a way that ends where a loop binds.
+export function fastestOf({ mech, levels }: Analysis, { drive, runs }: DriverMotion): Fastest | null {
+  if (!drive) return null;
+  const { stages, coord, stiff, way } = drive;
+  const joints = [...new Set(stages.at(-1)!.loops.filter((j) => !mech.isPlain(j)).flatMap((j) => [j, ...mech.joinedBy(j)]))];
+  if (joints.length === 0) return null;
+  let most: Fastest | null = null;
+  for (const run of runs) {
+    const speeds = run.states.map((s) => mech.velocity(s, mech.rates(s, stages[0], coord, stiff, levels, way).rate));
+    const turns = joints.map((j) => speeds.map((v) => turnsOf(v, mech.bodyOf(j.a), mech.bodyOf(j.b))));
+    const usual = turns.map((t) => [...t].sort((a, b) => a - b)[Math.floor(t.length * USUAL)]);
+    const least = NEXT_TO_NOTHING * Math.max(...usual);
+    for (const [i, joint] of joints.entries()) for (const [k, at] of run.at.entries()) {
+      const times = turns[i][k] / usual[i];
+      if (usual[i] > least && times > (most?.times ?? 0) && run.ends[at < 0 ? 0 : 1]?.kind !== "binds") most = { joint, run, at, times };
+    }
+  }
+  return most;
 }
 
 // From its dead point a loop goes on in two ways, each the mirror of the other. Of a step from there and its mirror this gives the one after which the parts of the pose's bodies stand nearer to their places in the first build of the model, as what the driver stands on sees them. The links of a tread or chain, which may lie elsewhere along their loop, are of no body.

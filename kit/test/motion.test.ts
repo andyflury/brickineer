@@ -1051,6 +1051,15 @@ test("a servo whose linkage binds inside its travel is an error", SKIP, () => {
   assert.ok(way[1] > 90, String(way[1]));
 });
 
+test("a servo that brings its linkage to a dead point is a warning, and a linkage that is guided past its own or stays clear of it is none", SKIP, () => {
+  // Link and rocker, 7 studs together, lie on one line where the crank stands at a right angle to the way it is drawn.
+  const [dead, ...others] = new Checked(f.bindingLinkage({ motor: "99498c01" })).of("dead-point");
+  assert.equal(others.length, 0);
+  assert.equal(dead.severity, "warning");
+  assert.match(dead.message, /^motor .*99498c01.* brings its linkage to a dead point at 90 degrees, where p\d+ \(32524\) turns on /);
+  for (const name of ["parallelogram", "flat parallelogram", "slider", "slider with its crank upright", "steering"]) assert.deepEqual(rig(name).of("dead-point"), [], name);
+});
+
 test("a shock absorber whose eye a level arm moves along its own line is followed through its whole travel, past a universal joint that is straight as drawn too", SKIP, () => {
   // How far in each shock absorber is, of its 15 LDU, when its wheel first meets the lid.
   const meets = (turned: number): number[] => {

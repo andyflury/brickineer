@@ -113,13 +113,17 @@ test("a complete setup passes, and missing optional keys do not fail it", withAp
   assert.ok(passes(findings));
   assert.ok(!JSON.stringify(findings).includes(SECRET));
   assert.ok(!summary(findings).includes(SECRET));
-  assert.match(summary(findings), /missing rebrickableApiKey +not set: inventory from set numbers .* is off \(optional\)\n +fix: set rebrickableApiKey in \/plugin > brickineer > Configure options, then start a new session$/);
+  assert.match(summary(findings), /missing rebrickableApiKey +not set in this session: inventory from set numbers .* is off \(optional\)\n +fix: set rebrickableApiKey in \/plugin > brickineer > Configure options, then start a new session; if it was set since this session started, the new session is all it needs$/);
 }));
 
 test("a missing key is an option in the plugin, and a line of settings.local.json in a checkout", withApp(async ({ app, probes }) => {
-  const hint = async (p: Probes): Promise<string | undefined> => (await diagnose(p)).find((f) => f.check === "rebrickableApiKey")!.fix;
-  assert.equal(await hint(probes), "set rebrickableApiKey in /plugin > brickineer > Configure options, then start a new session");
-  assert.equal(await hint({ ...probes, local: app }), `add rebrickableApiKey to ${APP_LOCAL_SETTINGS}`);
+  const missing = async (p: Probes) => (await diagnose(p)).find((f) => f.check === "rebrickableApiKey")!;
+  const inPlugin = await missing(probes);
+  assert.equal(inPlugin.fix, "set rebrickableApiKey in /plugin > brickineer > Configure options, then start a new session; if it was set since this session started, the new session is all it needs");
+  assert.match(inPlugin.detail, /^not set in this session: /, "a session has the options of its start");
+  const inCheckout = await missing({ ...probes, local: app });
+  assert.equal(inCheckout.fix, `add rebrickableApiKey to ${APP_LOCAL_SETTINGS}`);
+  assert.match(inCheckout.detail, /^not set: /);
   assert.equal(optionHint("k"), optionHint("k", true), "a data folder of its own is the plugin's");
 }));
 

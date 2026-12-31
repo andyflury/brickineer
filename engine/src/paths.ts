@@ -21,8 +21,8 @@ export const APP_LOCAL_SETTINGS = join(LOCAL, "settings.local.json");
 export const WORKSPACE_MARKER = "brickineer.json";
 // The environment variable through which a plugin option reaches the CLI, e.g. CLAUDE_PLUGIN_OPTION_OPENAIAPIKEY.
 export const pluginOption = (key: string): string => `CLAUDE_PLUGIN_OPTION_${key.toUpperCase()}`;
-// Where a missing plugin option is set: the plugin's options, or in a checkout the app's settings.local.json.
-export const optionHint = (key: string, plugin = LOCAL !== APP): string => (plugin ? `set ${key} in /plugin > brickineer > Configure options, then start a new session` : `add ${key} to ${APP_LOCAL_SETTINGS}`);
+// Where a missing plugin option is set: the plugin's options, which reach a session when it starts, or in a checkout the app's settings.local.json.
+export const optionHint = (key: string, plugin = LOCAL !== APP): string => (plugin ? `set ${key} in /plugin > brickineer > Configure options, then start a new session; if it was set since this session started, the new session is all it needs` : `add ${key} to ${APP_LOCAL_SETTINGS}`);
 // What to do about a workspace folder that holds other files.
 export const anotherFolder = (plugin = LOCAL !== APP): string => (plugin ? "choose a new or empty folder, or an existing workspace, in /plugin > brickineer > Configure options, then start a new session" : "run brickineer init <another dir>");
 // How an existing workspace folder becomes the active one.

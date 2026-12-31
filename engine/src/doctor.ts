@@ -205,7 +205,7 @@ export async function diagnose(probes: Probes, glance = false): Promise<Finding[
   }
   for (const [key, feature] of OPTIONAL_KEYS) {
     const set = typeof settings[key] === "string" && settings[key] !== "";
-    findings.push({ check: key, status: set ? "ok" : "missing", mandatory: false, detail: set ? `set: ${feature}` : `not set: ${feature} is off`, ...(set ? {} : { fix: optionHint(key, plugin) }) });
+    findings.push({ check: key, status: set ? "ok" : "missing", mandatory: false, detail: set ? `set: ${feature}` : `not set${plugin ? " in this session" : ""}: ${feature} is off`, ...(set ? {} : { fix: optionHint(key, plugin) }) });
   }
   return findings;
 }

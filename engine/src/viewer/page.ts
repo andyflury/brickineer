@@ -140,6 +140,8 @@ a.home:hover { background: color-mix(in oklab, var(--color-ink) 6%, var(--color-
 #done-side h2 { font-size: 44px; font-weight: 600; margin: 0 0 8px; }
 #done-side p { font-size: 20px; margin: 0; }
 #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--color-bg); color: var(--color-ink); font-size: 26px; font-weight: 600; }
+#loading .no-scripts { padding: 16px; text-align: center; }
+:root[data-scripts] #loading .no-scripts, :root:not([data-scripts]) #loading .starting { display: none; }
 [hidden] { display: none !important; }
 @media (min-width: 700px) and (orientation: landscape) {
   #work { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 360px; }
@@ -161,6 +163,7 @@ a.home:hover { background: color-mix(in oklab, var(--color-ink) 6%, var(--color-
 }
 `;
 
+// The script after #loading marks the root element where scripts run; the style shows one of the two texts by that mark.
 const body = (t: Strings, home: string | null): string => `
 <div id="app">
   <header>
@@ -220,7 +223,8 @@ const body = (t: Strings, home: string | null): string => `
     <button id="next">${t.next}</button>
   </div>
 </div>
-<div id="loading">${t.loading}</div>`;
+<div id="loading"><span class="starting">${t.loading}</span><span class="no-scripts">${t.openInBrowser}</span></div>
+<script>document.documentElement.dataset.scripts = "";</script>`;
 
 export const escapeHtml = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

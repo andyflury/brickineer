@@ -23,6 +23,7 @@ export interface Strings {
   start: string;
   finish: string;
   loading: string;
+  openInBrowser: string; // in place of `loading` where the page's scripts do not run
   allModels: string;
   credit: string; // of the part shapes in the page
   mainModel: string;
@@ -58,7 +59,7 @@ export const STRINGS: Record<Language, Strings> = {
     gather: "Sammeln", build: "Bauen", parts: "Teile", motion: "Bewegung", done: "Fertig",
     replay: "Nochmal", resetView: "Ansicht zurücksetzen", doneHeading: "Geschafft!", pause: "Pause", play: "Abspielen", movingOnly: "Nur Bewegliches",
     gatherHeading: "Teile sammeln", gatherHint: "Lege die Teile jeder Baugruppe in eine eigene Schüssel.", clearTicks: "Häkchen löschen", clearTicksConfirm: "Wirklich alle löschen?",
-    back: "Zurück", next: "Weiter", start: "Los geht's!", finish: "Fertig!", loading: "Wird geladen …", allModels: "Alle Modelle",
+    back: "Zurück", next: "Weiter", start: "Los geht's!", finish: "Fertig!", loading: "Wird geladen …", openInBrowser: "Öffne diese Datei in einem Browser.", allModels: "Alle Modelle",
     credit: "Teileformen: umgewandelt aus der LDraw.org Parts Library, CC BY 4.0 (www.ldraw.org, creativecommons.org/licenses/by/4.0/deed.de)",
     mainModel: "Hauptmodell", base: "Basis", playing: "Spielen", playingAbout: "Das Modell mit den Reglern selbst bewegen", load: "Last", locked: "Getriebe blockiert", byHand: "Von Hand gedreht", library: "Unsere Modelle",
     tally: (done, all) => `${done} von ${all}`,
@@ -82,7 +83,7 @@ export const STRINGS: Record<Language, Strings> = {
     gather: "Collect", build: "Build", parts: "Parts", motion: "Motion", done: "Done",
     replay: "Replay", resetView: "Reset view", doneHeading: "Well done!", pause: "Pause", play: "Play", movingOnly: "Moving parts only",
     gatherHeading: "Collect the parts", gatherHint: "Put the parts of each assembly in a bowl of its own.", clearTicks: "Clear ticks", clearTicksConfirm: "Really clear them all?",
-    back: "Back", next: "Next", start: "Let's go!", finish: "Finish!", loading: "Loading …", allModels: "All models",
+    back: "Back", next: "Next", start: "Let's go!", finish: "Finish!", loading: "Loading …", openInBrowser: "Open this file in a browser.", allModels: "All models",
     credit: "Part shapes: converted from the LDraw.org Parts Library, CC BY 4.0 (www.ldraw.org, creativecommons.org/licenses/by/4.0)",
     mainModel: "Main model", base: "Base", playing: "Play", playingAbout: "Move the model yourself with the sliders", load: "Load", locked: "Gears locked", byHand: "Turned by hand", library: "Our models",
     tally: (done, all) => `${done} of ${all}`,

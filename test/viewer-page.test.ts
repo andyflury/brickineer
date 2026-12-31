@@ -145,6 +145,52 @@ test("the page makes two WebGL contexts, one for the view and one for all small 
   await v.close();
 });
 
+test("where its scripts do not run the page says to open it in a browser, and nothing of loading", needsBrowser, async () => {
+  const html = { de: readFileSync(file, "utf8"), en: (await viewerPage(carriage({ hand: true }), "en", "carriage", undefined, null)).html };
+  assert.deepEqual([STRINGS.en.openInBrowser, STRINGS.de.openInBrowser], ["Open this file in a browser.", "Öffne diese Datei in einem Browser."]);
+  const context = await (await browser()).newContext();
+  const page = await context.newPage();
+  for (const language of ["de", "en"] as const) {
+    const address = `http://${language}.test`;
+    await page.route(`${address}/**`, (route) => {
+      const path = new URL(route.request().url()).pathname;
+      if (path === "/outer") return route.fulfill({ contentType: "text/html", body: '<iframe sandbox="" src="/framed" width="800" height="600"></iframe>' });
+      return route.fulfill({ contentType: "text/html", body: html[language], headers: path === "/forbidden" ? { "content-security-policy": "script-src 'self'" } : {} });
+    });
+    for (const path of ["/outer", "/forbidden"]) {
+      await page.goto(address + path);
+      const shown = path === "/outer" ? page.frameLocator("iframe") : page;
+      assert.equal(await shown.getByText(STRINGS[language].openInBrowser, { exact: true }).isVisible(), true, address + path);
+      assert.equal(await shown.getByText(STRINGS[language].loading, { exact: true }).isVisible(), false, address + path);
+      assert.equal(await shown.locator("body[data-ready]").count(), 0, address + path);
+    }
+  }
+  await context.close();
+});
+
+test("once the page is ready it says neither that it loads nor to open it in a browser", needsBrowser, async () => {
+  const { page } = await plain();
+  for (const text of [STRINGS.de.loading, STRINGS.de.openInBrowser]) {
+    assert.equal(await page.getByText(text, { exact: true }).count(), 1);
+    assert.equal(await page.getByText(text, { exact: true }).isVisible(), false, text);
+  }
+});
+
+test("while it starts the page says that it loads, and a start that fails shows its error alone", needsBrowser, async () => {
+  const context = await (await browser()).newContext();
+  const page = await context.newPage();
+  const html = readFileSync(file, "utf8");
+  await page.goto(written("starting", html.slice(0, html.lastIndexOf("<script>"))));
+  assert.equal(await page.locator("#loading").innerText(), "Wird geladen …");
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => { throw new Error("no view"); }; });
+  await page.goto(url);
+  await page.waitForFunction(() => document.getElementById("loading")!.textContent!.startsWith("Fehler: "));
+  assert.equal(await page.locator("#loading").isVisible(), true);
+  assert.match(await page.locator("#loading").innerText(), /^Fehler: [^\n]+$/);
+  for (const text of [STRINGS.de.loading, STRINGS.de.openInBrowser]) assert.equal(await page.getByText(text).count(), 0, text);
+  await context.close();
+});
+
 test("steps through every step from file:// with no errors and no network", needsBrowser, async () => {
   const order = chassisOrder();
   const v = await plain();

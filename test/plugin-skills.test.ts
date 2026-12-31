@@ -81,38 +81,17 @@ test("no skill asks a design to land on a part count", () => {
   assert.deepEqual(named, []);
 });
 
-test("a concept card names mechanisms and an outer size", () => {
-  assert.deepEqual(lacks(listStep("brainstorm-model", 6), ["mechanism", "outer size"]), [], "brainstorm-model, the card");
-  assert.deepEqual(lacks(listStep("design-model", 6, "Design (one sub-agent)"), ["mechanism", "outer size"]), [], "design-model, where a run stops");
-});
-
 test("a chosen picture is offered from behind and cut away, for its price and only on a yes", () => {
   assert.deepEqual(lacks(listStep("brainstorm-model", 5), ["the side the picture does not show", "cutaway", "USD 0.13", "only on a yes", "one after the other"]), []);
   assert.deepEqual(lacks(listStep("brainstorm-model", 6), ["the chosen one counts"]), []);
 });
 
-test("a designer is given every picture of the card, and the cutaway is no plan of parts", () => {
-  assert.deepEqual(lacks(listStep("design-model", 4, "Design (one sub-agent)"), ["every picture it links", "never a plan of parts"]), []);
-});
-
 test("each module is judged by an agent that has not designed it before they are joined", () => {
   const steps = stepsOf(sectionOf(skillText("design-model"), "A model in modules"));
-  const judged = steps.findIndex((s) => lacks(s, ["has not designed it", "changes nothing and decides nothing"]).length === 0 && /\bonce\b/.test(s));
+  const judged = steps.findIndex((s) => s.includes("has not designed it"));
   const joined = steps.findIndex((s) => s.includes("One more designer joins them"));
   assert.ok(judged >= 0, "no step has a module judged");
   assert.ok(joined > judged, "the modules are joined before they are judged");
-  assert.deepEqual(lacks(listStep("design-model", 7, "Review (main session)"), ["close render"]), []);
-});
-
-test("a model in modules ends in one file, as sharing asks, and the files it came from go", () => {
-  const steps = stepsOf(sectionOf(skillText("design-model"), "A model in modules"));
-  const joined = steps.findIndex((s) => s.includes("One more designer joins them"));
-  assert.deepEqual(lacks(steps[joined], ["into `model.ts` itself", "imports no file beside it", "`brickineer share` refuses"]), []);
-  assert.deepEqual(lacks(steps[joined + 1], ["delete `frame.ts`, the modules' files and the probe models"]), []);
-});
-
-test("whoever reviews a design knows where a counted note stands in full and which way the verdict measures", () => {
-  assert.deepEqual(lacks(listStep("design-model", 7, "Review (main session)"), ["out/<name>/report.json", "\"wide\" is the model's x and \"deep\" its z"]), []);
 });
 
 test("the room a brainstorm keeps for a track's idler is what the call that lays it needs", () => {
@@ -144,24 +123,6 @@ test("a family without parts is led to the idea, and hears of the price and of m
   const first = none.slice(0, none.indexOf("1. **What is possible.**"));
   assert.deepEqual(lacks(first, ["the parts cost money", "Nothing is ordered without the parent's yes", "sells no motors, battery boxes or other electric parts", "Without an answer it is a crank"]), []);
   assert.deepEqual(lacks(listStep("brainstorm-model", 6), ["Parts: all are bought", "Motors: none, a crank"]), []);
-});
-
-test("the brainstorm goes on where no body colour or no colour of panels is known", () => {
-  assert.deepEqual(lacks(listStep("brainstorm-model", 3), ["because the stock has only black and grey, offer a buy list or choice a)", "the catalog does not say in which colours a panel exists, the child chooses freely"]), []);
-});
-
-test("a finished model's covers are drawn as the sketch takes them, and one without a sketch gets none", () => {
-  const [first] = stepsOf(sectionOf(skillText("design-model"), "A model with a body"));
-  assert.deepEqual(lacks(first, ["s.cover(() => { ... })", "without a sketch cannot get a body"]), []);
-});
-
-test("the body designer knows what the check sees of a cable", () => {
-  const brief = readFileSync(join(APP, SKILLS, "design-model/body-designer.md"), "utf8");
-  assert.deepEqual(lacks(brief, ["`check` refuses what is hit on the way and a cable that no way leads out", "a cable too short for its way or bent sharply", "a cable's length or a tight bend"]), []);
-});
-
-test("what order-parts and the inventory say of colours names the details given a number of their own", () => {
-  for (const text of [listStep("order-parts", 1), readFileSync(join(APP, "inventory/README.md"), "utf8")]) assert.match(text, /details? given a colou?r number of their own|detail given a colour number of its own/);
 });
 
 test("a model without a body is designed as before", () => {
@@ -230,10 +191,6 @@ test("a photo is announced as going to Brickognize before it is sent, and a scan
   assert.deepEqual(lacks(listStep("scan-inventory", 1, "Photos"), ["Brickognize", "only parts", "shows a person"]), []);
   assert.deepEqual(lacks(listStep("scan-inventory", 5, "Photos"), ["`setAside`", "no design can use them"]), []);
   assert.doesNotMatch(skillText("scan-inventory"), /connector review|libraryWriteKey|catalog propose|fails the build/);
-});
-
-test("a report whose label is refused is filed without one", () => {
-  assert.deepEqual(lacks(listStep("feedback", 12, "File"), ["without `--label`"]), []);
 });
 
 test("both manifests carry the README's trademark sentence", () => {

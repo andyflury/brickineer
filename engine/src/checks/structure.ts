@@ -1,6 +1,7 @@
 // Structure check: heuristic warnings, walls of beams among them, as an info pins that hold nothing and the runs of the cables, and as an error a cable that is shut in.
 import { loadCatalog, usable } from "../catalog/load.ts";
 import type { CatalogConnector, CatalogPart } from "../catalog/types.ts";
+import { boundsOf } from "../catalog/voxels.ts";
 import { addVec, cross, dot, length, mulVec, scaleVec, subVec, unit } from "../math.ts";
 import type { Vec3 } from "../math.ts";
 import { cableRuns, shutInCables } from "./cables.ts";
@@ -51,6 +52,22 @@ function singlePins(view: ModelView, conns: Map<string, Connection[]>, findings:
     const other = view.part(otherEnd(list[0], p.id).part);
     if (!isPin(other)) continue;
     findings.push({ severity: "warning", code: "single-pin", message: `${nameOf(p)} is held by the single pin ${other.id}`, parts: [view.ref(endOn(list[0], p.id)), refOf(other)], fix: "Add a second pin, or confirm it is meant to pivot." });
+  }
+}
+
+// A part whose only connection is one stud, and which is longer than a stud square to it. What stands beside the part and keeps it from turning is not looked at.
+function singleStuds(view: ModelView, conns: Map<string, Connection[]>, findings: Finding[]): void {
+  for (const p of view.parts) {
+    const list = conns.get(p.id)!;
+    if (list.length !== 1) continue;
+    const [own, other] = [endOn(list[0], p.id), otherEnd(list[0], p.id)];
+    const [end, partner] = [view.connector(own), view.connector(other)];
+    if (!end || ![end, partner].some((c) => c?.type === "stud") || ![end, partner].some((c) => c?.type === "anti-stud")) continue;
+    const { min, max } = boundsOf(p.catalog);
+    const reach = Math.max(...[0, 1, 2].filter((i) => Math.abs(end.axis[i]) < PARALLEL_SINE).map((i) => max[i] - min[i]));
+    if (reach < unitLdu() + LINE_TOLERANCE) continue;
+    const holder = view.part(other.part);
+    findings.push({ severity: "warning", code: "single-stud", message: `${nameOf(p)} is held by a single stud at ${nameOf(holder)} and can turn on it`, parts: [view.ref(own), refOf(holder)], fix: "Join it at a second stud, or confirm that it is meant to turn." });
   }
 }
 
@@ -289,6 +306,7 @@ export function checkStructure(view: ModelView): CheckReport {
   const findings: Finding[] = [];
   const conns = connectionsByPart(view);
   singlePins(view, conns, findings);
+  singleStuds(view, conns, findings);
   axles(view, conns, findings);
   cantilevers(view, conns, findings);
   oneSidedMotors(view, conns, findings);

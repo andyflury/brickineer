@@ -709,6 +709,22 @@ test("structure warns about single pins, one-sided gears and motors, and only wa
   assert.ok(codes(check(f.onePin(), "structure"), "warning").includes("single-pin"));
 });
 
+test("a piece longer than a stud that one stud holds is a warning, above or below it, and a 1 x 1 or one on two studs is none", SKIP, () => {
+  type Laid = [id: string, cell: [number, number], level: number];
+  const base: Laid[] = [["3020", [0, 0], 0], ["3020", [0, 0], 1]];
+  const held = (...bricks: Laid[]): string[][] => {
+    const s = new Sketch("studs");
+    for (const [id, cell, level] of bricks) s.brick(id, cell, level);
+    const all = check(f.built(s), "structure").checks.flatMap((c) => c.findings).filter((x) => x.code === "single-stud");
+    assert.ok(all.every((x) => x.severity === "warning"));
+    return all.map((x) => x.parts.map((p) => p.part));
+  };
+  assert.deepEqual(held(...base, ["3710", [3, 0], 2]), [["3710", "3020"]], "a plate 1 x 4 on one stud");
+  assert.deepEqual(held(["3710", [3, 0], 0], ["3020", [0, 0], 1], ["3020", [0, 0], 2]), [["3710", "3020"]], "the same under one");
+  assert.deepEqual(held(...base, ["3710", [2, 0], 2]), [], "on two studs");
+  assert.deepEqual(held(...base, ["3024", [3, 0], 2]), [], "a plate 1 x 1");
+});
+
 test("a slope whose name tells of a pin is no pin", SKIP, () => {
   const s = new Sketch("roof");
   s.brick("3020", [0, 0], 0);

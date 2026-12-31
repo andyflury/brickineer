@@ -16,7 +16,7 @@ import type { DriverMotion, Motion } from "../../engine/src/checks/mechanism/swe
 import { builtZones, zonesOf } from "../../engine/src/checks/mechanism/zones.ts";
 import { overlap, STAGGERED, worldBox } from "../../engine/src/checks/overlap.ts";
 import type { Finding } from "../../engine/src/checks/report.ts";
-import { lowOf } from "../../engine/src/checks/stability.ts";
+import { lowOf, tableY } from "../../engine/src/checks/stability.ts";
 import { runChecks } from "../../engine/src/checks/run.ts";
 import { shortReport } from "../../engine/src/checks/short.ts";
 import { ModelView } from "../../engine/src/checks/view.ts";
@@ -42,6 +42,7 @@ import { elbowGripper } from "../../test/fixtures/rigs/elbow-gripper.ts";
 import { engine } from "../../test/fixtures/rigs/engine.ts";
 import { gearbox } from "../../test/fixtures/rigs/gearbox.ts";
 import { hingedArms } from "../../test/fixtures/rigs/hinged-arms.ts";
+import { lowArm } from "../../test/fixtures/rigs/low-arm.ts";
 import { longActuator } from "../../test/fixtures/rigs/long-actuator.ts";
 import { parallelogram } from "../../test/fixtures/rigs/parallelogram.ts";
 import { ring3 } from "../../test/fixtures/rigs/ring3.ts";
@@ -173,6 +174,23 @@ test("the wheel of a driven corner is not below the ground", SKIP, () => {
     assert.deepEqual(c.of("linkage-ground"), [], name);
     assert.ok(c.train("motor").moves.includes(c.part("wheel").id), name);
   }
+});
+
+test("a part of no loop that a motor or a hand takes below the ground is a warning, and what hangs on a string is not", SKIP, () => {
+  for (const by of ["motor", "hand"] as const) {
+    const c = new Checked(lowArm({ by }));
+    assert.equal(messages(c.errors), "", by);
+    const [low, ...more] = c.of("below-ground");
+    assert.deepEqual([low.severity, low.parts.map((p) => p.id), more], ["warning", [c.part("arm").id], []], by);
+    assert.match(low.message, /^\S+ \(32449\) goes 15\.0 LDU below the ground when .* is at \d+ degrees$/, by);
+  }
+  for (const load of [false, true]) {
+    const c = new Checked(lowArm({ level: 8, load }));
+    assert.deepEqual(c.of("below-ground"), [], `with a load: ${load}`);
+    if (load) assert.ok(lowOf(c.part("load")) > tableY(c.view) + 1, "the load itself hangs below the ground");
+  }
+  // The wheels a vehicle stands on turn, so nothing of it is below the ground.
+  for (const name of ["sprung corner", "steered corner"]) assert.deepEqual(rig(name).of("below-ground"), [], name);
 });
 
 test("loops close to 0.01 LDU in every sweep", SKIP, async () => {

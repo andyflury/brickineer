@@ -481,6 +481,7 @@ What keeps a rule of its own:
 | `unswept` | error | a way of a motor, a hand, a cylinder or a shock absorber takes 239 positions, not counting those of finer steps, without an end or a full turn |
 | `sweep-collision` | error | two parts meet on the way, with the volume they share or the depth of the teeth, the position of the motor, the hand or the cylinder and, of an axle that goes past the bottom of its hole, how far it goes at most |
 | `linkage-ground` | error | a part of a loop goes more than 0.5 LDU below what the model stands on |
+| `below-ground` | warning | any other part that a motor, a hand or a cylinder moves does so on the way from the built pose, the lowest one with how far and where the drive then stands. What hangs on a string is left out, and so is a drive that moves everything the model stands on, as that of a vehicle does |
 | `fit-slips` | warning, or error when the axle leaves | an axle is pulled so far out of a hole that it holds less than the depth rule asks; one that is pushed past the bottom is a `sweep-collision`; one that slides in several holes in line is judged by the two that hold it best |
 | `joint-angle` | warning | a joint is drawn bent beyond its limit, or that limit ends a travel |
 | `servo-range` | warning | a build stands more than the servo's travel and 5 degrees from the middle of that travel: the places its builds ask for do not lie within 180 degrees, such as four gears of a rotary catch on a servo geared 1 to 1 |

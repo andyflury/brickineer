@@ -27,13 +27,13 @@ import type { Driver, DriverMotion, Hit, Lock, Motion, Run } from "./mechanism/s
 import { boxesTouch, overlap, worldBox } from "./overlap.ts";
 import { checkReport, placeOf } from "./report.ts";
 import type { CheckReport, Finding, PartRef } from "./report.ts";
-import { lowOf, tableParts, tableY } from "./stability.ts";
+import { lowOf, strandHung, tableParts, tableY } from "./stability.ts";
 import { frameFindings, skidsOf } from "./vehicle.ts";
 import { nameOf, refOf } from "./view.ts";
 import type { ModelView, PartView } from "./view.ts";
 
 const SLIP = 0.5; // LDU an axle may be pulled out further than what it needs before it is named
-const BELOW = 0.5; // LDU a part of a linkage may go below what the model stands on
+const BELOW = 0.5; // LDU a part may go below what the model stands on
 const LEVEL = 0.01; // LDU between two parts that are equally low
 const GUIDE_PLAY = 2.5; // LDU, 1 mm, a guided part is moved across its slide to meet what holds it
 const GUIDED = 12; // LDU^3 of overlap from which it meets something
@@ -273,25 +273,34 @@ const bendFindings = (view: ModelView, { net }: Analysis): Finding[] => bendsOf(
   return { severity: "warning", code: "joint-angle", message: `${nameOf(own)} is drawn bent by ${drawn.toFixed(1)} degrees and bends ${limit.degrees} (${limit.source})`, parts: [refOf(own)], fix: BEND_FIX };
 });
 
-// How far below what the model stands on a driver takes a part of its loops. It stands on the lowest of its parts that keep still; where none of the lowest does, as in a vehicle that rolls, nothing is below the ground.
-function groundFinding(view: ModelView, an: Analysis, d: DriverMotion): Finding[] {
+// How far below what the model stands on a driver takes a part: of its loops an error, any other it moves a warning, but for what hangs on a string. It stands on the lowest of its parts that keep still; where none of the lowest does, as in a vehicle that rolls, nothing is below the ground.
+function groundFindings(view: ModelView, an: Analysis, d: DriverMotion): Finding[] {
+  if (d.by === "spring" || d.runs.length === 0) return [];
   const { mech } = an;
-  const loops = d.drive?.stages.at(-1)!.loops.filter((j) => !mech.isPlain(j)) ?? [];
-  if (d.by === "spring" || d.runs.length === 0 || loops.length === 0) return [];
   const [{ at, states }] = d.runs;
   const { stator } = sidesOf(mech, d);
   const table = tableParts(view);
   const ground = tableY(view);
   const stands = new Set(table.filter((p) => lowOf(p) > ground - LEVEL).map((p) => mech.bodyOf(p.id)));
   if (![...stands].some((b) => states.every(({ moves }) => samePlace(against(moves[stator], moves[b]), STILL)))) return [];
-  let worst: { part: PartView; deep: number; at: number } | null = null;
-  for (const b of new Set(loops.flatMap((j) => [mech.bodyOf(j.a), mech.bodyOf(j.b)]))) for (const p of mech.partsOf(b)) for (const [k, { moves }] of states.entries()) {
-    const pose = moved(p, against(moves[stator], moves[b]));
-    if (worldBox(p.catalog, pose).max[1] <= ground + BELOW) continue;
-    const deep = lowOf(p, pose) - ground;
-    if (deep > Math.max(BELOW, worst?.deep ?? 0)) worst = { part: p, deep, at: at[k] };
-  }
-  return worst ? [{ severity: "error", code: "linkage-ground", message: `${nameOf(worst.part)} goes ${worst.deep.toFixed(1)} LDU below the ground when ${driverText(view, d)} is at ${worst.at.toFixed(0)} ${d.unit}`, parts: [refOf(worst.part)], fix: "Raise its lowest part or shorten the stroke." }] : [];
+  const lowest = (parts: PartView[]): { part: PartView; deep: number; at: number } | null => {
+    let worst: { part: PartView; deep: number; at: number } | null = null;
+    for (const p of parts) for (const [k, { moves }] of states.entries()) {
+      const pose = moved(p, against(moves[stator], moves[mech.bodyOf(p.id)]));
+      if (worldBox(p.catalog, pose).max[1] <= ground + BELOW) continue;
+      const deep = lowOf(p, pose) - ground;
+      if (deep > Math.max(BELOW, worst?.deep ?? 0)) worst = { part: p, deep, at: at[k] };
+    }
+    return worst;
+  };
+  const inLoops = new Set(d.drive!.stages.at(-1)!.loops.filter((j) => !mech.isPlain(j)).flatMap((j) => [mech.bodyOf(j.a), mech.bodyOf(j.b)]));
+  const hung = strandHung(view);
+  const [linked, others] = [true, false].map((own) => lowest(view.parts.filter((p) => inLoops.has(mech.bodyOf(p.id)) === own && (own || !hung.has(p.id)))));
+  const finding = ({ part, deep, at: when }: { part: PartView; deep: number; at: number }): Pick<Finding, "message" | "parts"> => ({ message: `${nameOf(part)} goes ${deep.toFixed(1)} LDU below the ground when ${driverText(view, d)} is at ${when.toFixed(0)} ${d.unit}`, parts: [refOf(part)] });
+  return [
+    ...(linked ? [{ severity: "error" as const, code: "linkage-ground", ...finding(linked), fix: "Raise its lowest part or shorten the stroke." }] : []),
+    ...(others ? [{ severity: "warning" as const, code: "below-ground", ...finding(others), fix: "Raise it or end its way before the ground, or leave it if it is to reach past the edge of the table." }] : []),
+  ];
 }
 
 interface Fit {
@@ -544,7 +553,7 @@ export function checkMotion(view: ModelView, builds: ModelView[] = [view]): Chec
   }
   const findings = [
     ...placedFindings(view), ...off, ...locks.map((l) => lockFinding(view, l)),
-    ...drivers.flatMap((d) => [...driveFindings(view, d), ...sweepFindings(view, motion, d, builds), ...groundFinding(view, analysis, d)]),
+    ...drivers.flatMap((d) => [...driveFindings(view, d), ...sweepFindings(view, motion, d, builds), ...groundFindings(view, analysis, d)]),
     ...bendFindings(view, analysis), ...fitFindings(view, motion), ...guideFindings(view, analysis), ...looseFindings(view, motion, builds), ...returnFindings(view, motion), ...foldFinding(view, analysis, builds), ...stillFindings(view, motion, builds), ...idleFindings(view, motion), ...kit().motion.flatMap((k) => k.swept?.(view, motion) ?? []), ...stillSprings(view, motion),
     ...loadFindings(view, analysis, report), ...frameFindings(view, motion),
   ];

@@ -1577,6 +1577,23 @@ test("a joint drawn beyond its bend limit is named once, and its drive is swept 
   assert.ok(c.train().ends.every((e) => /the actuator's stroke/.test(e!)), String(c.train().ends));
 });
 
+test("of the joints whose limit nobody has measured the one that bends furthest is an info, and one that stays nearly straight is none", SKIP, () => {
+  const turned = (id: string, degrees: number): Checked => {
+    const s = new Sketch("joint on a crank", { stepLimit: null });
+    s.brick("3701", [-2, 0], 0);
+    s.on("3706", [0, 0.7, 0.5], "z");
+    s.beam("6632", [0, 0.7, 2.75], "+x", { axis: "z", function: "Turn" });
+    s.part(id, { axlehole0: [0, 0.7, -1.5] }, { axis: "-z", bend: [degrees, 0], label: "joint" });
+    return new Checked(f.built(s));
+  };
+  const said = (c: Checked): string[] => c.of("joint-angle").map((x) => `${x.severity} ${x.message.replace(/^\S+ /, "")}`);
+  assert.deepEqual(said(turned("9244c01", 120)), ["info (9244c01) bends by up to 120 degrees, and nobody has measured how far it can"]);
+  assert.deepEqual(said(turned("9244c01", 8)), []);
+  assert.deepEqual(said(turned("62520c01", 40)), [], "its limit is measured");
+  // Drawn bent by 40 degrees, and bent 12.1 further by its elbow.
+  assert.deepEqual(said(rig("elbow and gripper")), ["info (9244c01) bends by up to 52 degrees, and nobody has measured how far it can"]);
+});
+
 test("a hub too deep in its bearing collides", SKIP, () => {
   for (const [z, collisions] of [[-30, 0], [-25, 1]] as const) {
     const view = placed(["23801", [0, 0, 0]], ["92909", [0, 0, z]]);

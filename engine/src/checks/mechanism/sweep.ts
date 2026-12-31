@@ -853,14 +853,24 @@ export interface Bend {
   beyond: boolean; // drawn bent further than the limit, which then ends no travel
 }
 
+const isBending = ({ type }: MechanismJoint): boolean => type === "universal" || type === "cv";
+
 // The universal and constant-velocity joints whose bend has a limit.
 export const bendsOf = (view: ModelView, joints: MechanismJoint[]): Bend[] => joints.flatMap((joint): Bend[] => {
-  if (joint.type !== "universal" && joint.type !== "cv") return [];
+  if (!isBending(joint)) return [];
   const limits = [joint.a, joint.b].map((id) => view.part(id)).flatMap((part) => (part.catalog.bendLimit ? [{ part, limit: part.catalog.bendLimit }] : []));
   const lowest = limits.sort((x, y) => x.limit.degrees - y.limit.degrees)[0];
   const drawn = degreesBetween(joint.axis, joint.axisB);
   return lowest ? [{ joint, ...lowest, drawn, beyond: drawn > lowest.limit.degrees + IN_A_RANGE }] : [];
 });
+
+// Of such joints without a limit the one that bends furthest, as drawn or on the way of any driver.
+export function openBend(view: ModelView, { analysis: { net, mech }, drivers }: Motion): { part: PartView; degrees: number } | null {
+  const states = drivers.flatMap((d) => d.runs.flatMap((r) => r.states));
+  const open = net.joints.filter((j) => isBending(j) && [j.a, j.b].every((id) => !view.part(id).catalog.bendLimit));
+  return open.map((j) => ({ part: view.part(j.a), degrees: states.reduce((most, s) => Math.max(most, bendOf(mech, s, j)), degreesBetween(j.axis, j.axisB)) }))
+    .reduce<{ part: PartView; degrees: number } | null>((most, x) => (x.degrees > (most?.degrees ?? 0) ? x : most), null);
+}
 
 // From its dead point a loop goes on in two ways, each the mirror of the other. Of a step from there and its mirror this gives the one after which the parts of the pose's bodies stand nearer to their places in the first build of the model, as what the driver stands on sees them. The links of a tread or chain, which may lie elsewhere along their loop, are of no body.
 function towardsFirst(first: ModelView, { mech, levels }: Analysis, driver: Driver): (from: State, next: Solved) => Solved {

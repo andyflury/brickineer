@@ -22,7 +22,7 @@ import { heldBy, networkOf, slides } from "./mechanism/network.ts";
 import type { JointType, MechanismJoint } from "./mechanism/network.ts";
 import { CLOSES } from "./mechanism/solver.ts";
 import type { Analysis, Held, Mechanism, Movement, State } from "./mechanism/solver.ts";
-import { against, areClutches, bendsOf, bound, driverText, goesAgainst, isBare, isPowered, moved, readingOf, samePlace, SERVO_PLAY, sidesOf, slipText, solveMotion, standing, STANDS, turnsOf } from "./mechanism/sweep.ts";
+import { against, areClutches, bendsOf, bound, driverText, goesAgainst, isBare, isPowered, moved, openBend, readingOf, samePlace, SERVO_PLAY, sidesOf, slipText, solveMotion, standing, STANDS, turnsOf } from "./mechanism/sweep.ts";
 import type { Driver, DriverMotion, Hit, Lock, Motion, Run } from "./mechanism/sweep.ts";
 import { boxesTouch, overlap, worldBox } from "./overlap.ts";
 import { checkReport, placeOf } from "./report.ts";
@@ -41,6 +41,7 @@ const TURNS = 0.02; // turns per unit of a movement, times SCALE, above which a 
 const MAX_NAMED = 5; // parts a message names
 const SPRINGS = 0.5; // LDU a shock absorber moves at least where it is followed
 const POSE_SPRING = "Draw a pose with it as far in as it goes and one with it as far out, which the check looks at, and free what holds it where it is to spring.";
+const STRAIGHT = 10; // degrees up to which a joint whose limit nobody has measured is not named
 const BEND_FIX = "Bend the joint less, or check on the bricks how far it goes.";
 
 // A shaft that turns in a train: a body, with the bodies it is fitted to in shaft joints and on a slide with detents.
@@ -267,11 +268,17 @@ function stillSprings(view: ModelView, { analysis: { net, mech }, drivers }: Mot
   });
 }
 
-// The joints drawn bent beyond their limit, driven or not.
-const bendFindings = (view: ModelView, { net }: Analysis): Finding[] => bendsOf(view, net.joints).filter((b) => b.beyond).map(({ part, limit, drawn }) => {
-  const own = view.part(part.record);
-  return { severity: "warning", code: "joint-angle", message: `${nameOf(own)} is drawn bent by ${drawn.toFixed(1)} degrees and bends ${limit.degrees} (${limit.source})`, parts: [refOf(own)], fix: BEND_FIX };
-});
+// The joints drawn bent beyond their limit, driven or not, and of those whose limit nobody has measured the one that bends furthest.
+function bendFindings(view: ModelView, motion: Motion): Finding[] {
+  const beyond = bendsOf(view, motion.analysis.net.joints).filter((b) => b.beyond).map(({ part, limit, drawn }): Finding => {
+    const own = view.part(part.record);
+    return { severity: "warning", code: "joint-angle", message: `${nameOf(own)} is drawn bent by ${drawn.toFixed(1)} degrees and bends ${limit.degrees} (${limit.source})`, parts: [refOf(own)], fix: BEND_FIX };
+  });
+  const open = openBend(view, motion);
+  if (open === null || open.degrees <= STRAIGHT) return beyond;
+  const own = view.part(open.part.record);
+  return [...beyond, { severity: "info", code: "joint-angle", message: `${nameOf(own)} bends by up to ${open.degrees.toFixed(0)} degrees, and nobody has measured how far it can`, parts: [refOf(own)], fix: BEND_FIX }];
+}
 
 // How far below what the model stands on a driver takes a part: of its loops an error, any other it moves a warning, but for what hangs on a string. It stands on the lowest of its parts that keep still; where none of the lowest does, as in a vehicle that rolls, nothing is below the ground.
 function groundFindings(view: ModelView, an: Analysis, d: DriverMotion): Finding[] {
@@ -554,7 +561,7 @@ export function checkMotion(view: ModelView, builds: ModelView[] = [view]): Chec
   const findings = [
     ...placedFindings(view), ...off, ...locks.map((l) => lockFinding(view, l)),
     ...drivers.flatMap((d) => [...driveFindings(view, d), ...sweepFindings(view, motion, d, builds), ...groundFindings(view, analysis, d)]),
-    ...bendFindings(view, analysis), ...fitFindings(view, motion), ...guideFindings(view, analysis), ...looseFindings(view, motion, builds), ...returnFindings(view, motion), ...foldFinding(view, analysis, builds), ...stillFindings(view, motion, builds), ...idleFindings(view, motion), ...kit().motion.flatMap((k) => k.swept?.(view, motion) ?? []), ...stillSprings(view, motion),
+    ...bendFindings(view, motion), ...fitFindings(view, motion), ...guideFindings(view, analysis), ...looseFindings(view, motion, builds), ...returnFindings(view, motion), ...foldFinding(view, analysis, builds), ...stillFindings(view, motion, builds), ...idleFindings(view, motion), ...kit().motion.flatMap((k) => k.swept?.(view, motion) ?? []), ...stillSprings(view, motion),
     ...loadFindings(view, analysis, report), ...frameFindings(view, motion),
   ];
   return checkReport("kinematics", findings, report);

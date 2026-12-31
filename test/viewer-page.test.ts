@@ -597,6 +597,29 @@ test("a turntable counts once, and a picture given for a model, trimmed, takes t
   assert.ok(readFileSync(join(out, "picture.png")).equals(readFileSync(join(out, "trimmed.png"))), "picture.png is the given picture trimmed");
 }));
 
+test("the library leaves out a model that does not build and names it, and stops at what is no model's fault", needsBrowser, (t) => inWorkspace([], async (ws) => {
+  await writeModel(ws, "cart", { title: "Cart", language: "en" });
+  await writeModel(ws, "big", { title: "x".repeat(MAX_BYTES), language: "en" });
+  for (const [name, code] of [["broken", "export default ("], ["silent", 'export const title = "Silent";\nexport default () => null;\n'], ["thrown", 'export const title = "Thrown";\nexport const language = "en";\nexport default () => { throw new Error("no fit"); };\n']]) {
+    mkdirSync(join(ws.modelsDir, name));
+    writeFileSync(join(ws.modelsDir, name, "model.ts"), code);
+  }
+  const out = join(ws.dir, "library");
+  const { index, models, leftOut } = await writeLibrary(out, NO_PICTURES);
+  assert.deepEqual(models.map((m) => m.name), ["cart"]);
+  assert.deepEqual(readdirSync(join(out, "models")).sort(), ["cart.html", "cart.png"]);
+  assert.equal(readFileSync(index, "utf8").match(/class="card"/g)!.length, 1);
+  assert.deepEqual(leftOut.map((m) => m.name), ["big", "broken", "silent", "thrown"]);
+  assert.match(leftOut[0].reason, /over the limit/);
+  assert.match(leftOut[2].reason, /exports no language/);
+  assert.equal(leftOut[3].reason, "thrown does not build: no fit");
+
+  const page = readFileSync(join(out, "models/cart.html"));
+  t.mock.method(chromium, "launch", () => Promise.reject(new Error("no browser")));
+  await assert.rejects(writeLibrary(out, NO_PICTURES), /no browser/);
+  assert.ok(readFileSync(join(out, "models/cart.html")).equals(page), "the pages stay");
+}));
+
 test("the page of a model ordered whole says at which step each bag is opened, and starts there", needsBrowser, () => inWorkspace(["32198,5,Red,Technic Gear 20 Tooth Bevel,4,scan"], async (ws) => {
   const steps: [string, number, number][][] = [[["32198", 4, 2]], [["3713", 0, 1]], [["32198", 4, 3]], [["3713", 0, 2]]];
   const bags = { steps: [2, 1, 3, 2], starts: [0, 2] };

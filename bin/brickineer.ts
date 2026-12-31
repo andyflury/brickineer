@@ -290,6 +290,7 @@ async function main(argv: string[]): Promise<void> {
   if (command === "library" && positionals.length === 0) {
     const { writeLibrary } = await import("../engine/src/viewer/library.ts");
     const result = await writeLibrary(values.out ?? join(workspace().outDir, "library"), await pictureSource());
+    for (const m of result.leftOut) console.error(`${m.name} is left out of the library: ${m.reason}`);
     for (const w of [...result.warnings, result.inventory.warning]) if (w !== null) console.error(w);
     console.log(JSON.stringify(result, null, 1));
     return;

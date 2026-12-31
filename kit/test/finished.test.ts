@@ -42,34 +42,36 @@ export default () => {
   return dir;
 }
 const wall = writeModel(join(ws.modelsDir, "wall"));
-const REFUSED = /^wall is not finished, it has 1 fault:\n {2}top \(line 8\): part no-such-part is not in the catalog$/;
+const FAULT = "wall is not finished, it has 1 fault:\n  top (line 8): part no-such-part is not in the catalog";
 const out = join(root, "made");
 
-const COMMANDS: [name: string, run: () => Promise<unknown>][] = [
+const NONE_LEFT = `no model can be shown, so the library stays as it was:\nwall: ${FAULT}`;
+const library = (): Promise<unknown> => writeLibrary(join(root, "library"), NO_PICTURES);
+const COMMANDS: [name: string, run: () => Promise<unknown>, message?: string][] = [
   ["shortfall", () => writeShortfall(["wall"], { pictures: NO_PICTURES, out })],
   ["viewer", () => writeViewer("wall", join(out, "wall.html"))],
-  ["library", () => writeLibrary(join(root, "library"), NO_PICTURES)],
+  ["library", library, NONE_LEFT],
   ["share", () => bakeModel(wall, join(root, "baked"), { appVersion: "test", author: "A", licence: "CC BY-SA 4.0" })],
 ];
-for (const [name, run] of COMMANDS) {
+for (const [name, run, message = FAULT] of COMMANDS) {
   test(`${name} refuses a model with a fault by its name`, { skip: NO_GEOMETRY }, async () => {
-    await assert.rejects(run(), { message: REFUSED });
+    await assert.rejects(run(), { message });
     assert.deepEqual(["made", "library", "baked"].flatMap((folder) => filesUnder(join(root, folder))), [], "no file is written");
   });
 }
 
-test("the library keeps its pages whole when a model is refused", { skip: NO_GEOMETRY }, async () => {
+test("the library keeps its pages whole when no model can be shown", { skip: NO_GEOMETRY }, async () => {
   const old = join(root, "library/models");
   mkdirSync(old, { recursive: true });
   writeFileSync(join(old, "crane.html"), "old page");
-  await assert.rejects(COMMANDS.find(([name]) => name === "library")![1](), { message: REFUSED });
+  await assert.rejects(library(), { message: NONE_LEFT });
   assert.deepEqual([readdirSync(join(root, "library")), readdirSync(old)], [["models"], ["crane.html"]]);
 });
 
 test("a model.ts writes no .mpd of a model with a fault, and a note is no fault", async () => {
   const { default: build } = (await import(pathToFileURL(join(wall, "model.ts")).href)) as ModelModule;
   const model = build();
-  assert.throws(() => saveMpd(model, pathToFileURL(join(wall, "model.ts")).href), { message: REFUSED });
+  assert.throws(() => saveMpd(model, pathToFileURL(join(wall, "model.ts")).href), { message: FAULT });
   assert.ok(!existsSync(join(wall, "wall.mpd")));
   model.faults.splice(0, 1, { label: "wall", message: "it leaves out 2 cells", fix: "Nothing to do.", note: true });
   assert.equal(finishedBuild({ default: () => model }, "wall"), model);

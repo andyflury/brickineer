@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, renameSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadModel } from "../checks/run.ts";
-import { finishedBuild } from "../dsl/finished.ts";
+import type { ModelModule } from "../checks/run.ts";
 import { toMpd } from "../dsl/ldraw-output.ts";
 import type { Model } from "../dsl/model.ts";
 import type { Vec3 } from "../math.ts";
@@ -12,7 +12,8 @@ import { open, renderModel, renewPage, shut } from "../render/render.ts";
 import type { Session } from "../render/render.ts";
 import { loadSettings } from "../settings.ts";
 import type { Language } from "../settings.ts";
-import { modelView, writeViewer } from "./build.ts";
+import { PageTooBig, shownModel, writePage } from "./build.ts";
+import type { Shown, ViewerResult } from "./build.ts";
 import type { PictureSource } from "../inventory/pictures.ts";
 import { stockLots } from "../inventory/stock.ts";
 import { writeInventory } from "./inventory-page.ts";
@@ -21,6 +22,12 @@ import { escapeHtml, htmlPage, INDEX_CSS } from "./page.ts";
 import { STRINGS } from "./strings.ts";
 
 const PICTURE_SIZE = 1200; // px of the rendered finished model
+
+// A model the library page does not show, with what is wrong with it.
+export interface LeftOut {
+  name: string;
+  reason: string;
+}
 
 export interface LibraryEntry {
   name: string;
@@ -77,14 +84,16 @@ export function libraryHtml(entries: LibraryEntry[], language: Language): string
 </main>`);
 }
 
-// Writes index.html, models/<name>.html and models/<name>.png (a render of the finished model) into `out`, for every model in the workspace's models/ that exports a title, smallest first, and the inventory page. The new pages replace `out`/models once all of them are written; a model that is refused leaves the old ones.
-export async function writeLibrary(out: string, pictures: PictureSource): Promise<{ index: string; models: LibraryEntry[]; warnings: string[]; inventory: InventoryPageResult }> {
+// Writes index.html, models/<name>.html and models/<name>.png (a render of the finished model) into `out`, for every model in the workspace's models/ that exports a title, smallest first, and the inventory page. A model that does not load or build, has a fault or makes a page over the size limit is left out with its reason; any other failure stops the run. The new pages replace `out`/models once all of them are written, and the old ones stay where every model is left out.
+export async function writeLibrary(out: string, pictures: PictureSource): Promise<{ index: string; models: LibraryEntry[]; leftOut: LeftOut[]; warnings: string[]; inventory: InventoryPageResult }> {
   const ws = workspace();
   const root = ws.modelsDir;
+  const [stock, { language }] = [stockLots(), loadSettings(ws.dir)]; // before the models, so that a file of these that cannot be read is not taken for their fault
   const made = join(out, "models.new");
   rmSync(made, { recursive: true, force: true });
   mkdirSync(made, { recursive: true });
   const entries: LibraryEntry[] = [];
+  const leftOut: LeftOut[] = [];
   const warnings: string[] = []; // of the models' pages
   let session: Session | undefined; // for all pictures, its page renewed for each model, which frees the memory of the one before
   try {
@@ -92,15 +101,32 @@ export async function writeLibrary(out: string, pictures: PictureSource): Promis
       const dir = join(root, name);
       const file = join(dir, "model.ts");
       if (!existsSync(file)) continue;
-      const module = await loadModel(file);
-      if (typeof module.title !== "string") continue;
-      const viewer = await writeViewer(dir, join(made, `${name}.html`), "../index.html");
+      const leave = (e: unknown): void => void leftOut.push({ name, reason: e instanceof Error ? e.message : String(e) });
+      let module: ModelModule;
+      let shown: Shown;
+      try {
+        module = await loadModel(file);
+        if (typeof module.title !== "string") continue;
+        shown = await shownModel(dir);
+      } catch (e) {
+        leave(e);
+        continue;
+      }
+      let viewer: ViewerResult;
+      try {
+        viewer = await writePage(shown, join(made, `${name}.html`), "../index.html");
+      } catch (e) {
+        if (!(e instanceof PageTooBig)) throw e;
+        leave(e);
+        continue;
+      }
       if (viewer.warning !== null) warnings.push(viewer.warning);
       if (session === undefined) session = await open();
       else await renewPage(session);
-      await renderPicture(finishedBuild(module, name), name, join(made, `${name}.png`), modelView(module, file), true, session);
-      entries.push({ name, title: module.title, functions: module.functions ?? [], parts: viewer.parts, steps: viewer.steps, page: `models/${name}.html`, picture: `models/${name}.png` });
+      await renderPicture(shown.model, name, join(made, `${name}.png`), shown.view, true, session);
+      entries.push({ name, title: shown.title, functions: module.functions ?? [], parts: viewer.parts, steps: viewer.steps, page: `models/${name}.html`, picture: `models/${name}.png` });
     }
+    if (entries.length === 0 && leftOut.length > 0) throw new Error(`no model can be shown, so the library stays as it was:\n${leftOut.map((m) => `${m.name}: ${m.reason}`).join("\n")}`);
     rmSync(join(out, "models"), { recursive: true, force: true });
     renameSync(made, join(out, "models"));
   } finally {
@@ -108,8 +134,7 @@ export async function writeLibrary(out: string, pictures: PictureSource): Promis
     rmSync(made, { recursive: true, force: true });
   }
   entries.sort((a, b) => a.parts - b.parts);
-  const { language } = loadSettings(ws.dir);
   const index = join(out, "index.html");
   writeFileSync(index, libraryHtml(entries, language));
-  return { index, models: entries, warnings, inventory: await writeInventory(out, language, pictures, stockLots()) };
+  return { index, models: entries, leftOut, warnings, inventory: await writeInventory(out, language, pictures, stock) };
 }

@@ -23,6 +23,8 @@ import type { Shape, ViewerData } from "./types.ts";
 
 export const MAX_BYTES = 16 * 1024 * 1024;
 
+export class PageTooBig extends Error {}
+
 // The page's script, after the licence of every package in it.
 async function bundle(): Promise<string> {
   const result = await esbuild({
@@ -94,13 +96,17 @@ export async function viewerPage(model: Model, language: Language, id: string, t
   data.name = title ?? data.name;
   const html = pageHtml(data, geometry.toString("base64"), await bundle(), home);
   const bytes = Buffer.byteLength(html);
-  if (bytes > MAX_BYTES) throw new Error(`the page of ${id} is ${bytes} bytes, over the limit of ${MAX_BYTES}`);
+  if (bytes > MAX_BYTES) throw new PageTooBig(`the page of ${id} is ${bytes} bytes, over the limit of ${MAX_BYTES}`);
   return { html, data, geometry };
 }
 
 // Writes the page in the language the model exports, with the bags of its latest paid order where its steps add what they added then.
-export async function writeViewer(target: string, out: string, home: string | null = null): Promise<ViewerResult> {
-  const { name, model, language, title, view, poses } = await shownModel(target);
+export async function writeViewer(target: string, out: string): Promise<ViewerResult> {
+  return writePage(await shownModel(target), out);
+}
+
+// The same of a model at hand, with a link back to the library when `home` is given.
+export async function writePage({ name, model, language, title, view, poses }: Shown, out: string, home: string | null = null): Promise<ViewerResult> {
   const { starts, changed } = bagStarts(name, buildOrder(model).steps.map((s) => s.lines.reduce((n, l) => n + l.count, 0)));
   const { html, data } = await viewerPage(model, language, name, title, home, view, poses, starts);
   mkdirSync(dirname(out), { recursive: true });

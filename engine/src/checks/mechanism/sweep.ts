@@ -496,9 +496,11 @@ function read(view: ModelView, slide: boolean, play: number): Reading {
   if (hit) return hit;
   const analysis = analyse(view, slide, play);
   const { net, mech, movements } = analysis;
+  // Whether a spring moves, and with nothing else. The movements leave out what moves only while an axle slides in the hole of a shaft joint, which the drive finds.
+  const isOwn = ({ coord, blocked }: Drive): boolean => movements.some((m) => m.coord === coord) || (!blocked && movements.every((m) => Math.abs(m.motion[coord]) <= MOVES));
   const drivers = net.joints.flatMap((joint) => [...(joint.motor ? [["motor", joint.motor] as const] : []), ...joint.hands.map((id) => ["hand", id] as const), ...(joint.spring ? [["spring", joint.a] as const] : []), ...(joint.pushed ? [["push", joint.pushed.part] as const] : [])].flatMap(([by, id]): Driver[] => {
     const drive = driveOf(analysis, joint, by);
-    if (by === "spring" && (!movements.some((m) => m.coord === drive?.coord) || mech.falls.has(drive!.coord))) return []; // it moves with something else, or not at all
+    if (by === "spring" && (!drive || mech.falls.has(drive.coord) || !isOwn(drive))) return [];
     return [{ id, by, joint, drive, unit: unitOf(mech, drive), fault: null, backwards: [] }];
   })).sort((a, b) => view.parts.findIndex((p) => p.id === a.id) - view.parts.findIndex((p) => p.id === b.id)); // as the parts were drawn
   const links = turningLinks(analysis);

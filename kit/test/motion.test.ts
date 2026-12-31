@@ -37,6 +37,7 @@ import { crane } from "../../test/fixtures/rigs/crane.ts";
 import { corner } from "../../test/fixtures/rigs/corner.ts";
 import { deadPoint } from "../../test/fixtures/rigs/dead-point.ts";
 import { differential } from "../../test/fixtures/rigs/differential.ts";
+import { driveShaft } from "../../test/fixtures/rigs/drive-shaft.ts";
 import { elbowGripper } from "../../test/fixtures/rigs/elbow-gripper.ts";
 import { engine } from "../../test/fixtures/rigs/engine.ts";
 import { gearbox } from "../../test/fixtures/rigs/gearbox.ts";
@@ -1050,6 +1051,17 @@ test("a shock absorber whose eye a level arm moves along its own line is followe
   };
   const [level, ...rest] = [0, 0.5, -0.5].map(meets);
   for (const other of rest) other.forEach((v, i) => near(v, level[i], 0.2));
+});
+
+test("a shock absorber whose arms push a drive shaft through its joints is followed through its whole travel", SKIP, () => {
+  const c = new Checked(driveShaft());
+  assert.equal(messages([...c.errors, ...c.of("spring-short")]), "");
+  const d = c.driver("shock absorber");
+  const [low, high] = d.joint.range!;
+  near(travelOf(d)[0], low, 0.01);
+  near(travelOf(d)[1], high, 0.01);
+  // No free movement of the analysis moves the shock absorber.
+  assert.ok(c.motion.analysis.movements.every((m) => Math.abs(m.motion[d.drive!.coord]) < 1e-6));
 });
 
 test("a shock absorber that is followed through a part of its travel or none of it is named with how far", SKIP, () => {

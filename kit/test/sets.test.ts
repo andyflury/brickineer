@@ -198,6 +198,17 @@ test("import writes the proposal, and only a merge changes the inventory and rec
   }
 });
 
+test("a set is merged beside a row ordered elsewhere, which stays as it is", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "sets-"));
+  try {
+    writeFileSync(join(dir, "inventory.csv"), "part_id,color_id,color,name,qty,source\n3648,86,Light Bluish Gray,Technic Gear 24 Tooth,3,ordered\n");
+    await importSets(["42133"], { client: fakeClient().client, inventoryDir: dir, outDir: join(dir, "out"), merge: true });
+    assert.deepEqual([...readFileSync(join(dir, "inventory.csv"), "utf8").matchAll(/^3648,.*,(\d+,\w+)$/gm)].map(([, row]) => row), ["3,ordered", "2,set"]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("a merge that names a recorded set changes nothing until another copy is confirmed, and a proposal says how many are recorded", async () => {
   const dir = mkdtempSync(join(tmpdir(), "sets-"));
   try {

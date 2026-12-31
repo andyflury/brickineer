@@ -24,7 +24,7 @@ export interface Change {
   source: OnHand;
   photo?: string; // the photo the parts were counted from, recorded in processed-photos.txt
   replace?: boolean; // the count of all there are of the part in the colour, in place of every row of it, for a recount; with 0 no row is left
-  notFromOrder?: boolean; // the parts did not come in the parcel of an order that has not arrived
+  notFromOrder?: boolean; // the parts did not come in the parcel of an order that has not arrived, nor are they those of a row `ordered`
 }
 
 export interface RowDiff {
@@ -68,21 +68,22 @@ export function parseChanges(json: unknown): Change[] {
 // Count reliability, higher is less reliable: counted and set are exact, scan is reliable, estimate is rough.
 const RANK: Record<OnHand, number> = { counted: 0, set: 0, scan: 1, estimate: 2 };
 
-// Adds a change to a row of its part and colour, the one of its source where there are several, which keeps the less reliable count basis, and its own on a tie. Beside a row `ordered` nothing is added.
+// Adds a change to a row of its part and colour, the one of its source where there are several, which keeps the less reliable count basis, and its own on a tie. Where one of the rows is `ordered` nothing is added.
 function addTo(own: Lot[], { source, qty }: Change, name: string): Lot {
   const lot = own.find((l) => l.source === source) ?? own[0];
-  if (lot.source === "ordered" || own.some((l) => l.source === "ordered")) throw new Error(`${name}: cannot add ${source} parts to an ordered lot; once the ordered parts have arrived, use replace with the full count on hand`);
+  if (lot.source === "ordered" || own.some((l) => l.source === "ordered")) throw new Error(`${name}: cannot add ${source} parts to an ordered lot; once the ordered parts have arrived, use replace with the full count on hand; parts that are not those ordered are sent with "notFromOrder": true`);
   lot.qty += qty;
   if (RANK[source] > RANK[lot.source]) lot.source = source;
   return lot;
 }
 
+// A change with notFromOrder leaves a row `ordered` as it is and goes to a row beside it; one with replace takes the place of every row.
 export function applyChanges(lots: Lot[], changes: Change[]): { lots: Lot[]; rows: RowDiff[] } {
   let out = lots.map((l) => ({ ...l }));
   const rows: RowDiff[] = [];
   for (const c of changes) {
     const after = c.qty === 0 ? null : { qty: c.qty, source: c.source };
-    const own = out.filter((l) => l.part_id === c.part_id && l.color_id === c.color_id);
+    const own = out.filter((l) => l.part_id === c.part_id && l.color_id === c.color_id && (c.replace || !c.notFromOrder || l.source !== "ordered"));
     if (own.length === 0) {
       if (after !== null) out.push({ part_id: c.part_id, color_id: c.color_id, color: c.color, name: c.name, ...after });
       rows.push({ part_id: c.part_id, color_id: c.color_id, before: null, after });

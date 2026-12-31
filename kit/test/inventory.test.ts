@@ -143,9 +143,16 @@ test("a recount of none takes every row of the part and colour out, and makes no
   });
 });
 
-test("merge refuses to add on-hand parts to an ordered lot", () => {
+test("merge refuses to add on-hand parts to an ordered lot, unless they are said not to be those ordered", () => {
   const lots = parseLots(`${HEADER}4716,0,Black,Technic Worm Gear,2,ordered\n`);
-  assert.throws(() => applyChanges(lots, [{ part_id: "4716", color_id: "0", color: "Black", name: "Technic Worm Gear", qty: 2, source: "scan", photo: "c.jpg" }]), /use replace/);
+  const change = { part_id: "4716", color_id: "0", color: "Black", name: "Technic Worm Gear", qty: 2, source: "scan" as const, photo: "c.jpg" };
+  assert.throws(() => applyChanges(lots, [change]), /use replace .*"notFromOrder": true/);
+  const once = applyChanges(lots, [{ ...change, notFromOrder: true }]);
+  assert.deepEqual(once.rows, [{ part_id: "4716", color_id: "0", before: null, after: { qty: 2, source: "scan" } }]);
+  const twice = applyChanges(once.lots, [{ ...change, qty: 3, notFromOrder: true }]);
+  assert.deepEqual(twice.lots.map((l) => [l.qty, l.source]), [[2, "ordered"], [5, "scan"]], "the next go to the row beside it");
+  const recount = applyChanges(twice.lots, [{ ...change, qty: 6, replace: true, notFromOrder: true }]);
+  assert.deepEqual(recount.lots.map((l) => [l.qty, l.source]), [[6, "scan"]], "a recount takes the place of every row");
 });
 
 test("a row ordered elsewhere counts beside those on hand, and a full count on hand takes the place of them all", () => {

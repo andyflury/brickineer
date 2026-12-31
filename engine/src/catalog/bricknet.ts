@@ -19,11 +19,12 @@ export const BRICKNET_URL = `https://raw.githubusercontent.com/${BRICKNET_SOURCE
 export const BRICKNET_FILE = join(DATA, "bricknet", `part_connectivity-${BRICKNET_SOURCE.commit}.json`);
 
 // BrickNet type name to catalog type. Every BrickNet type not listed is ignored, among them `tube` and `post`
-// (underside features), `axle_bore`, and the hinge, ball and fixed families.
+// (underside features), `axle_bore`, and the hinge and fixed families.
 // A BrickNet `antistud` inside the span of a catalog pin hole is that hole's mouth and needs no anti-stud of its own.
 // A catalog `bar-hole` overlapping a catalog pin on its line is the pin's bore, which BrickNet does not label, and is not compared.
 export const TYPE_MAP: Readonly<Record<string, ConnectorType>> = {
   stud: "stud", open_stud: "stud", antistud: "anti-stud", pin: "pin", pin_hole: "pin-hole", axle: "axle", axle_hole: "axle-hole", bar: "bar", clip: "bar-hole",
+  towball: "towball", towball_socket: "towball-socket",
 };
 const AXIAL = new Set<ConnectorType>(["pin", "pin-hole", "axle", "axle-hole", "bar", "bar-hole"]);
 const COMPARED = new Set(Object.values(TYPE_MAP));
@@ -93,7 +94,7 @@ export async function fetchBricknet(file: string, fetcher: typeof fetch = fetch,
 interface Feature {
   label: string;
   type: ConnectorType;
-  point: Vec3; // base for studs and anti-studs, span centre for axial types
+  point: Vec3; // base for studs, anti-studs and ball joints, span centre for axial types
   axis: Vec3;
   half: number; // half span along the axis, axial types only
 }
@@ -118,7 +119,7 @@ const ourFeature = (c: Connector & { name?: string }): Feature => ({
 
 const cosTolerance = Math.cos(rad(ANGLE_TOLERANCE));
 
-// Studs match at one point with the same axis. Axial features match on one line when one span contains the other.
+// Studs and ball joints match at one point with the same axis. Axial features match on one line when one span contains the other.
 function matches(a: Feature, b: Feature): boolean {
   if (a.type !== b.type) return false;
   const cos = dot(a.axis, b.axis);
@@ -146,13 +147,14 @@ export interface BricknetComparison {
   discrepancies: string[];
 }
 
-// Compares the catalog connectors of a part made of `ldraw` files with BrickNet's, on the mapped types only.
+// Compares the catalog connectors of a part made of `ldraw` files with BrickNet's, on the mapped types only; absent where neither has one of these.
 export function compareWithBricknet(bricknet: Bricknet, ldraw: string[], connectors: (Connector & { name?: string })[]): BricknetComparison {
   const parts = ldraw.map((id) => bricknet.get(id.toLowerCase()));
   if (parts.some((p) => p === undefined)) return { result: "absent", discrepancies: [] };
   const all = connectors.filter((c) => COMPARED.has(c.type)).map(ourFeature);
   const ours = all.filter((f) => !(f.type === "bar-hole" && inside(f, all, "pin")));
   const theirs = parts.flatMap((p) => theirFeatures(p!)).filter((f) => !(f.type === "anti-stud" && inside(f, ours, "pin-hole")));
+  if (ours.length + theirs.length === 0) return { result: "absent", discrepancies: [] };
   const discrepancies = [
     ...ours.filter((o) => !theirs.some((t) => matches(o, t))).map((o) => `${o.label} has no BrickNet match`),
     ...theirs.filter((t) => !ours.some((o) => matches(o, t))).map((t) => `${t.label} has no catalog match`),

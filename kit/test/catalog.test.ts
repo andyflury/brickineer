@@ -95,6 +95,10 @@ test("BrickNet agreement promotes an unreviewed part, and a disagreeing one stay
   assert.equal(wedge?.verification.status, "unverified");
   assert.equal(wedge?.verification.bricknet.result, "disagree");
   assert.ok(wedge?.verification.bricknet.discrepancies.some((d) => d.startsWith("antistud")));
+  const said = (id: string): string[] => [loadCatalog().get(id)!.verification.status, loadCatalog().get(id)!.verification.bricknet.result];
+  for (const id of ["2851", "5996", "6574"]) assert.deepEqual(said(id), ["reviewed", "agree"], `${id}, which has ball joints`);
+  assert.deepEqual(said("32019"), ["unverified", "absent"], "a tyre, of which there is nothing to compare");
+  assert.deepEqual(said("30395"), ["unverified", "disagree"], "a hook whose ball the catalog lacks");
 });
 
 test("the connector sheet of a part draws every connector type in a colour of its own", () => {

@@ -31,13 +31,14 @@ const beam = {
 };
 const data = parseBricknet(JSON.stringify(beam));
 
-test("the type mapping covers the Technic and stud types and leaves out tube and post", () => {
+test("the type mapping covers the Technic, stud and ball joint types and leaves out tube and post", () => {
   assert.equal(TYPE_MAP.pin_hole, "pin-hole");
   assert.equal(TYPE_MAP.axle_hole, "axle-hole");
   assert.equal(TYPE_MAP.antistud, "anti-stud");
   assert.equal(TYPE_MAP.open_stud, "stud");
   assert.equal(TYPE_MAP.clip, "bar-hole");
-  for (const t of ["pin", "axle", "stud", "bar"]) assert.equal(TYPE_MAP[t], t);
+  assert.equal(TYPE_MAP.towball_socket, "towball-socket");
+  for (const t of ["pin", "axle", "stud", "bar", "towball"]) assert.equal(TYPE_MAP[t], t);
   for (const t of ["tube", "post", "axle_bore", "hinge_26_in"]) assert.equal(TYPE_MAP[t], undefined);
 });
 
@@ -66,6 +67,20 @@ test("one moved connector is a discrepancy on both sides, and its old mouths los
 test("a stud turned upside down disagrees on its axis", () => {
   const flipped: Connector = { ...stud(10), axis: [0, 1, 0] };
   assert.equal(compareWithBricknet(data, ["3023"], [stud(-10), flipped]).result, "disagree");
+});
+
+test("a ball joint is compared by its place, its axis and which half it is", () => {
+  const net = parseBricknet(JSON.stringify({ parts: { ball: { connectors: { towball: [[0, 0, 10, 0, 0]] } }, bare: { connectors: { post: [[0, 0, 0, 0, 0]] } } } }));
+  const ball = (type: "towball" | "towball-socket", z: number): Connector => ({ type, base: [0, 0, z], mid: [0, 0, z], axis: [0, -1, 0], ref: [1, 0, 0], length: 0, gender: type === "towball" ? "M" : "F", through: true, secs: "", group: null, source: "ball.dat" });
+  assert.deepEqual(compareWithBricknet(net, ["ball"], [ball("towball", 10)]), { result: "agree", discrepancies: [] });
+  for (const other of [[ball("towball", 12)], [ball("towball-socket", 10)]]) assert.equal(compareWithBricknet(net, ["ball"], other).discrepancies.length, 2);
+  assert.deepEqual(compareWithBricknet(net, ["ball"], []).result, "disagree", "one the catalog lacks");
+  assert.deepEqual(compareWithBricknet(net, ["bare"], [ball("towball", 10)]).result, "disagree", "one BrickNet lacks");
+});
+
+test("a part of which neither side has a connector of a compared type gives no evidence", () => {
+  const net = parseBricknet(JSON.stringify({ parts: { bare: { connectors: { post: [[0, 0, 0, 0, 0]] } } } }));
+  assert.deepEqual(compareWithBricknet(net, ["bare"], [{ ...stud(0), type: "generic" }]), { result: "absent", discrepancies: [] });
 });
 
 test("a part absent from BrickNet gives no evidence", () => {

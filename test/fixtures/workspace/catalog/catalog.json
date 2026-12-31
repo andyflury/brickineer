@@ -138513,6 +138513,8 @@
     "bricknet": {
      "result": "disagree",
      "discrepancies": [
+      "towsocket0 towball-socket at 0 0 0 axis 0 -1 0 has no BrickNet match",
+      "towsocket1 towball-socket at 0 0 100 axis 0 -1 0 has no BrickNet match",
       "BrickNet antistud at 0 3.5 0 axis 0 -1 0 has no catalog match",
       "BrickNet antistud at 0 3.5 100 axis 0 -1 0 has no catalog match",
       "BrickNet axle at 0 0 50 axis 0 0 1 has no catalog match",
@@ -145547,12 +145549,14 @@
     }
    ],
    "verification": {
-    "status": "reviewed",
+    "status": "unverified",
     "rule": null,
     "review": null,
     "bricknet": {
-     "result": "agree",
-     "discrepancies": []
+     "result": "disagree",
+     "discrepancies": [
+      "BrickNet towball at 0 0 0 axis 0 -1 0 has no catalog match"
+     ]
     },
     "discrepancies": []
    }
@@ -148821,11 +148825,11 @@
     }
    ],
    "verification": {
-    "status": "reviewed",
+    "status": "unverified",
     "rule": null,
     "review": null,
     "bricknet": {
-     "result": "agree",
+     "result": "absent",
      "discrepancies": []
     },
     "discrepancies": []
@@ -160173,12 +160177,15 @@
     }
    ],
    "verification": {
-    "status": "reviewed",
+    "status": "unverified",
     "rule": null,
     "review": null,
     "bricknet": {
-     "result": "agree",
-     "discrepancies": []
+     "result": "disagree",
+     "discrepancies": [
+      "BrickNet towball at 0 -40 0 axis 0 -1 0 has no catalog match",
+      "BrickNet towball at 0 40 0 axis 0 -1 0 has no catalog match"
+     ]
     },
     "discrepancies": []
    }
@@ -179280,12 +179287,15 @@
     }
    ],
    "verification": {
-    "status": "reviewed",
+    "status": "unverified",
     "rule": null,
     "review": null,
     "bricknet": {
-     "result": "agree",
-     "discrepancies": []
+     "result": "disagree",
+     "discrepancies": [
+      "BrickNet towball at 0 -40 0 axis 0 -1 0 has no catalog match",
+      "BrickNet towball at 0 40 0 axis 0 -1 0 has no catalog match"
+     ]
     },
     "discrepancies": []
    }

@@ -213,7 +213,7 @@ test/             the tests of the entry, and fixtures/
 | Inventory | `<workspace>/inventory/`: the parts on hand; `engine/src/inventory/` regenerates its files, merges confirmed changes, reads sets' part lists from Rebrickable and identifies parts in photos with Brickognize |
 | Part catalog | Maps each part to LDraw, with its connectors, gears and motor data |
 | Assembly DSL | `engine/src/sketch/`: a TypeScript API for placing parts by position; `engine/src/dsl/`: the built model, its connections found by one rule |
-| Geometry | `engine/src/geometry/`: parts' hole patterns, closure of beam loops, the way of a tread round its wheels, and the hull of points in a plane |
+| Geometry | `engine/src/geometry/`: parts' hole patterns, closure of beam loops, the way of a tread round its wheels, the hull of points in a plane, and what is seen of shapes from their sides and above |
 | Ready mechanisms | `kit/mechanisms/`: what several kinds of model need, each one call with a declared range: a motor or a hand crank in its bricks, and a battery box on pins that pull out |
 | Look-ups | `engine/src/lookup/`: where two gears mesh or take a chain and where a pinion runs over a rack (`kit/motion/offsets.ts`), the facts of a part and the gearbox round a rotary shifter, what a ready mechanism takes and gives, the stock by colour, the free holes and studs of a model inside a box, and what the knowledge base covers |
 | Tracked hull | `kit/modules/tracked-hull.ts`: the hull the tracked models share |

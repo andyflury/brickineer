@@ -47,6 +47,8 @@ Talk to the user in the language the user writes in; write the issue in English.
    }
    ```
 
+   With the build `none`, where nothing was built on bricks, leave out `reached` and `record`.
+
    Leave out children's names and faces, the family's names, addresses and anything else personal.
 9. Run `brickineer feedback draft <workspace>/out/feedback/<name>-findings.json --check <workspace>/out/<name>/report.json`. It adds the model and app versions, the catalog snapshot, the check report and the ranked proposals of the model's newest design retro in `<workspace>/retros/`, writes the body to `<workspace>/out/feedback/<name>-<date>.md`, and prints `title`, `labels`, `bodyFile`, `repo`, `warnings` and `screening`. Folders of the family's computer stand in it as `[workspace]`, `[app]` and `~`. Go through every personal data warning with the user and change the findings until none is left, or the user confirms each one. Without a warning tell the user what `screening` says, that the check knows common first names only, and look through the text for the family's own names.
 

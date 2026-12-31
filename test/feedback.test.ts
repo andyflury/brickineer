@@ -155,7 +155,7 @@ test("a finding about a fact carries its readings and their median, and an unkno
   assert.match(refusal({ tag: "part", readings: [20], unit: "cm" }), /^findings\[0\]: only a finding tagged fact/);
 });
 
-test("a report without a build needs no record and carries the bug template's label; a build needs its record and carries the build-problem template's", () => {
+test("a report without a build needs neither how far it got nor a record, and carries the bug template's label; a build needs its record and carries the build-problem template's", () => {
   const dir = mkdtempSync(join(tmpdir(), "feedback-"));
   try {
     const ws = workspacePaths(dir);
@@ -170,11 +170,15 @@ test("a report without a build needs no record and carries the bug template's la
     assert.deepEqual(labels, ["bug"]);
     assert.match(body, /- Build: none, playable copy\n/);
     assert.doesNotMatch(body, /Build record/);
+    const { reached, ...unreached } = unrecorded;
+    assert.match(draft({ ...unreached, build: "none" }).body, /- Build: none\n/);
     for (const build of ["complete", "partial", "failed"]) {
       const built = draft({ ...unrecorded, build, record });
       assert.deepEqual(built.labels, ["build-problem"]);
       assert.match(built.body, /- Build record: wiki\/builds\/bulldozer-2026-11-13\.md in the family's workspace \(not public\)/);
+      assert.match(built.body, new RegExp(`- Build: ${build}, ${reached}\\n`));
       assert.throws(() => draft({ ...unrecorded, build }), /record must be a non-empty string/);
+      assert.throws(() => draft({ ...unreached, build, record }), /reached must be a non-empty string/);
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });

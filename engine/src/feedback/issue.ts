@@ -30,7 +30,7 @@ export interface Finding {
 export interface Findings {
   model: string; // the model folder's name
   build: (typeof BUILD_OUTCOMES)[number];
-  reached: string; // how far the build got, e.g. "step 23 of 61" or "finished model"
+  reached?: string; // how far the build got, e.g. "step 23 of 61" or "finished model"; required of a build
   summary: string; // one or two sentences
   record?: string; // the build record's path in the workspace, e.g. wiki/builds/bulldozer-2026-11-13.md; required of a build
   worked: string[];
@@ -74,9 +74,9 @@ function checkFact({ tag, fact: id, readings, unit }: Finding, at: string): void
 export function parseFindings(value: unknown): Findings {
   const f = value as Partial<Findings> | null;
   if (typeof f !== "object" || f === null) throw new Error("findings: not a JSON object");
-  for (const key of ["model", "reached", "summary"] as const) if (!str(f[key])) throw new Error(`findings: ${key} must be a non-empty string`);
+  for (const key of ["model", "summary"] as const) if (!str(f[key])) throw new Error(`findings: ${key} must be a non-empty string`);
   if (!(BUILD_OUTCOMES as readonly unknown[]).includes(f.build)) throw new Error(`findings: build must be one of ${BUILD_OUTCOMES.join(", ")}`);
-  if (f.build !== "none" && !str(f.record)) throw new Error("findings: record must be a non-empty string");
+  if (f.build !== "none") for (const key of ["reached", "record"] as const) if (!str(f[key])) throw new Error(`findings: ${key} must be a non-empty string`);
   if (!Array.isArray(f.worked) || !f.worked.every(str)) throw new Error("findings: worked must be a list of strings");
   if (!Array.isArray(f.findings)) throw new Error("findings: findings must be a list");
   f.findings.forEach((x, i) => {
@@ -133,7 +133,7 @@ export function draftIssue(findings: Findings, context: IssueContext): Draft {
     ["Summary", findings.summary],
     ["Model and versions", [
       `- Model: ${findings.model}${context.remixOf ? ` (fetched from library model ${context.remixOf})` : ""}`,
-      `- Build: ${findings.build}, ${findings.reached}`,
+      `- Build: ${findings.build}${findings.reached ? `, ${findings.reached}` : ""}`,
       `- App version: ${context.appVersion}`,
       `- Catalog snapshot: ${context.catalogSnapshot ?? "not recorded"}`,
       ...(findings.record ? [`- Build record: ${findings.record} in the family's workspace (not public)`] : []),

@@ -5,8 +5,12 @@ import { strokeOf } from "@brickineer/engine/checks/mechanism/network.ts";
 import type { Finding } from "@brickineer/engine/checks/report.ts";
 import { nameOf, refOf } from "@brickineer/engine/checks/view.ts";
 import type { ModelView, PartView } from "@brickineer/engine/checks/view.ts";
+import { connectorOf } from "@brickineer/engine/dsl/model.ts";
 import type { End } from "@brickineer/engine/dsl/model.ts";
-import { num } from "@brickineer/engine/sketch/facts.ts";
+import { worldPoint } from "@brickineer/engine/dsl/placement.ts";
+import type { Placement } from "@brickineer/engine/dsl/placement.ts";
+import { num, point } from "@brickineer/engine/sketch/facts.ts";
+import { toStuds } from "@brickineer/engine/sketch/units.ts";
 import { OVERRIDES } from "../parts/behaviour.ts";
 import { HOSE, takesHose } from "../parts/flexible.ts";
 
@@ -88,13 +92,14 @@ const strokeFindings = (view: ModelView): Finding[] => view.parts.flatMap((part)
   });
 });
 
-// What the ports of a part do.
-function portsText(part: CatalogPart): string | null {
+// Where the ports of a part are and what they do.
+function portsText(part: CatalogPart, at: Placement): string | null {
   const air = airOf(part.id);
   if (!air) return null;
-  if ("ports" in air) return `${air.ports[0]} pulls the rod in, ${air.ports[1]} pushes it out`;
-  if ("valve" in air) return `in at ${air.valve.inlet}, out at ${air.valve.outlets.join(" or ")}`;
-  const names = part.connectors.filter((c) => takesHose(part, c)).map((c) => c.name);
+  const port = (name: string): string => `${name} ${point(toStuds(worldPoint(at, connectorOf(part, name).mid)))}`;
+  if ("ports" in air) return `${port(air.ports[0])} pulls the rod in, ${port(air.ports[1])} pushes it out`;
+  if ("valve" in air) return `in at ${port(air.valve.inlet)}, out at ${air.valve.outlets.map(port).join(" or ")}`;
+  const names = part.connectors.filter((c) => takesHose(part, c)).map((c) => port(c.name));
   return "pumps" in air ? `out at ${names.join(" and ")}` : `${names.join(" and ")} are joined`;
 }
 
@@ -108,8 +113,8 @@ export const AIR: MotionKind = {
   },
   misfits: (view) => [...openFindings(view), ...sharedFindings(view)],
   doubts: strokeFindings,
-  says: (part) => {
-    const ports = portsText(part);
+  says: (part, at) => {
+    const ports = portsText(part, at);
     if (ports === null) return [];
     const [outlet] = outletsOf(part.id);
     return [`Air: ${ports}. ${outlet ? "Hose" : "Hose from an outlet of the valve"}: \`s.string([[valve, ${outlet ? `"${outlet}"` : "outlet"}]], { to: [cylinder, "bar0"], of: "${HOSE}" })\`. Each valve position is a build, its cylinder at its \`extension\`. The check follows the travel, its ends and what it meets, not force or speed.`];

@@ -14,6 +14,7 @@ import type { Connection } from "@brickineer/engine/dsl/model.ts";
 import { worldPoint } from "@brickineer/engine/dsl/placement.ts";
 import type { Placement } from "@brickineer/engine/dsl/placement.ts";
 import { LINE_TOLERANCE, worldConnector } from "@brickineer/engine/dsl/seat.ts";
+import { fact, sentence } from "@brickineer/engine/knowledge/load.ts";
 import { across, addVec, dot, length, movePoint, mulVec, PARALLEL, polar, scaleVec, subVec, ZERO } from "@brickineer/engine/math.ts";
 import type { Vec3 } from "@brickineer/engine/math.ts";
 import { axisOf, endOf, num, point } from "@brickineer/engine/sketch/facts.ts";
@@ -145,4 +146,5 @@ export const RING: MotionKind = {
   swept: oppositeFindings,
   lobes: (part) => (turnsRing(part) ? part.catalog.catch!.tips : []),
   facts: ringFacts,
+  says: (part) => (part.ring || part.clutch?.dogs ? [sentence(fact("driving-ring-generations"), "en")] : []),
 };

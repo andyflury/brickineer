@@ -168,5 +168,5 @@ export interface MotionKind {
   lobes?(part: PartView): Vec3[]; // points of the part off its axis by which its turn is told between two builds
   entry?(part: CatalogPart): KindFact[]; // told by the part's entry alone, without a workspace
   facts?(part: CatalogPart, at: Placement): KindFact[]; // told with the other parts of the catalog, places as the part stands there
-  says?(part: CatalogPart): string[]; // told by the look-up of the part alone: how a designer states the kind with it, and what the check cannot say of it
+  says?(part: CatalogPart, at: Placement): string[]; // told by the look-up of the part alone, places as the part stands there: how a designer states the kind with it, and what the check cannot say of it
 }

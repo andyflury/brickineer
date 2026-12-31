@@ -448,7 +448,8 @@ test("every fault of a sketch is collected, each with its line and a fix", () =>
     [/"up" is no direction/, () => s.on("3705", [0, 0, 0], "up" as Dir)],
     [/45 is no quarter turn/, () => s.brick("3003", [0, 0], 0, { turn: 45 })],
     [/no notches for a chain/, () => s.chain(s.on("3647", [0, 30, 0], "z"), s.on("x187", [0, 34, 0], "z"))],
-    [/no whole number/, () => s.chain(s.on("x187", [0, 40, 0], "z"), s.on("x187", [0, 43, 0], "z"))],
+    [/the straight runs of the chain are 3\.750 and 3\.750 links long, not both a whole number/, () => s.chain(s.on("x187", [0, 40, 0], "z"), s.on("x187", [0, 43, 0], "z"))],
+    [/the straight runs of the chain are 5\.166 and 4\.161 links long, not both a whole number/, () => s.chain(s.on("x187", [0, 40, 0], "z"), s.on("3649", [4, 40, 0], "z"))],
     [/its 32 links are 1 stud longer than the way round its wheels, and 31 are 0\.5 too short/, () => s.tread([0, 0, 0], [16, 0, 0])],
     [/it has 1 points/, () => s.string([[0, 0, 0]])],
     [/starts at no part/, () => s.hang("3700", "hole0", s.string([[0, 9, 0], [0, 8, 0]]))],
@@ -463,7 +464,7 @@ test("every fault of a sketch is collected, each with its line and a fix", () =>
   s.step("");
   s.brick("3003", [0, 0], 0);
   const m = s.build();
-  const chains = 2; // reported when the model is built
+  const chains = 3; // reported when the model is built
   const said = [...m.faults].sort((a, b) => a.line! - b.line!);
   assert.equal(said.length, cases.length + 1, said.map((f) => f.message).join("\n"));
   cases.forEach(([text], n) => {
@@ -476,7 +477,7 @@ test("every fault of a sketch is collected, each with its line and a fix", () =>
   assert.ok(m.parts.some((p) => p.part.id === "3003"), "what comes after a fault is built");
   assert.equal(said.find((f) => /no notches/.test(f.message))!.fix, "Use gears that take a chain: 4019, x187, 3649.");
   assert.match(said[1].fix, /nearest points a whole number of holes away: \(3\.3, 5, 0\) at 6, \(4\.3, 5\.5, 0\) at 7, \(5\.3, 6, 0\) at 8/);
-  assert.throws(() => saveMpd(m, import.meta.url), /is not finished, it has 25 faults/);
+  assert.throws(() => saveMpd(m, import.meta.url), /is not finished, it has 26 faults/);
 });
 
 test("a beam given a vector for its point says what it read and what to write, and builds with that", () => {

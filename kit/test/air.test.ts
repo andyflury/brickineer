@@ -231,13 +231,13 @@ test("the fix for an open port names that port and an outlet of the model's own 
 });
 
 test("a designer learns of the air where a pneumatic part is looked up", SKIP, async () => {
-  for (const [id, ports] of [["19475c01", "bar0 pulls the rod in, bar1 pushes it out"], ["47224c01", "bar0 pulls the rod in, bar1 pushes it out"], ["4694c01", "in at bar2, out at bar1 or bar3"], ["4694bc01", "in at bar1, out at bar0 or bar2"], ["4694cc01", "in at bar1, out at bar0 or bar2"], ["bb0874", "in at bar1, out at bar0 or bar2"], ["67c01", "bar0 and bar1 are joined"], ["4697b", "bar0 and bar1 and bar2 are joined"]] as const) {
+  for (const [id, ports] of [["19475c01", "bar0 (0,3,0.9) pulls the rod in, bar1 (0,0.5,0.9) pushes it out"], ["47224c01", "bar0 (0,4.8,1.4) pulls the rod in, bar1 (0,0,1.4) pushes it out"], ["4694c01", "in at bar2 (1.35,1.5,0.7), out at bar1 (1.35,2.05,1) or bar3 (1.35,0.95,1)"], ["4694bc01", "in at bar1 (0.85,0,1.2), out at bar0 (0.85,0.55,1.5) or bar2 (0.85,-0.55,1.5)"], ["4694cc01", "in at bar1 (0.9,0,1.2), out at bar0 (0.9,0.55,1.5) or bar2 (0.9,-0.55,1.5)"], ["bb0874", "in at bar1 (0,0,-2.25), out at bar0 (0,1,-2.25) or bar2 (0,-1,-2.25)"], ["67c01", "bar0 (-1.38,0.62,1) and bar1 (5.38,0.62,1) are joined"], ["4697b", "bar0 (0,0,0.6) and bar1 (0,0,-0.6) and bar2 (0,-0.6,0) are joined"]] as const) {
     const says = (await lookup(["part", id])).split("\n").find((line) => line.startsWith("- Air: "))!;
     assert.ok(says.startsWith(`- Air: ${ports}. `), says);
-    const outlet = /out at (\S+) or/.exec(ports)?.[1]; // of a valve its own first one
+    const outlet = /out at (\S+) \S+ or/.exec(ports)?.[1]; // of a valve its own first one
     assert.ok(says.includes(`${outlet ? "Hose" : "Hose from an outlet of the valve"}: \`s.string([[valve, ${outlet ? `"${outlet}"` : "outlet"}]], { to: [cylinder, "bar0"], of: "5102" })\`.`), says);
     assert.match(says, /The check follows the travel, its ends and what it meets, not force or speed\.$/);
-    assert.ok(says.length <= 302, String(says.length)); // 300 characters after "- "
+    assert.ok(says.length <= 352, String(says.length)); // 350 characters after "- "
   }
   assert.doesNotMatch(await lookup(["part", "61927c01"]), /- Air: /);
 });

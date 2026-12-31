@@ -76,13 +76,14 @@ function arc(seats: Vec3[], centre: Vec3, axis: Vec3, from: Vec3, to: Vec3): Vec
   return round.slice(0, round.indexOf(to) + 1);
 }
 
-// Whole pitches along a straight run of the chain.
-function pitches(a: Vec3, b: Vec3): number {
+// Whole pitches along each of the two straight runs of the chain. A refusal gives the length of both.
+function pitches(...runs: [there: [Vec3, Vec3], back: [Vec3, Vec3]]): number[] {
   const pitch = pitchOf(kit().chain.link);
-  const n = length(subVec(b, a)) / pitch;
-  const whole = Math.round(n);
-  if (whole < 1 || Math.abs(n - whole) * pitch > RUN_FIT) {
-    throw new Refusal(`a straight run of the chain is ${n.toFixed(3)} links long, no whole number`, `Move a gear until the run is ${Math.max(1, Math.floor(n))} or ${Math.max(1, Math.floor(n)) + 1} links of ${pitch / unitLdu()} studs, or turn a gear by a tooth. Between equal gears the distance is a multiple of ${pitch / unitLdu()}.`);
+  const long = runs.map(([a, b]) => length(subVec(b, a)) / pitch);
+  const whole = long.map((n) => Math.max(1, Math.round(n)));
+  if (long.some((n, i) => Math.abs(n - whole[i]) * pitch > RUN_FIT)) {
+    const each = pitch / unitLdu();
+    throw new Refusal(`the straight runs of the chain are ${long.map((n) => n.toFixed(3)).join(" and ")} links long, not both a whole number`, `Move a gear until both are whole, the nearest being ${whole.join(" and ")} links of ${each} studs, or turn a gear by a tooth. Between equal gears the distance is a multiple of ${each}.`);
   }
   return whole;
 }
@@ -107,7 +108,7 @@ export function chainLinks(a: Gear, b: Gear, links?: number): Placement[] {
   const [endA, startB] = bridge(sa, sb, axis, scaleVec(side, -1));
   const arcA = arc(sa, a.position, axis, startA, endA);
   const arcB = arc(sb, b.position, axis, startB, endB);
-  const [runAB, runBA] = [pitches(endA, startB), pitches(endB, startA)];
+  const [runAB, runBA] = pitches([endA, startB], [endB, startA]);
   const run = (p: Vec3, q: Vec3, n: number): Vec3[] => Array.from({ length: n - 1 }, (_, k) => addVec(p, scaleVec(subVec(q, p), (k + 1) / n)));
   const bars = [...arcA, ...run(endA, startB, runAB), ...arcB, ...run(endB, startA, runBA)];
   if (links !== undefined && links !== bars.length) throw new Refusal(`its gears give a loop of ${bars.length} links, not ${links}`, "Leave links out, or move a gear.");

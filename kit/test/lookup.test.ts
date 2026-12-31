@@ -41,7 +41,7 @@ import { factLines } from "../../engine/src/lookup/knowledge.ts";
 import { lookup, MAX_ANSWER } from "../../engine/src/lookup/lookup.ts";
 import { APP, WORKSPACE_ENV, workspacePaths } from "../../engine/src/paths.ts";
 import { partsCard } from "../../engine/src/sketch/card.ts";
-import { factsOf, factText, joining } from "../../engine/src/sketch/facts.ts";
+import { factsOf, factText, joining, standing } from "../../engine/src/sketch/facts.ts";
 import type { Fact } from "../../engine/src/sketch/facts.ts";
 import { cardOf } from "../../engine/src/sketch/mechanisms/card.ts";
 import { MECHANISMS } from "../mechanisms/index.ts";
@@ -251,12 +251,19 @@ test("a part is answered with its facts, also one design refuses, and no answer 
   const shifter = await lookup(["part", "35188"]);
   assert.match(shifter, /\n- box .*\nA sequential gearbox [^]*: leave out one clutch gear\.$/, "the gearbox round it, whole");
 
-  // Of several parts the lines that do not fit are counted.
+  // Of several parts the lines that do not fit are counted, and the parts they are about are named.
   const several = ["58119c01", "3649", "99498c01", "64178", "58120c01"];
   const all = await lookup(["part", ...several]);
   assert.ok(all.length <= MAX_ANSWER);
   const [, left] = /\n(\d+) more lines do not fit[^\n]*$/.exec(all)!;
-  assert.equal(all.split("\n").length - 1 + Number(left), 1 + several.reduce((n, id) => n + 1 + factsOf(getPart(id)).length + kit().motion.flatMap((k) => k.says?.(getPart(id)) ?? []).length, 0) + factLines(several).length);
+  assert.equal(all.split("\n").length - 1 + Number(left), 1 + several.reduce((n, id) => n + 1 + factsOf(getPart(id)).length + kit().motion.flatMap((k) => k.says?.(getPart(id), standing(getPart(id))) ?? []).length, 0) + factLines(several).length);
+  const whole = async (id: string): Promise<boolean> => (await lookup(["part", id])).split("\n").slice(1, -factLines([id]).length || undefined).every((line) => all.includes(line));
+  const missing = [];
+  for (const id of several.slice(1)) if (!(await whole(id))) missing.push(id);
+  assert.ok(missing.length > 1 && all.endsWith(` more lines do not fit; ask again for ${missing.join(", ")}`), all);
+  const many = await lookup(["part", ...Array.from({ length: 300 }, () => several).flat(), ...[...loadCatalog().keys()].slice(0, 150)]);
+  assert.ok(many.length <= MAX_ANSWER && / more lines do not fit; ask again for \S+, .* and \d+ more$/.test(many), many);
+  assert.match(await lookup(["part", "58119c01"]), / more lines do not fit; ask for less at once$/, "a part asked for alone is not named again");
 
   // Parts that design refuses: one on studs, three gears, a rack, one that slides, both joiners of a driving ring and one without a mesh.
   copyWorkspace(own.dir);
@@ -434,6 +441,9 @@ test("a driving ring, its joiner, its clutch gears and its catch say how they st
     assert.ok(answer.split("\n").includes(`- ${line}`), `${line} in\n${answer}`);
   }
   assert.match(await lookup(["part", "3590"]), /^- 12 teeth, their middle and so the gear's at \(0,0,0\); `on` puts that of hole0 at its point\n[^]*^- z: hole0 \(0,0,-0\.5\)$/m);
+  const generations = `- ${sentence(knowledge().facts.find((f) => f.id === "driving-ring-generations")!, "en")}`;
+  const parts = ["18947", "6539", "18946", "35185", "2471", "81346", "6542a", "6542b", "3590"];
+  for (const id of [...Object.keys(said), "3649"]) assert.equal((await lookup(["part", id])).split("\n").includes(generations), parts.includes(id), `${id}: a ring and a clutch gear say that the generations do not mix`);
   assert.deepEqual([...loadCatalog().values()].filter((p) => factsOf(p).some((f) => /\bjoiner\b|\bdriving rings?\b/.test(factText(f)))).map((p) => p.id).sort(), Object.keys(said).sort(), "and no other part says so");
 });
 

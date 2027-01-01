@@ -77,19 +77,6 @@
     ]
   },
   {
-    "id": "compound-train-ratio",
-    "class": "compound-train",
-    "parts": [],
-    "kind": "rule",
-    "text": {
-      "en": "The ratio of a train is the product of its stages, and the torque grows by the same factor from shaft to shaft."
-    },
-    "unit": null,
-    "evidence": [
-      { "source": "sariel", "at": "Gears Tutorial, sections 1 and 4", "basis": "formula" }
-    ]
-  },
-  {
     "id": "compound-train-second-mesh",
     "class": "compound-train",
     "parts": [],
